@@ -8,10 +8,10 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6281788125402302" crossorigin="anonymous"></script>
     <title>SSC Signature Resizer | 4x2 cm (10-20 KB) | FormPhoto.in</title>
     <meta name="description" content="SSC CGL, CHSL, MTS, GD official 4x2 cm (10-20 KB) signature resizer. 100% free and private.">
-    <link rel="canonical" href="https://photoresizer-wine.vercel.app/ssc-signature.html">
+    <link rel="canonical" href="https://photoresizer-wine.vercel.app/ssc-signature">
     <meta property="og:title" content="SSC Signature Resizer | 4x2 cm (10-20 KB) | FormPhoto.in">
     <meta property="og:description" content="SSC CGL, CHSL, MTS, GD official 4x2 cm (10-20 KB) signature resizer.">
-    <meta property="og:url" content="https://photoresizer-wine.vercel.app/ssc-signature.html">
+    <meta property="og:url" content="https://photoresizer-wine.vercel.app/ssc-signature">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -425,9 +425,9 @@
                 const b = document.getElementById('lang-' + l);
                 if (b) {
                     if (l === lang) {
-                        b.className = "px-3 py-1 rounded-xl transition clay-btn-active";
+                        b.className = "px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active";
                     } else {
-                        b.className = "px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900";
+                        b.className = "px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900";
                     }
                 }
             });
@@ -652,6 +652,8 @@
             const savedLang = localStorage.getItem('formphoto_lang') || 'gu';
             currentLang = savedLang;
             applyLanguage(savedLang);
+            const activeNavPill = document.querySelector('header .overflow-x-auto a.text-white');
+            if (activeNavPill) activeNavPill.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
             lucide.createIcons();
         });
     </script>

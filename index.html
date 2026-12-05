@@ -442,6 +442,9 @@
                 <span data-i18n="rules_heading">સરકારી ભરતી બોર્ડના સત્તાવાર માપદંડો (Official Specs Quick Reference)</span>
             </h2>
 
+            <p class="sm:hidden text-[11px] text-slate-500 font-semibold mb-2 flex items-center gap-1" data-i18n="table_scroll_hint">
+                ← સંપૂર્ણ ટેબલ જોવા આડું સ્ક્રોલ કરો →
+            </p>
             <div class="overflow-x-auto no-scrollbar -mx-1 px-1">
                 <table class="w-full min-w-[500px] text-xs text-left border-collapse">
                     <thead>
@@ -579,6 +582,7 @@
                 tb_rule2: "ફોટો પર નામ અને તારીખ (DOP) જરૂરી.",
                 tb_board3: "IBPS / SBI બેંક",
                 tb_rule3: "સફેદ કાગળ પર કાળી શાહી.",
+                table_scroll_hint: "← સંપૂર્ણ ટેબલ જોવા આડું સ્ક્રોલ કરો →",
                 footer_sub: "ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી. તમામ પ્રોસેસિંગ તમારા પોતાના બ્રાઉઝરમાં જ થાય છે.",
                 foot_safe: "🔒 ૧૦૦% સુરક્ષિત અને પ્રાઇવેટ",
                 foot_logs: "Zero Server Logs",
@@ -649,6 +653,7 @@
                 tb_rule2: "फोटो पर नाम और तारीख (DOP) जरूरी।",
                 tb_board3: "IBPS / SBI बैंक",
                 tb_rule3: "सफेद कागज पर काली स्याही।",
+                table_scroll_hint: "← पूरी तालिका देखने के लिए स्क्रॉल करें →",
                 footer_sub: "अस्वीकरण: FormPhoto.in एक स्वतंत्र छात्र सहायता उपकरण है और किसी भी सरकारी भर्ती बोर्ड से संबद्ध नहीं है। 100% सुरक्षित और स्थानीय ब्राउज़र प्रोसेसिंग।",
                 foot_safe: "🔒 100% सुरक्षित और प्राइवेट",
                 foot_logs: "Zero Server Logs",
@@ -719,6 +724,7 @@
                 tb_rule2: "Name and Date of Photo (DOP) required.",
                 tb_board3: "IBPS / SBI Bank",
                 tb_rule3: "Black ink on clear white paper.",
+                table_scroll_hint: "← Swipe horizontally to view full table →",
                 footer_sub: "Disclaimer: FormPhoto.in is an independent candidate assistance utility tool. We are NOT associated with any government agency or recruitment board. 100% Private - all processing happens locally in your browser.",
                 foot_safe: "🔒 100% Secure & Private",
                 foot_logs: "Zero Server Logs",
@@ -738,9 +744,9 @@
                 const b = document.getElementById('lang-' + l);
                 if (b) {
                     if (l === lang) {
-                        b.className = "px-3 py-1 rounded-xl transition clay-btn-active";
+                        b.className = "px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active";
                     } else {
-                        b.className = "px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900";
+                        b.className = "px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900";
                     }
                 }
             });

@@ -6,52 +6,52 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://photoresizer-wine.vercel.app/image-compressor.html</loc>
+    <loc>https://photoresizer-wine.vercel.app/image-compressor</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://photoresizer-wine.vercel.app/ojas-photo.html</loc>
+    <loc>https://photoresizer-wine.vercel.app/ojas-photo</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://photoresizer-wine.vercel.app/ojas-signature.html</loc>
+    <loc>https://photoresizer-wine.vercel.app/ojas-signature</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://photoresizer-wine.vercel.app/ssc-photo.html</loc>
+    <loc>https://photoresizer-wine.vercel.app/ssc-photo</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://photoresizer-wine.vercel.app/ssc-signature.html</loc>
+    <loc>https://photoresizer-wine.vercel.app/ssc-signature</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://photoresizer-wine.vercel.app/bank-photo.html</loc>
+    <loc>https://photoresizer-wine.vercel.app/bank-photo</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://photoresizer-wine.vercel.app/custom-resizer.html</loc>
+    <loc>https://photoresizer-wine.vercel.app/custom-resizer</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://photoresizer-wine.vercel.app/privacy.html</loc>
+    <loc>https://photoresizer-wine.vercel.app/privacy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://photoresizer-wine.vercel.app/terms.html</loc>
+    <loc>https://photoresizer-wine.vercel.app/terms</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://photoresizer-wine.vercel.app/contact.html</loc>
+    <loc>https://photoresizer-wine.vercel.app/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

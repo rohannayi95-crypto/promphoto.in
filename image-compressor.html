@@ -9,13 +9,13 @@
     <title>Image Compressor (MB to KB) - Fast & Free Photo Compressor | FormPhoto.in</title>
     <meta name="description" content="Compress any large photo (2MB, 5MB, 10MB, 25MB) to exact target KB size (20KB, 50KB, 100KB, 200KB) online for free. 100% private, zero server upload.">
     <meta name="keywords" content="image compressor, photo mb to kb, compress image to 50kb, compress photo to 20kb, ojas photo compressor, ssc photo compressor, online image resizer">
-    <link rel="canonical" href="https://photoresizer-wine.vercel.app/image-compressor.html">
+    <link rel="canonical" href="https://photoresizer-wine.vercel.app/image-compressor">
 
     <!-- Open Graph -->
     <meta property="og:title" content="Image Compressor (MB to KB) | FormPhoto.in">
     <meta property="og:description" content="Compress any high-resolution photo from MB to exact KB size online for free with 100% privacy.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://photoresizer-wine.vercel.app/image-compressor.html">
+    <meta property="og:url" content="https://photoresizer-wine.vercel.app/image-compressor">
 
     <!-- Schema.org WebApplication -->
     <script type="application/ld+json">
@@ -23,7 +23,7 @@
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "FormPhoto Image Compressor (MB to KB)",
-      "url": "https://photoresizer-wine.vercel.app/image-compressor.html",
+      "url": "https://photoresizer-wine.vercel.app/image-compressor",
       "description": "Fast and private client-side image compressor to convert high MB photos into exact KB sizes without quality loss.",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All",
@@ -1288,6 +1288,8 @@
             const savedLang = localStorage.getItem('formphoto_lang') || 'gu';
             currentLang = savedLang;
             applyLanguage(savedLang);
+            const activeNavPill = document.querySelector('header .overflow-x-auto a.text-white');
+            if (activeNavPill) activeNavPill.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
             lucide.createIcons();
         });
     </script>
