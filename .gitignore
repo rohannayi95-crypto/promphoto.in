@@ -1,0 +1,10 @@
+tests/
+tests - Copy/
+node_modules/
+*.log
+
+.vercel
+.vercel - Copy/
+.env*
+* - Copy*
+ - Copy*

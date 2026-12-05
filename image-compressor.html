@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="gu" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-6281788125402302">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6281788125402302" crossorigin="anonymous"></script>
+    <title>Image Compressor (MB to KB) - Fast & Free Photo Compressor | FormPhoto.in</title>
+    <meta name="description" content="Compress any large photo (2MB, 5MB, 10MB, 25MB) to exact target KB size (20KB, 50KB, 100KB, 200KB) online for free. 100% private, zero server upload.">
+    <meta name="keywords" content="image compressor, photo mb to kb, compress image to 50kb, compress photo to 20kb, ojas photo compressor, ssc photo compressor, online image resizer">
+    <link rel="canonical" href="https://photoresizer-wine.vercel.app/image-compressor.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Image Compressor (MB to KB) | FormPhoto.in">
+    <meta property="og:description" content="Compress any high-resolution photo from MB to exact KB size online for free with 100% privacy.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://photoresizer-wine.vercel.app/image-compressor.html">
+
+    <!-- Schema.org WebApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "FormPhoto Image Compressor (MB to KB)",
+      "url": "https://photoresizer-wine.vercel.app/image-compressor.html",
+      "description": "Fast and private client-side image compressor to convert high MB photos into exact KB sizes without quality loss.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      }
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="pica.min.js"></script>
+    <script src="mozjpeg-encoder.js"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; background-color: #edf2f9; color: #1e293b; }
+        .clay-surface {
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 12px 16px 32px rgba(165, 180, 205, 0.35), -8px -8px 24px rgba(255, 255, 255, 0.95), inset 2px 2px 5px rgba(255, 255, 255, 0.9), inset -3px -3px 7px rgba(180, 195, 220, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+        }
+        .clay-pill {
+            background: #f1f5fb;
+            border-radius: 9999px;
+            box-shadow: 4px 6px 12px rgba(165, 180, 205, 0.25), -3px -3px 8px rgba(255, 255, 255, 0.9), inset 2px 2px 4px rgba(255, 255, 255, 0.9), inset -2px -2px 4px rgba(180, 195, 220, 0.2);
+        }
+        .clay-btn-active {
+            background: #ffffff;
+            border-radius: 12px;
+            color: #2563eb;
+            font-weight: 800;
+            box-shadow: 4px 5px 10px rgba(165, 180, 205, 0.35), -2px -2px 6px rgba(255, 255, 255, 0.9), inset 2px 2px 3px rgba(255, 255, 255, 0.9);
+        }
+        .clay-icon-bubble {
+            border-radius: 20px;
+            box-shadow: 6px 8px 16px rgba(165, 180, 205, 0.28), -4px -4px 10px rgba(255, 255, 255, 0.9), inset 2px 2px 4px rgba(255, 255, 255, 0.7);
+        }
+        .clay-dropzone {
+            background: #f8fafc;
+            border-radius: 24px;
+            box-shadow: inset 4px 4px 8px rgba(165, 180, 205, 0.2), inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+            border: 2px dashed #cbd5e1;
+            transition: all 0.2s ease;
+        }
+        .clay-dropzone:hover {
+            border-color: #2563eb;
+            background: #f0f7ff;
+        }
+        .clay-action-btn {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            border-radius: 18px;
+            color: #ffffff;
+            box-shadow: 6px 8px 20px rgba(37, 99, 235, 0.38), -3px -3px 10px rgba(255, 255, 255, 0.8), inset 2px 2px 4px rgba(255, 255, 255, 0.35), inset -2px -2px 4px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s ease;
+        }
+        .clay-action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 8px 12px 24px rgba(37, 99, 235, 0.48);
+        }
+        .clay-secondary-btn {
+            background: #ffffff;
+            border-radius: 16px;
+            color: #334155;
+            box-shadow: 4px 6px 14px rgba(165, 180, 205, 0.3), -3px -3px 8px rgba(255, 255, 255, 0.9), inset 1px 1px 2px rgba(255, 255, 255, 0.9);
+            transition: all 0.2s ease;
+        }
+        .clay-secondary-btn:hover {
+            color: #2563eb;
+            transform: translateY(-1px);
+        }
+        .clay-preset-btn {
+            background: #f1f5fb;
+            border-radius: 12px;
+            box-shadow: 3px 4px 8px rgba(165, 180, 205, 0.25), -2px -2px 5px rgba(255, 255, 255, 0.9);
+            transition: all 0.15s ease;
+        }
+        .clay-preset-btn:hover, .clay-preset-btn.active {
+            background: #2563eb;
+            color: #ffffff;
+            box-shadow: 4px 6px 12px rgba(37, 99, 235, 0.35);
+        }
+        html, body {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#edf2f9] text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Header (Clean Floating Clay Style) -->
+    <header class="sticky top-0 z-40 px-2 sm:px-4 py-2 sm:py-3">
+        <div class="max-w-6xl mx-auto clay-surface px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+            <a href="index.html" class="flex items-center space-x-2 sm:space-x-3 group min-w-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 clay-icon-bubble bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center text-lg sm:text-xl flex-shrink-0 group-hover:scale-105 transition">
+                    <i data-lucide="shrink" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                </div>
+                <div class="truncate">
+                    <span class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900">FormPhoto<span class="text-blue-600">.in</span></span>
+                    <span class="hidden md:inline-block text-[10px] clay-pill px-2.5 py-0.5 font-bold ml-1.5 text-blue-700">MB to KB Pro</span>
+                </div>
+            </a>
+
+            <!-- Header Right: Language Switcher & Home Link -->
+            <div class="flex items-center space-x-1.5 sm:space-x-3 flex-shrink-0">
+                <div class="clay-pill p-1 sm:p-1.5 flex items-center text-[11px] sm:text-xs font-semibold">
+                    <button onclick="changeLanguage('gu')" id="lang-gu" class="px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active">ગુજરાતી</button>
+                    <button onclick="changeLanguage('hi')" id="lang-hi" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">हिन्दी</button>
+                    <button onclick="changeLanguage('en')" id="lang-en" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">English</button>
+                </div>
+                <a href="index.html" class="hidden sm:flex text-xs font-bold text-slate-700 hover:text-blue-600 clay-pill px-3.5 py-1.5 transition items-center gap-1.5">
+                    <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="nav_home">હોમ પેજ</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Clay Navigation Tabs -->
+        <div class="max-w-6xl mx-auto mt-2 px-1 sm:px-2 overflow-x-auto no-scrollbar">
+            <div class="flex space-x-2 py-1 text-xs min-w-max">
+                <a href="image-compressor.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold bg-blue-600 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap">
+                    🗜️ <span data-i18n="tab_compressor">Image Compressor (MB to KB)</span>
+                </a>
+                <a href="ojas-photo.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    🎯 <span data-i18n="tab_ojas_photo">OJAS Photo</span>
+                </a>
+                <a href="ojas-signature.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    ✍️ <span data-i18n="tab_ojas_sign">OJAS Sign</span>
+                </a>
+                <a href="ssc-photo.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    🏛️ <span data-i18n="tab_ssc_photo">SSC Photo</span>
+                </a>
+                <a href="ssc-signature.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    ✒️ <span data-i18n="tab_ssc_sign">SSC Sign</span>
+                </a>
+                <a href="bank-photo.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    🏦 <span data-i18n="tab_bank_photo">Bank / IBPS</span>
+                </a>
+                <a href="custom-resizer.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    ⚙️ <span data-i18n="tab_custom">Custom Size</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Tool Container (Clay Surface) -->
+    <main class="max-w-5xl mx-auto px-3 sm:px-4 py-6 sm:py-8 flex-grow w-full space-y-8">
+        
+        <!-- Hero Section -->
+        <div class="text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-1.5 clay-pill bg-white px-3.5 py-1 text-xs font-bold text-blue-700 mb-2">
+                <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-500 fill-amber-500"></i>
+                <span data-i18n="hero_pill">૧૦૦% ફ્રી, અલ્ટ્રા-ફાસ્ટ અને સુરક્ષિત ક્લાયન્ટ-સાઇડ કમ્પ્રેશન</span>
+            </div>
+            <h1 class="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-i18n="hero_title">
+                Image Compressor <span class="text-blue-600">(MB થી KB)</span>
+            </h1>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 font-medium" data-i18n="hero_sub">
+                ગમે તેટલો મોટો ફોટો (2 MB, 5 MB, 10 MB, 25 MB) કોઈપણ ક્વોલિટી ગુમાવ્યા વગર તમારી જોઈતી ચોક્કસ KB સાઇઝમાં કમ્પ્રેસ કરો.
+            </p>
+        </div>
+
+        <!-- Main Card Workspace -->
+        <div class="clay-surface p-4 sm:p-7">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Left Column: Upload & Live Visual Preview -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                            <i data-lucide="image" class="w-4 h-4 text-blue-600"></i> 
+                            <span data-i18n="lbl_upload_preview">ફોટો અપલોડ & પ્રીવ્યૂ</span>
+                        </span>
+                        <span id="status-pill" class="text-[11px] font-semibold clay-pill px-2.5 py-0.5 text-slate-600" data-i18n="status_pending">
+                            અપલોડ બાકી છે
+                        </span>
+                    </div>
+
+                    <!-- Dropzone with Dual Upload (File picker + Direct camera capture) -->
+                    <div id="drop-zone" class="clay-dropzone min-h-[260px] sm:min-h-[320px] flex flex-col items-center justify-center p-4 relative group">
+                        
+                        <!-- Hidden inputs for File & Camera -->
+                        <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,image/*" class="hidden">
+                        <input type="file" id="camera-input" accept="image/*" capture="environment" class="hidden">
+
+                        <!-- Empty State View -->
+                        <div id="empty-state" class="flex flex-col items-center text-center space-y-4 p-3 sm:p-4">
+                            <div class="w-14 h-14 clay-icon-bubble bg-blue-50 text-blue-600 flex items-center justify-center group-hover:scale-105 transition shadow-sm">
+                                <i data-lucide="upload-cloud" class="w-7 h-7"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm font-bold text-slate-800" data-i18n="drop_title">અહીં ક્લિક કરો અથવા ફોટો ખેંચીને લાવો</p>
+                                <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5" data-i18n="drop_subtitle">JPG, PNG, WEBP — 25 MB સુધી સપોર્ટેડ</p>
+                            </div>
+
+                            <!-- Dual Action Buttons -->
+                            <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                                <button type="button" onclick="document.getElementById('file-input').click()" class="clay-action-btn text-white text-xs font-bold px-4 py-2.5 flex items-center gap-1.5 cursor-pointer shadow-sm">
+                                    <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+                                    <span data-i18n="btn_choose_file">ગેલેરીમાંથી પસંદ કરો</span>
+                                </button>
+                                <button type="button" onclick="document.getElementById('camera-input').click()" class="clay-secondary-btn text-xs font-bold px-4 py-2.5 flex items-center gap-1.5 cursor-pointer border border-slate-200">
+                                    <i data-lucide="camera" class="w-3.5 h-3.5 text-blue-600"></i>
+                                    <span data-i18n="btn_take_photo">કેમેરાથી ફોટો પાડો</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Active Canvas Preview Wrapper -->
+                        <div id="preview-wrapper" class="hidden relative flex flex-col items-center z-10 w-full">
+                            <div class="relative overflow-hidden rounded-2xl shadow-md border-2 border-blue-500/60 bg-white max-h-[300px] flex items-center justify-center">
+                                <canvas id="output-canvas" class="max-h-[280px] max-w-full w-auto object-contain select-none"></canvas>
+                                <!-- Quality Indicator Badge on preview -->
+                                <div id="preview-badge" class="absolute top-2 right-2 bg-slate-900/80 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow flex items-center gap-1">
+                                    <span id="preview-badge-text">HD Preview</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Change / Re-take photo buttons -->
+                            <div class="flex items-center gap-2 mt-3">
+                                <button type="button" onclick="document.getElementById('file-input').click()" class="text-xs font-bold text-blue-600 hover:text-blue-800 clay-pill px-3 py-1 flex items-center gap-1 cursor-pointer">
+                                    <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                                    <span data-i18n="btn_change_photo">બીજો ફોટો પસંદ કરો</span>
+                                </button>
+                                <button type="button" onclick="document.getElementById('camera-input').click()" class="text-xs font-bold text-slate-600 hover:text-slate-900 clay-pill px-3 py-1 flex items-center gap-1 cursor-pointer">
+                                    <i data-lucide="camera" class="w-3 h-3 text-blue-600"></i>
+                                    <span data-i18n="btn_retake">નવો પાડો</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Before vs After Comparison Card -->
+                    <div id="stats-card" class="hidden clay-pill bg-white p-3.5 sm:p-4 space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                            <span class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+                                <i data-lucide="bar-chart-2" class="w-4 h-4 text-blue-600"></i>
+                                <span data-i18n="lbl_stats_heading">કમ્પ્રેશન પરિણામ (Before vs After)</span>
+                            </span>
+                            <span id="savings-badge" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+                                -0% Saved
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 text-xs">
+                            <div class="p-2.5 bg-slate-50 rounded-xl border border-slate-200/80">
+                                <span class="text-[10px] font-bold uppercase text-slate-500 block" data-i18n="lbl_orig_size">મૂળ સાઇઝ (Original)</span>
+                                <span id="orig-size-val" class="text-sm font-extrabold text-slate-800 block mt-0.5">-- MB</span>
+                                <span id="orig-dims-val" class="text-[10px] text-slate-500 font-semibold block">-- × -- px</span>
+                            </div>
+                            <div class="p-2.5 bg-emerald-50 rounded-xl border border-emerald-200">
+                                <span class="text-[10px] font-bold uppercase text-emerald-800 block" data-i18n="lbl_new_size">તૈયાર સાઇઝ (Compressed)</span>
+                                <span id="new-size-val" class="text-sm font-extrabold text-emerald-700 block mt-0.5">-- KB</span>
+                                <span id="new-dims-val" class="text-[10px] text-emerald-700 font-semibold block">-- × -- px</span>
+                            </div>
+                        </div>
+
+                        <!-- Dimensions Unchanged Verification Badge -->
+                        <div id="dims-badge-container" class="pt-1 text-center">
+                            <span id="dims-badge-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 shadow-sm">
+                                <i id="dims-badge-icon" data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                <span id="dims-badge-text" data-i18n="badge_dims_unchanged">✓ રિઝોલ્યુશન યથાવત (100% Original Dimensions)</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Fail-safe Quality Warning / Notice -->
+                    <div id="quality-alert" class="hidden p-3 rounded-2xl text-xs font-medium flex items-start gap-2.5">
+                        <i id="quality-alert-icon" data-lucide="alert-triangle" class="w-4 h-4 flex-shrink-0 mt-0.5"></i>
+                        <span id="quality-alert-text"></span>
+                    </div>
+
+                </div>
+
+                <!-- Right Column: Target KB, Quick Buttons, Optional Resize & Download -->
+                <div class="lg:col-span-6 flex flex-col justify-between space-y-5">
+                    
+                    <div class="space-y-4">
+                        
+                        <!-- Target Size Controls -->
+                        <div class="p-4 sm:p-5 clay-pill bg-white space-y-3.5">
+                            <div class="flex justify-between items-center">
+                                <label for="target-kb-input" class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+                                    <i data-lucide="sliders" class="w-4 h-4 text-blue-600"></i>
+                                    <span data-i18n="lbl_target_kb">ટાર્ગેટ સાઇઝ (Target Size in KB):</span>
+                                </label>
+                                <div class="flex items-center gap-1">
+                                    <input type="number" id="target-kb-input" min="5" max="5000" value="50" class="w-20 p-1.5 text-center border-2 border-blue-500 rounded-xl font-black text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 bg-blue-50/50">
+                                    <span class="text-xs font-bold text-slate-600">KB</span>
+                                </div>
+                            </div>
+
+                            <!-- Target KB Slider -->
+                            <div class="space-y-1">
+                                <input type="range" id="target-kb-slider" min="10" max="1000" step="5" value="50" class="w-full cursor-pointer accent-blue-600">
+                                <div class="flex justify-between text-[10px] font-bold text-slate-400">
+                                    <span>10 KB</span>
+                                    <span>250 KB</span>
+                                    <span>500 KB</span>
+                                    <span>1000 KB</span>
+                                </div>
+                            </div>
+
+                            <!-- Quick Preset Buttons -->
+                            <div class="space-y-1.5 pt-1 border-t border-slate-100">
+                                <span class="text-[11px] font-bold text-slate-500 block" data-i18n="lbl_quick_presets">ઝડપી સાઇઝ બટન (Quick Presets):</span>
+                                <div class="grid grid-cols-5 gap-1.5">
+                                    <button type="button" onclick="setTargetKb(20)" class="clay-preset-btn text-xs font-bold py-1.5 text-slate-700 cursor-pointer text-center">20 KB</button>
+                                    <button type="button" onclick="setTargetKb(50)" class="clay-preset-btn active text-xs font-bold py-1.5 text-slate-700 cursor-pointer text-center">50 KB</button>
+                                    <button type="button" onclick="setTargetKb(100)" class="clay-preset-btn text-xs font-bold py-1.5 text-slate-700 cursor-pointer text-center">100 KB</button>
+                                    <button type="button" onclick="setTargetKb(200)" class="clay-preset-btn text-xs font-bold py-1.5 text-slate-700 cursor-pointer text-center">200 KB</button>
+                                    <button type="button" onclick="setTargetKb(500)" class="clay-preset-btn text-xs font-bold py-1.5 text-slate-700 cursor-pointer text-center">500 KB</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Allow Resize to reach target Toggle (Default: OFF) -->
+                        <div class="p-3.5 sm:p-4 clay-pill bg-white flex items-center justify-between gap-3 border border-slate-100">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="scaling" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-extrabold text-slate-800 block" data-i18n="lbl_allow_resize_title">ટાર્ગેટ સાઇઝ માટે પિક્સેલ ઘટાડવા દો (Allow Resize)</span>
+                                    <span class="text-[11px] text-slate-500 font-medium block leading-tight" data-i18n="lbl_allow_resize_desc">બંધ (Default OFF): મૂળ રિઝોલ્યુશન (Width × Height) ૧૦૦% યથાવત રહેશે.</span>
+                                </div>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
+                                <input type="checkbox" id="allow-resize-toggle" class="sr-only peer">
+                                <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                            </label>
+                        </div>
+
+                        <!-- Optional Resize Controls (Accordion Card) -->
+                        <div class="p-4 sm:p-5 clay-pill bg-white space-y-3">
+                            <div class="flex items-center justify-between cursor-pointer select-none" onclick="toggleResizeAccordion()">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="maximize-2" class="w-4 h-4 text-indigo-600"></i>
+                                    <span class="text-xs font-extrabold text-slate-800" data-i18n="lbl_resize_title">પિક્સેલ સાઇઝ બદલો (Optional Dimensions)</span>
+                                </div>
+                                <i id="resize-chevron" data-lucide="chevron-down" class="w-4 h-4 text-slate-500 transition-transform duration-200"></i>
+                            </div>
+
+                            <div id="resize-body" class="space-y-3 pt-2 border-t border-slate-100 hidden">
+                                <div class="grid grid-cols-2 gap-2.5 text-xs">
+                                    <div>
+                                        <label for="custom-w" class="block text-[11px] font-bold text-slate-600 mb-1" data-i18n="lbl_width">પહોળાઈ (Width px):</label>
+                                        <input type="number" id="custom-w" placeholder="Auto (Original)" class="w-full p-2 border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-800 text-xs focus:outline-blue-600">
+                                    </div>
+                                    <div>
+                                        <label for="custom-h" class="block text-[11px] font-bold text-slate-600 mb-1" data-i18n="lbl_height">ઊંચાઈ (Height px):</label>
+                                        <input type="number" id="custom-h" placeholder="Auto (Original)" class="w-full p-2 border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-800 text-xs focus:outline-blue-600">
+                                    </div>
+                                </div>
+
+                                <!-- Aspect Ratio Lock Toggle -->
+                                <div class="flex items-center justify-between text-xs pt-1">
+                                    <label class="flex items-center gap-2 cursor-pointer font-bold text-slate-700">
+                                        <input type="checkbox" id="aspect-ratio-toggle" checked class="w-4 h-4 rounded text-blue-600 accent-blue-600 cursor-pointer">
+                                        <span data-i18n="lbl_aspect_ratio">એસ્પેક્ટ રેશિયો જાળવી રાખો (Lock Aspect Ratio)</span>
+                                    </label>
+                                    <button type="button" onclick="resetDimensions()" class="text-[11px] font-bold text-blue-600 hover:text-blue-800" data-i18n="btn_reset_dims">
+                                        મૂળ માપ રાખો
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Anti-Blur Sharpness Notice -->
+                        <div class="p-3.5 rounded-2xl bg-blue-50/80 border border-blue-200/80 flex items-center gap-2.5 text-xs">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-blue-600 flex-shrink-0"></i>
+                            <div>
+                                <span class="font-bold text-blue-900 block" data-i18n="lbl_sharp_title">Studio-Grade શાર્પનિંગ ફિલ્ટર સક્રિય છે</span>
+                                <span class="text-[11px] text-blue-700 font-medium leading-tight" data-i18n="lbl_sharp_desc">MB માંથી KB કરતી વખતે આંખો, ચહેરો અને ઝીણી ડિટેઇલ્સ બિલકુલ બ્લર નહીં થાય.</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Download Section -->
+                    <div class="space-y-3 pt-2">
+                        <button id="download-btn" disabled onclick="downloadCompressed()" class="w-full clay-action-btn py-3.5 sm:py-4 px-6 text-sm sm:text-base font-extrabold flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-lg">
+                            <i data-lucide="download" class="w-5 h-5"></i>
+                            <span data-i18n="btn_download">કમ્પ્રેસ કરેલો ફોટો ડાઉનલોડ કરો (JPG)</span>
+                        </button>
+
+                        <div class="text-center">
+                            <a href="index.html" class="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-blue-600 transition" data-i18n="btn_back_home">
+                                ← મુખ્ય પોર્ટલ પર પાછા જાઓ
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SEO Educational FAQ Section -->
+        <section class="clay-surface p-5 sm:p-8 space-y-6">
+            <div class="text-center max-w-xl mx-auto">
+                <h2 class="text-lg sm:text-2xl font-black text-slate-900" data-i18n="faq_heading">
+                    વારંવાર પૂછાતા પ્રશ્નો (Frequently Asked Questions)
+                </h2>
+                <p class="text-xs text-slate-500 mt-1 font-medium" data-i18n="faq_sub">
+                    ફોટો કમ્પ્રેશન અને સાઇઝ ઘટાડવા અંગેના તમારા સામાન્ય પ્રશ્નોના જવાબો
+                </p>
+            </div>
+
+            <div class="space-y-3 max-w-3xl mx-auto text-xs sm:text-sm">
+                <!-- FAQ 1 -->
+                <div class="p-4 clay-pill bg-white space-y-1.5">
+                    <h3 class="font-extrabold text-slate-900 flex items-center gap-2" data-i18n="faq1_q">
+                        <i data-lucide="help-circle" class="w-4 h-4 text-blue-600 flex-shrink-0"></i>
+                        ફોટો MB માંથી KB માં કેવી રીતે કરવો?
+                    </h3>
+                    <p class="text-slate-600 font-medium pl-6 leading-relaxed" data-i18n="faq1_a">
+                        તમારો ફોટો ગેલેરીમાંથી પસંદ કરો અથવા કેમેરાથી પાડો. ત્યારબાદ તમારી જોઈતી સાઇઝ (દા.ત. 20 KB, 50 KB, 100 KB) પસંદ કરો. આપણું અલ્ટ્રા-ફાસ્ટ એન્જિન ૧ સેકન્ડમાં ફોટો કમ્પ્રેસ કરી આપશે જેને તમે સીધો ડાઉનલોડ કરી શકો છો.
+                    </p>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="p-4 clay-pill bg-white space-y-1.5">
+                    <h3 class="font-extrabold text-slate-900 flex items-center gap-2" data-i18n="faq2_q">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 flex-shrink-0"></i>
+                        શું મારો ફોટો કોઈપણ સર્વર પર અપલોડ થશે?
+                    </h3>
+                    <p class="text-slate-600 font-medium pl-6 leading-relaxed" data-i18n="faq2_a">
+                        ના, બિલકુલ નહીં! FormPhoto.in ૧૦૦% ક્લાયન્ટ-સાઇડ કામ કરે છે. તમારો ફોટો તમારા જ મોબાઈલ કે કોમ્પ્યુટર બ્રાઉઝરમાં પ્રોસેસ થાય છે અને કોઈ સર્વર પર જતો નથી. આ દીકરીઓ અને વિદ્યાર્થીઓ માટે સંપૂર્ણ પ્રાઇવેટ અને સુરક્ષિત છે.
+                    </p>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="p-4 clay-pill bg-white space-y-1.5">
+                    <h3 class="font-extrabold text-slate-900 flex items-center gap-2" data-i18n="faq3_q">
+                        <i data-lucide="image" class="w-4 h-4 text-indigo-600 flex-shrink-0"></i>
+                        શું ફોટો કમ્પ્રેસ કરવાથી ક્વોલિટી બગડી જશે કે ફોટો બ્લર થશે?
+                    </h3>
+                    <p class="text-slate-600 font-medium pl-6 leading-relaxed" data-i18n="faq3_a">
+                        ના! આપણું ટૂલ અનિવાર્ય ન હોય ત્યાં સુધી ફોટાના પિક્સેલ્સ ઘટાડતું નથી અને અદ્યતન અનશાર્પ માસ્ક (Unsharp Mask) ફિલ્ટર લાગુ કરે છે, જેથી ચહેરો, આંખો અને તમામ વિગતો એકદમ ક્રિસ્પ અને ચોખ્ખી રહે છે.
+                    </p>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="p-4 clay-pill bg-white space-y-1.5">
+                    <h3 class="font-extrabold text-slate-900 flex items-center gap-2" data-i18n="faq4_q">
+                        <i data-lucide="file-check" class="w-4 h-4 text-amber-600 flex-shrink-0"></i>
+                        કયા ફોટો ફોર્મેટ સપોર્ટ થાય છે?
+                    </h3>
+                    <p class="text-slate-600 font-medium pl-6 leading-relaxed" data-i18n="faq4_a">
+                        તમે JPG, JPEG, PNG, WEBP અથવા કોઈપણ ઈમેજ ફોર્મેટ અપલોડ કરી શકો છો. ડાઉનલોડ થતો ફોટો તમામ સરકારી અને પ્રાઇવેટ પોર્ટલ પર માન્ય એવા પ્રમાણભૂત JPG ફોર્મેટમાં મળશે.
+                    </p>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="p-4 clay-pill bg-white space-y-1.5">
+                    <h3 class="font-extrabold text-slate-900 flex items-center gap-2" data-i18n="faq5_q">
+                        <i data-lucide="camera" class="w-4 h-4 text-cyan-600 flex-shrink-0"></i>
+                        શું મોબાઇલ કેમેરાથી સીધો ફોટો પાડીને કમ્પ્રેસ કરી શકાય?
+                    </h3>
+                    <p class="text-slate-600 font-medium pl-6 leading-relaxed" data-i18n="faq5_a">
+                        હા! તમે "કેમેરાથી ફોટો પાડો" બટન દબાવીને તમારા મોબાઈલ કેમેરાથી સીધો જ નવો ફોટો પાડી શકો છો અને તેને ૧ ક્લિકમાં જોઈતી KB સાઇઝમાં કન્વર્ટ કરી શકો છો.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-14 pb-8 text-slate-500 text-xs px-2 sm:px-4">
+        <div class="max-w-6xl mx-auto clay-surface px-4 sm:px-6 py-5 sm:py-6 flex flex-col gap-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                <span class="font-extrabold text-slate-900 text-sm">FormPhoto.in • Image Compressor</span>
+                
+                <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 font-semibold text-slate-600 text-xs">
+                    <a href="privacy.html" class="hover:text-blue-600 transition" data-i18n="foot_privacy">Privacy Policy</a>
+                    <span>•</span>
+                    <a href="terms.html" class="hover:text-blue-600 transition" data-i18n="foot_terms">Terms of Service</a>
+                    <span>•</span>
+                    <a href="contact.html" class="hover:text-blue-600 transition" data-i18n="foot_contact">Contact Us</a>
+                </div>
+
+                <span class="text-emerald-600 font-bold text-xs" data-i18n="foot_safe">🔒 ૧૦૦% સેફ & પ્રાઇવેટ</span>
+            </div>
+            <div class="pt-3 border-t border-slate-200/60 text-center">
+                <p class="text-[11px] text-slate-500" data-i18n="footer_sub">
+                    ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી. તમામ પ્રોસેસિંગ તમારા પોતાના બ્રાઉઝરમાં જ થાય છે.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Multilingual Dictionary & Core Script -->
+    <script>
+        const I18N = {
+            gu: {
+                nav_home: "હોમ પેજ",
+                tab_compressor: "Image Compressor (MB to KB)",
+                tab_ojas_photo: "OJAS Photo",
+                tab_ojas_sign: "OJAS Sign",
+                tab_ssc_photo: "SSC Photo",
+                tab_ssc_sign: "SSC Sign",
+                tab_bank_photo: "Bank / IBPS",
+                tab_custom: "Custom Size",
+                hero_pill: "૧૦૦% ફ્રી, અલ્ટ્રા-ફાસ્ટ અને સુરક્ષિત ક્લાયન્ટ-સાઇડ કમ્પ્રેશન",
+                hero_title: "Image Compressor (MB થી KB)",
+                hero_sub: "ગમે તેટલો મોટો ફોટો (2 MB, 5 MB, 10 MB, 25 MB) કોઈપણ ક્વોલિટી ગુમાવ્યા વગર તમારી જોઈતી ચોક્કસ KB સાઇઝમાં કમ્પ્રેસ કરો.",
+                lbl_upload_preview: "ફોટો અપલોડ & પ્રીવ્યૂ",
+                status_pending: "અપલોડ બાકી છે",
+                status_ready: "કમ્પ્રેસ થઈ ગયો!",
+                drop_title: "અહીં ક્લિક કરો અથવા ફોટો ખેંચીને લાવો",
+                drop_subtitle: "JPG, PNG, WEBP — 25 MB સુધી સપોર્ટેડ",
+                btn_choose_file: "ગેલેરીમાંથી પસંદ કરો",
+                btn_take_photo: "કેમેરાથી ફોટો પાડો",
+                btn_change_photo: "બીજો ફોટો પસંદ કરો",
+                btn_retake: "નવો પાડો",
+                lbl_stats_heading: "કમ્પ્રેશન પરિણામ (Before vs After)",
+                lbl_orig_size: "મૂળ સાઇઝ (Original)",
+                lbl_new_size: "તૈયાર સાઇઝ (Compressed)",
+                lbl_target_kb: "ટાર્ગેટ સાઇઝ (Target Size in KB):",
+                lbl_quick_presets: "ઝડપી સાઇઝ બટન (Quick Presets):",
+                lbl_allow_resize_title: "ટાર્ગેટ સાઇઝ માટે પિક્સેલ ઘટાડવા દો (Allow Resize)",
+                lbl_allow_resize_desc: "બંધ (Default OFF): મૂળ રિઝોલ્યુશન (Width × Height) ૧૦૦% યથાવત રહેશે.",
+                lbl_resize_title: "પિક્સેલ સાઇઝ બદલો (Optional Dimensions)",
+                lbl_width: "પહોળાઈ (Width px):",
+                lbl_height: "ઊંચાઈ (Height px):",
+                lbl_aspect_ratio: "એસ્પેક્ટ રેશિયો જાળવી રાખો (Lock Aspect Ratio)",
+                btn_reset_dims: "મૂળ માપ રાખો",
+                badge_dims_unchanged: "✓ રિઝોલ્યુશન યથાવત (100% Original Dimensions)",
+                lbl_sharp_title: "Studio-Grade શાર્પનિંગ ફિલ્ટર સક્રિય છે",
+                lbl_sharp_desc: "MB માંથી KB કરતી વખતે આંખો, ચહેરો અને ઝીણી ડિટેઇલ્સ બિલકુલ બ્લર નહીં થાય.",
+                btn_download: "કમ્પ્રેસ કરેલો ફોટો ડાઉનલોડ કરો (JPG)",
+                btn_back_home: "← મુખ્ય પોર્ટલ પર પાછા જાઓ",
+                faq_heading: "વારંવાર પૂછાતા પ્રશ્નો (Frequently Asked Questions)",
+                faq_sub: "ફોટો કમ્પ્રેશન અને સાઇઝ ઘટાડવા અંગેના તમારા સામાન્ય પ્રશ્નોના જવાબો",
+                faq1_q: "ફોટો MB માંથી KB માં કેવી રીતે કરવો?",
+                faq1_a: "તમારો ફોટો ગેલેરીમાંથી પસંદ કરો અથવા કેમેરાથી પાડો. ત્યારબાદ તમારી જોઈતી સાઇઝ (દા.ત. 20 KB, 50 KB, 100 KB) પસંદ કરો. આપણું અલ્ટ્રા-ફાસ્ટ એન્જિન ૧ સેકન્ડમાં ફોટો કમ્પ્રેસ કરી આપશે જેને તમે સીધો ડાઉનલોડ કરી શકો છો.",
+                faq2_q: "શું મારો ફોટો કોઈપણ સર્વર પર અપલોડ થશે?",
+                faq2_a: "ના, બિલકુલ નહીં! FormPhoto.in ૧૦૦% ક્લાયન્ટ-સાઇડ કામ કરે છે. તમારો ફોટો તમારા જ મોબાઈલ કે કોમ્પ્યુટર બ્રાઉઝરમાં પ્રોસેસ થાય છે અને કોઈ સર્વર પર જતો નથી. આ દીકરીઓ અને વિદ્યાર્થીઓ માટે સંપૂર્ણ પ્રાઇવેટ અને સુરક્ષિત છે.",
+                faq3_q: "શું ફોટો કમ્પ્રેસ કરવાથી ક્વોલિટી બગડી જશે કે ફોટો બ્લર થશે?",
+                faq3_a: "ના! આપણું ટૂલ અનિવાર્ય ન હોય ત્યાં સુધી ફોટાના પિક્સેલ્સ ઘટાડતું નથી અને અદ્યતન અનશાર્પ માસ્ક (Unsharp Mask) ફિલ્ટર લાગુ કરે છે, જેથી ચહેરો, આંખો અને તમામ વિગતો એકદમ ક્રિસ્પ અને ચોખ્ખી રહે છે.",
+                faq4_q: "કયા ફોટો ફોર્મેટ સપોર્ટ થાય છે?",
+                faq4_a: "તમે JPG, JPEG, PNG, WEBP અથવા કોઈપણ ઈમેજ ફોર્મેટ અપલોડ કરી શકો છો. ડાઉનલોડ થતો ફોટો તમામ સરકારી અને પ્રાઇવેટ પોર્ટલ પર માન્ય એવા પ્રમાણભૂત JPG ફોર્મેટમાં મળશે.",
+                faq5_q: "શું મોબાઇલ કેમેરાથી સીધો ફોટો પાડીને કમ્પ્રેસ કરી શકાય?",
+                faq5_a: "હા! તમે 'કેમેરાથી ફોટો પાડો' બટન દબાવીને તમારા મોબાઈલ કેમેરાથી સીધો જ નવો ફોટો પાડી શકો છો અને તેને ૧ ક્લિકમાં જોઈતી KB સાઇઝમાં કન્વર્ટ કરી શકો છો.",
+                foot_safe: "🔒 ૧૦૦% સેફ & પ્રાઇવેટ",
+                foot_privacy: "પ્રાઇવસી પોલિસી",
+                foot_terms: "નિયમો અને શરતો",
+                foot_contact: "સંપર્ક કરો",
+                footer_sub: "ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી. તમામ પ્રોસેસિંગ તમારા પોતાના બ્રાઉઝરમાં જ થાય છે."
+            },
+            hi: {
+                nav_home: "होम पेज",
+                tab_compressor: "Image Compressor (MB से KB)",
+                tab_ojas_photo: "OJAS फोटो",
+                tab_ojas_sign: "OJAS हस्ताक्षर",
+                tab_ssc_photo: "SSC फोटो",
+                tab_ssc_sign: "SSC हस्ताक्षर",
+                tab_bank_photo: "बैंक / IBPS",
+                tab_custom: "कस्टम साइज",
+                hero_pill: "100% मुफ्त, अल्ट्रा-फास्ट और सुरक्षित क्लाइंट-साइड कंप्रेशन",
+                hero_title: "Image Compressor (MB से KB)",
+                hero_sub: "किसी भी बड़ी फोटो (2 MB, 5 MB, 10 MB, 25 MB) को बिना क्वालिटी खोए अपनी मनचाही KB साइज़ में कंप्रेस करें।",
+                lbl_upload_preview: "फोटो अपलोड और लाइव प्रीव्यू",
+                status_pending: "अपलोड बाकी है",
+                status_ready: "कंप्रेस हो गया!",
+                drop_title: "यहाँ क्लिक करें या फोटो खींचकर लाएँ",
+                drop_subtitle: "JPG, PNG, WEBP — 25 MB तक समर्थित",
+                btn_choose_file: "गैलरी से चुनें",
+                btn_take_photo: "कैमरा से फोटो खींचें",
+                btn_change_photo: "दूसरी फोटो चुनें",
+                btn_retake: "नया खींचें",
+                lbl_stats_heading: "कंप्रेशन परिणाम (Before vs After)",
+                lbl_orig_size: "मूल साइज़ (Original)",
+                lbl_new_size: "तैयार साइज़ (Compressed)",
+                lbl_target_kb: "टारगेट साइज़ (Target Size in KB):",
+                lbl_quick_presets: "त्वरित साइज़ बटन (Quick Presets):",
+                lbl_allow_resize_title: "टारगेट साइज़ के लिए पिक्सल घटाने की अनुमति (Allow Resize)",
+                lbl_allow_resize_desc: "बंद (Default OFF): मूल रेजोल्यूशन (चौड़ाई × ऊंचाई) कभी नहीं बदलेगा।",
+                lbl_resize_title: "पिक्सेल साइज़ बदलें (Optional Dimensions)",
+                lbl_width: "चौड़ाई (Width px):",
+                lbl_height: "ऊँचाई (Height px):",
+                lbl_aspect_ratio: "पहलू अनुपात बनाए रखें (Lock Aspect Ratio)",
+                btn_reset_dims: "मूल माप रखें",
+                badge_dims_unchanged: "✓ रेजोल्यूशन अपरिवर्तित (100% Original Dimensions)",
+                lbl_sharp_title: "Studio-Grade शार्पनिंग फिल्टर सक्रिय है",
+                lbl_sharp_desc: "MB से KB करते समय आँखें, चेहरा और बारीक विवरण बिल्कुल धुंधले नहीं होंगे।",
+                btn_download: "कंप्रेस की गई फोटो डाउनलोड करें (JPG)",
+                btn_back_home: "← मुख्य पोर्टल पर वापस जाएँ",
+                faq_heading: "अक्सर पूछे जाने वाले प्रश्न (Frequently Asked Questions)",
+                faq_sub: "फोटो कंप्रेशन और साइज़ घटाने से जुड़े आपके सामान्य प्रश्नों के उत्तर",
+                faq1_q: "फोटो MB से KB में कैसे करें?",
+                faq1_a: "अपनी फोटो गैलरी से चुनें या कैमरा से खींचें। इसके बाद अपनी इच्छित साइज़ (जैसे 20 KB, 50 KB, 100 KB) चुनें। हमारा टूल 1 सेकंड में फोटो कंप्रेस कर देगा।",
+                faq2_q: "क्या मेरी फोटो किसी सर्वर पर अपलोड होगी?",
+                faq2_a: "नहीं, बिल्कुल नहीं! FormPhoto.in 100% क्लाइंट-साइड काम करता है। आपकी फोटो आपके ही ब्राउज़र में प्रोसेस होती है।",
+                faq3_q: "क्या फोटो कंप्रेस करने से धुंधली होगी?",
+                faq3_a: "नहीं! हमारा टूल एडवांस्ड अनशार्प मास्क फिल्टर लागू करता है जिससे चेहरा और बारीक विवरण बिल्कुल साफ रहते हैं।",
+                faq4_q: "कौन से फोटो फॉर्मेट समर्थित हैं?",
+                faq4_a: "आप JPG, PNG, WEBP आदि अपलोड कर सकते हैं। डाउनलोड फोटो सभी पोर्टल पर मान्य JPG फॉर्मेट में मिलेगा।",
+                faq5_q: "क्या मोबाइल कैमरा से सीधी फोटो खींच सकते हैं?",
+                faq5_a: "हाँ! आप 'कैमरा से फोटो खींचें' बटन दबाकर सीधे नया फोटो ले सकते हैं।",
+                foot_safe: "🔒 100% सुरक्षित और प्राइवेट",
+                foot_privacy: "प्राइवेसी पॉलिसी",
+                foot_terms: "नियम और शर्तें",
+                foot_contact: "संपर्क करें",
+                footer_sub: "अस्वीकरण: FormPhoto.in एक स्वतंत्र छात्र सहायता उपकरण है और किसी भी सरकारी भर्ती बोर्ड से संबद्ध नहीं है। 100% सुरक्षित स्थानीय ब्राउज़र प्रोसेसिंग।"
+            },
+            en: {
+                nav_home: "Home",
+                tab_compressor: "Image Compressor (MB to KB)",
+                tab_ojas_photo: "OJAS Photo",
+                tab_ojas_sign: "OJAS Sign",
+                tab_ssc_photo: "SSC Photo",
+                tab_ssc_sign: "SSC Sign",
+                tab_bank_photo: "Bank / IBPS",
+                tab_custom: "Custom Size",
+                hero_pill: "100% Free, Ultra-Fast & Secure Client-Side Compression",
+                hero_title: "Image Compressor (MB to KB)",
+                hero_sub: "Compress any high-resolution photo (2 MB, 5 MB, 10 MB, 25 MB) to your exact target KB size without losing quality.",
+                lbl_upload_preview: "Photo Upload & Live Preview",
+                status_pending: "Awaiting Upload",
+                status_ready: "Compression Ready!",
+                drop_title: "Click here or drag and drop your photo",
+                drop_subtitle: "JPG, PNG, WEBP — up to 25 MB supported",
+                btn_choose_file: "Choose from Gallery",
+                btn_take_photo: "Take Photo with Camera",
+                btn_change_photo: "Change Photo",
+                btn_retake: "Retake",
+                lbl_stats_heading: "Compression Stats (Before vs After)",
+                lbl_orig_size: "Original Size",
+                lbl_new_size: "Compressed Size",
+                lbl_target_kb: "Target Size (in KB):",
+                lbl_quick_presets: "Quick Preset Buttons:",
+                lbl_allow_resize_title: "Allow resize to reach target size",
+                lbl_allow_resize_desc: "Default OFF: original dimensions (Width × Height) will stay 100% unchanged.",
+                lbl_resize_title: "Optional Dimensions (Width & Height)",
+                lbl_width: "Width (px):",
+                lbl_height: "Height (px):",
+                lbl_aspect_ratio: "Lock Aspect Ratio",
+                btn_reset_dims: "Reset to Original",
+                badge_dims_unchanged: "✓ Dimensions Unchanged (100% Original)",
+                lbl_sharp_title: "Studio-Grade Sharpening Filter Active",
+                lbl_sharp_desc: "Keeps eyes, facial details, and edges sharp even when drastically reducing MB to KB.",
+                btn_download: "Download Compressed Photo (JPG)",
+                btn_back_home: "← Back to Main Portal",
+                faq_heading: "Frequently Asked Questions (FAQ)",
+                faq_sub: "Everything you need to know about photo compression and size reduction",
+                faq1_q: "How to compress a photo from MB to KB?",
+                faq1_a: "Select your photo from gallery or snap with camera. Choose your desired target KB size (e.g. 20 KB, 50 KB, 100 KB). Our ultra-fast engine compresses it in 1 second for instant download.",
+                faq2_q: "Is my photo uploaded to any server?",
+                faq2_a: "No, absolutely not! FormPhoto.in operates 100% client-side. Your photo is processed locally inside your browser and never leaves your device.",
+                faq3_q: "Will compression cause the photo to become blurry?",
+                faq3_a: "No! Our tool preserves pixel resolution whenever possible and applies a studio-grade unsharp mask filter so facial contours, eyes, and text stay crisp.",
+                faq4_q: "Which file formats are supported?",
+                faq4_a: "You can upload JPG, JPEG, PNG, WEBP, and more. The downloaded file is optimized standard JPG compatible with all exam and job portals.",
+                faq5_q: "Can I directly take a photo using my phone's camera?",
+                faq5_a: "Yes! Simply tap 'Take Photo with Camera' to capture a live photo and compress it immediately.",
+                foot_safe: "🔒 100% Secure & Private",
+                foot_privacy: "Privacy Policy",
+                foot_terms: "Terms of Service",
+                foot_contact: "Contact Us",
+                footer_sub: "Disclaimer: FormPhoto.in is an independent candidate assistance utility tool. We are NOT associated with any government agency or recruitment board. 100% Private - local browser processing."
+            }
+        };
+
+        let currentLang = 'gu';
+        let currentImage = null;
+        let originalFile = null;
+        let originalWidth = 0;
+        let originalHeight = 0;
+        let originalBytes = 0;
+        let finalDataUrl = null;
+        let finalBlobUrl = null;
+        let finalBytes = 0;
+        let isCompressing = false;
+        window.finalBytes = 0;
+        window.finalDataUrl = null;
+        window.finalBlobUrl = null;
+        window.isCompressing = false;
+
+        // Elements
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+        const cameraInput = document.getElementById('camera-input');
+        const emptyState = document.getElementById('empty-state');
+        const previewWrapper = document.getElementById('preview-wrapper');
+        const canvas = document.getElementById('output-canvas');
+        const ctx = canvas.getContext('2d');
+        const statusPill = document.getElementById('status-pill');
+        const previewBadge = document.getElementById('preview-badge');
+        const previewBadgeText = document.getElementById('preview-badge-text');
+
+        const statsCard = document.getElementById('stats-card');
+        const origSizeVal = document.getElementById('orig-size-val');
+        const origDimsVal = document.getElementById('orig-dims-val');
+        const newSizeVal = document.getElementById('new-size-val');
+        const newDimsVal = document.getElementById('new-dims-val');
+        const savingsBadge = document.getElementById('savings-badge');
+
+        const targetKbInput = document.getElementById('target-kb-input');
+        const targetKbSlider = document.getElementById('target-kb-slider');
+        const customW = document.getElementById('custom-w');
+        const customH = document.getElementById('custom-h');
+        const aspectRatioToggle = document.getElementById('aspect-ratio-toggle');
+        const allowResizeToggle = document.getElementById('allow-resize-toggle');
+        const dimsBadgeContainer = document.getElementById('dims-badge-container');
+        const dimsBadgePill = document.getElementById('dims-badge-pill');
+        const dimsBadgeIcon = document.getElementById('dims-badge-icon');
+        const dimsBadgeText = document.getElementById('dims-badge-text');
+        const qualityAlert = document.getElementById('quality-alert');
+        const qualityAlertText = document.getElementById('quality-alert-text');
+        const qualityAlertIcon = document.getElementById('quality-alert-icon');
+        const downloadBtn = document.getElementById('download-btn');
+
+        if (allowResizeToggle) {
+            allowResizeToggle.addEventListener('change', () => {
+                queueCompression();
+            });
+        }
+
+        // Language Handling
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('formphoto_lang', lang);
+            applyLanguage(lang);
+        }
+
+        function applyLanguage(lang) {
+            ['gu', 'hi', 'en'].forEach(l => {
+                const b = document.getElementById('lang-' + l);
+                if (b) {
+                    b.className = (l === lang) ? "px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active" : "px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900";
+                }
+            });
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (I18N[lang] && I18N[lang][k]) {
+                    el.textContent = I18N[lang][k];
+                }
+            });
+        }
+
+        // File selection listeners
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length) handleFile(e.target.files[0]);
+        });
+        cameraInput.addEventListener('change', (e) => {
+            if (e.target.files.length) handleFile(e.target.files[0]);
+        });
+
+        // Drag & Drop
+        dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-blue-500', 'bg-blue-50/50'); });
+        dropZone.addEventListener('dragleave', () => { dropZone.classList.remove('border-blue-500', 'bg-blue-50/50'); });
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-blue-500', 'bg-blue-50/50');
+            if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+        });
+
+        function formatBytes(bytes) {
+            if (bytes >= 1048576) {
+                return (bytes / 1048576).toFixed(2) + " MB";
+            }
+            return (bytes / 1024).toFixed(1) + " KB";
+        }
+
+        async function handleFile(file) {
+            if (!file) return;
+            originalFile = file;
+            originalBytes = file.size;
+            origSizeVal.textContent = formatBytes(originalBytes);
+
+            try {
+                if (typeof window.createImageBitmap === 'function') {
+                    const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+                    currentImage = bmp;
+                    originalWidth = bmp.width;
+                    originalHeight = bmp.height;
+                    origDimsVal.textContent = `${originalWidth} × ${originalHeight} px`;
+
+                    customW.value = '';
+                    customH.value = '';
+                    customW.placeholder = originalWidth;
+                    customH.placeholder = originalHeight;
+                    queueCompression();
+                    return;
+                }
+            } catch (err) {
+                console.warn('createImageBitmap fallback to Image', err);
+            }
+
+            let blobUrl;
+            try {
+                blobUrl = URL.createObjectURL(file);
+            } catch (err) {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    loadImageSrc(evt.target.result);
+                };
+                reader.readAsDataURL(file);
+                return;
+            }
+
+            loadImageSrc(blobUrl, true);
+        }
+
+        function loadImageSrc(src, isBlob) {
+            const img = new Image();
+            img.onload = function() {
+                if (isBlob) URL.revokeObjectURL(src);
+                currentImage = img;
+                originalWidth = img.naturalWidth || img.width;
+                originalHeight = img.naturalHeight || img.height;
+                origDimsVal.textContent = `${originalWidth} × ${originalHeight} px`;
+
+                customW.value = '';
+                customH.value = '';
+                customW.placeholder = originalWidth;
+                customH.placeholder = originalHeight;
+
+                queueCompression();
+            };
+            img.onerror = function() {
+                if (isBlob) URL.revokeObjectURL(src);
+                alert((currentLang === 'en') ? "Unable to load image. Please select a valid JPG/PNG file." : "આ ફોટો લોડ થઈ શક્યો નથી. કૃપા કરીને સામાન્ય JPG / PNG ફોટો પસંદ કરો.");
+            };
+            img.src = src;
+        }
+
+        // Target KB Sync Controls
+        targetKbInput.addEventListener('input', () => {
+            let val = parseInt(targetKbInput.value) || 50;
+            if (val < 5) val = 5;
+            targetKbSlider.value = Math.min(val, 1000);
+            updateActivePresetButton(val);
+            queueCompression();
+        });
+
+        targetKbSlider.addEventListener('input', () => {
+            targetKbInput.value = targetKbSlider.value;
+            updateActivePresetButton(parseInt(targetKbSlider.value));
+            queueCompression();
+        });
+
+        function setTargetKb(kb) {
+            targetKbInput.value = kb;
+            targetKbSlider.value = Math.min(kb, 1000);
+            updateActivePresetButton(kb);
+            queueCompression();
+        }
+
+        function updateActivePresetButton(kb) {
+            document.querySelectorAll('.clay-preset-btn').forEach(btn => {
+                if (parseInt(btn.textContent) === kb) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        // Optional Resize Controls
+        function toggleResizeAccordion() {
+            const body = document.getElementById('resize-body');
+            const chevron = document.getElementById('resize-chevron');
+            if (body.classList.contains('hidden')) {
+                body.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+            } else {
+                body.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+            }
+        }
+
+        customW.addEventListener('input', () => {
+            if (aspectRatioToggle.checked && originalWidth && originalHeight) {
+                const w = parseInt(customW.value);
+                if (w > 0) {
+                    customH.value = Math.round(w * (originalHeight / originalWidth));
+                }
+            }
+            queueCompression();
+        });
+
+        customH.addEventListener('input', () => {
+            if (aspectRatioToggle.checked && originalWidth && originalHeight) {
+                const h = parseInt(customH.value);
+                if (h > 0) {
+                    customW.value = Math.round(h * (originalWidth / originalHeight));
+                }
+            }
+            queueCompression();
+        });
+
+        function resetDimensions() {
+            customW.value = '';
+            customH.value = '';
+            queueCompression();
+        }
+
+        // Clean single intermediate step downsampling (avoids repeated multi-halving blur)
+        function getDownsampledCanvas(img, maxW, maxH) {
+            const sw = img.naturalWidth || img.width;
+            const sh = img.naturalHeight || img.height;
+
+            if (sw <= maxW * 2 && sh <= maxH * 2) {
+                return img;
+            }
+
+            // Intermediate step downsampling (at least 50% of original, at least 2x target)
+            const interW = Math.max(Math.round(maxW * 2), Math.round(sw * 0.5));
+            const interH = Math.max(Math.round(maxH * 2), Math.round(sh * 0.5));
+
+            const interCanvas = document.createElement('canvas');
+            interCanvas.width = interW;
+            interCanvas.height = interH;
+            const ictx = interCanvas.getContext('2d');
+            ictx.imageSmoothingEnabled = true;
+            ictx.imageSmoothingQuality = 'high';
+            ictx.drawImage(img, 0, 0, interW, interH);
+            return interCanvas;
+        }
+
+        // Studio-grade Unsharp Mask Filter (Optimized)
+        function applyUnsharpMask(cCtx, w, h, strength) {
+            if (w * h > 2500000) return; // Images > 2.5MP are already ultra-sharp; skip CPU overhead
+            try {
+                const imgData = cCtx.getImageData(0, 0, w, h);
+                const data = imgData.data;
+                const buffer = new Uint8ClampedArray(data);
+                const k = strength || 0.48;
+                const center = 1 + 4 * k;
+                for (let y = 1; y < h - 1; y++) {
+                    const row = y * w;
+                    for (let x = 1; x < w - 1; x++) {
+                        const idx = (row + x) * 4;
+                        for (let c = 0; c < 3; c++) {
+                            const top = buffer[((y - 1) * w + x) * 4 + c];
+                            const bottom = buffer[((y + 1) * w + x) * 4 + c];
+                            const left = buffer[(row + x - 1) * 4 + c];
+                            const right = buffer[(row + x + 1) * 4 + c];
+                            const cur = buffer[idx + c];
+                            const val = cur * center - (top + bottom + left + right) * k;
+                            data[idx + c] = val < 0 ? 0 : (val > 255 ? 255 : val);
+                        }
+                    }
+                }
+                cCtx.putImageData(imgData, 0, 0);
+            } catch(e) {}
+        }
+
+        function drawImageToCanvas(targetW, targetH) {
+            canvas.width = targetW;
+            canvas.height = targetH;
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, targetW, targetH);
+
+            if (!currentImage) return;
+            const source = getDownsampledCanvas(currentImage, targetW, targetH);
+            ctx.filter = "contrast(105%) saturate(102%)";
+            ctx.drawImage(source, 0, 0, targetW, targetH);
+            ctx.filter = "none";
+
+            // Apply needle-sharp edge sharpening directly on all canvases <= 2.5MP
+            if (targetW * targetH <= 2500000) {
+                applyUnsharpMask(ctx, targetW, targetH, 0.48);
+            }
+        }
+
+        function getExactBytes(dataUrl) {
+            const head = "data:image/jpeg;base64,";
+            const b64 = dataUrl.startsWith(head) ? dataUrl.slice(head.length) : dataUrl;
+            const padding = (b64.endsWith("==") ? 2 : (b64.endsWith("=") ? 1 : 0));
+            return (b64.length * 3 / 4) - padding;
+        }
+
+        let pendingCompression = false;
+        function queueCompression() {
+            if (isCompressing) {
+                pendingCompression = true;
+                return;
+            }
+            runSmartCompression();
+        }
+
+        async function encodeJpeg(q) {
+            // MozJPEG WebAssembly acceleration if available and canvas <= 2.5MP
+            if (typeof encodeMozJPEG === 'function' && canvas.width * canvas.height <= 2500000) {
+                try {
+                    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const mozQ = Math.max(1, Math.min(100, Math.round(q * 100)));
+                    const res = await encodeMozJPEG(imgData, { quality: mozQ });
+                    return { bytes: res.sizeBytes, url: res.dataUrl, blob: null };
+                } catch(e) {
+                    console.warn('MozJPEG encode fallback:', e);
+                }
+            }
+
+            // Native browser C++ Canvas toBlob (handles 10-25 MB ultra-fast without freeze)
+            return new Promise(resolve => {
+                canvas.toBlob(blob => {
+                    if (!blob) {
+                        const u = canvas.toDataURL('image/jpeg', q);
+                        resolve({ bytes: getExactBytes(u), url: u, blob: null });
+                        return;
+                    }
+                    resolve({ bytes: blob.size, url: null, blob: blob });
+                }, 'image/jpeg', q);
+            });
+        }
+
+        // Smart Compression Engine: Strictly Original Dimensions by Default + Binary Quality Search
+        async function runSmartCompression() {
+            if (!currentImage) return;
+            isCompressing = true;
+            window.isCompressing = true;
+            window.currentImage = currentImage;
+
+            try {
+                const targetKb = parseFloat(targetKbInput.value) || 50;
+                const targetBytes = targetKb * 1024;
+                const allowResize = allowResizeToggle ? allowResizeToggle.checked : false;
+
+                // Check manual resize inputs (if empty, STRICTLY original dimensions!)
+                const manualW = parseInt(customW.value);
+                const manualH = parseInt(customH.value);
+                const reqW = (manualW > 0) ? manualW : originalWidth;
+                const reqH = (manualH > 0) ? manualH : originalHeight;
+
+                let finalW = reqW;
+                let finalH = reqH;
+                let bestResult = null;
+                let bestQuality = 0.5;
+                let targetReached = false;
+                let minPossibleBytes = 0;
+
+                // STEP 1: Draw strictly at target dimensions (No auto downsampling!)
+                drawImageToCanvas(reqW, reqH);
+
+                // Test minimum possible size at quality 0.01
+                const minRes = await encodeJpeg(0.01);
+                minPossibleBytes = minRes.bytes;
+
+                if (minPossibleBytes <= targetBytes) {
+                    // Target IS reachable at these dimensions!
+                    targetReached = true;
+                    bestResult = minRes;
+                    bestQuality = 0.01;
+
+                    let low = 0.01;
+                    let high = 1.00;
+                    // Dynamic steps: 5 steps for huge >4MP photos (ultra-fast), 7-8 steps for regular photos
+                    const maxSteps = (reqW * reqH > 4000000) ? 5 : 8;
+
+                    for (let step = 0; step < maxSteps; step++) {
+                        const mid = Math.round(((low + high) / 2) * 100) / 100;
+                        const curRes = await encodeJpeg(mid);
+                        if (curRes.bytes <= targetBytes) {
+                            bestResult = curRes;
+                            bestQuality = mid;
+                            low = mid + 0.01; // try higher quality
+                        } else {
+                            high = mid - 0.01; // too big, lower quality
+                        }
+                        if (low > high) break;
+                    }
+                } else {
+                    // At quality 0.01, size is STILL > targetBytes
+                    if (!allowResize) {
+                        // STRICT REQUIREMENT: DO NOT RESIZE! Keep exact original dimensions!
+                        bestResult = minRes;
+                        bestQuality = 0.01;
+                        targetReached = false;
+                        finalW = reqW;
+                        finalH = reqH;
+                    } else {
+                        // User explicitly turned ON "Allow resize to reach target"
+                        const scaleCandidates = [0.90, 0.80, 0.70, 0.60, 0.50, 0.40, 0.30, 0.20, 0.15, 0.10, 0.05];
+                        for (let s of scaleCandidates) {
+                            const curW = Math.max(30, Math.round(reqW * s));
+                            const curH = Math.max(30, Math.round(reqH * s));
+                            drawImageToCanvas(curW, curH);
+
+                            const checkMin = await encodeJpeg(0.01);
+                            if (checkMin.bytes <= targetBytes) {
+                                finalW = curW;
+                                finalH = curH;
+                                targetReached = true;
+                                bestResult = checkMin;
+                                bestQuality = 0.01;
+
+                                let low = 0.01, high = 1.00;
+                                for (let step = 0; step < 7; step++) {
+                                    const mid = Math.round(((low + high) / 2) * 100) / 100;
+                                    const curRes = await encodeJpeg(mid);
+                                    if (curRes.bytes <= targetBytes) {
+                                        bestResult = curRes;
+                                        bestQuality = mid;
+                                        low = mid + 0.01;
+                                    } else {
+                                        high = mid - 0.01;
+                                    }
+                                    if (low > high) break;
+                                }
+                                break;
+                            }
+                        }
+
+                        if (!targetReached) {
+                            bestResult = minRes;
+                            bestQuality = 0.01;
+                            finalW = reqW;
+                            finalH = reqH;
+                        }
+                    }
+                }
+
+                if (bestResult.url) {
+                    finalDataUrl = bestResult.url;
+                } else if (bestResult.blob) {
+                    if (finalBlobUrl) URL.revokeObjectURL(finalBlobUrl);
+                    finalBlobUrl = URL.createObjectURL(bestResult.blob);
+                    finalDataUrl = finalBlobUrl;
+                }
+
+                finalBytes = bestResult.bytes;
+                window.finalDataUrl = finalDataUrl;
+                window.finalBlobUrl = finalBlobUrl;
+                window.finalBytes = finalBytes;
+                window.finalW = finalW;
+                window.finalH = finalH;
+                window.finalQuality = bestQuality;
+                window.targetReached = targetReached;
+                window.minPossibleBytes = minPossibleBytes;
+
+                updateUI(finalW, finalH, bestQuality, targetReached, minPossibleBytes);
+            } catch (err) {
+                console.error('runSmartCompression error:', err);
+            } finally {
+                isCompressing = false;
+                window.isCompressing = false;
+            }
+
+            if (pendingCompression) {
+                pendingCompression = false;
+                setTimeout(runSmartCompression, 20);
+            }
+        }
+
+        function updateUI(w, h, quality, targetReached, minPossibleBytes) {
+            emptyState.classList.add('hidden');
+            previewWrapper.classList.remove('hidden');
+            statsCard.classList.remove('hidden');
+            downloadBtn.disabled = false;
+
+            // Update stats
+            newSizeVal.textContent = formatBytes(finalBytes);
+            newDimsVal.textContent = `${w} × ${h} px`;
+
+            // Savings calculation
+            const diff = originalBytes - finalBytes;
+            const savingsPercent = Math.max(0, ((diff / originalBytes) * 100)).toFixed(1);
+            savingsBadge.textContent = `-${savingsPercent}% Saved!`;
+
+            // Dimensions Unchanged Verification Badge
+            if (dimsBadgeContainer) {
+                dimsBadgeContainer.classList.remove('hidden');
+                if (w === originalWidth && h === originalHeight) {
+                    dimsBadgePill.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 shadow-sm";
+                    if (dimsBadgeIcon) dimsBadgeIcon.setAttribute('data-lucide', 'check-circle-2');
+                    dimsBadgeText.textContent = (currentLang === 'en')
+                        ? `✓ Dimensions Unchanged (${w} × ${h} px • 100% Original)`
+                        : (currentLang === 'hi'
+                            ? `✓ रेजोल्यूशन अपरिवर्तित (${w} × ${h} px • 100% मूल)`
+                            : `✓ રિઝોલ્યુશન યથાવત (${w} × ${h} px • 100% મૂળ માપ)`);
+                } else {
+                    dimsBadgePill.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-blue-100 text-blue-800 border border-blue-300 shadow-sm";
+                    if (dimsBadgeIcon) dimsBadgeIcon.setAttribute('data-lucide', 'scaling');
+                    dimsBadgeText.textContent = (currentLang === 'en')
+                        ? `Dimensions Resized (${w} × ${h} px)`
+                        : (currentLang === 'hi'
+                            ? `पिक्सल बदले गए (${w} × ${h} px)`
+                            : `પિક્સેલ બદલાયેલ છે (${w} × ${h} px)`);
+                }
+            }
+
+            // Status Pill
+            statusPill.className = "text-[11px] font-bold clay-pill px-3 py-0.5 bg-emerald-50 text-emerald-700";
+            statusPill.textContent = (currentLang === 'en') ? "Compression Ready!" : (currentLang === 'hi' ? "कंप्रेस हो गया!" : "કમ્પ્રેસ થઈ ગયો!");
+
+            // Quality Alert / Warning Message
+            qualityAlert.classList.remove('hidden');
+            const targetKb = parseFloat(targetKbInput.value) || 50;
+            const minKbFormatted = (minPossibleBytes / 1024).toFixed(1);
+
+            if (!targetReached) {
+                // Warning: Target KB is impossible without resizing
+                qualityAlert.className = "p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-semibold flex items-start gap-2.5 shadow-sm";
+                qualityAlertIcon.className = "w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5";
+                qualityAlertIcon.setAttribute('data-lucide', 'alert-triangle');
+
+                if (currentLang === 'en') {
+                    qualityAlertText.innerHTML = `⚠️ Target ${targetKb} KB is not possible at this resolution (${w} × ${h} px).<br>• <strong>Option 1:</strong> Increase target size (minimum possible: ${minKbFormatted} KB).<br>• <strong>Option 2:</strong> Turn on 'Allow Resize' below to allow downscaling.`;
+                } else if (currentLang === 'hi') {
+                    qualityAlertText.innerHTML = `⚠️ इस रेजोल्यूशन (${w} × ${h} px) में ${targetKb} KB संभव नहीं है।<br>• <strong>Option 1:</strong> टारगेट साइज़ बढ़ाएं (न्यूनतम संभव: ${minKbFormatted} KB)।<br>• <strong>Option 2:</strong> नीचे दिए गए 'Allow Resize' को चालू करें।`;
+                } else {
+                    qualityAlertText.innerHTML = `⚠️ આ રિઝોલ્યુશન (${w} × ${h} px) માં ${targetKb} KB શક્ય નથી.<br>• <strong>Option 1:</strong> ટાર્ગેટ સાઇઝ વધારો (ન્યૂનતમ શક્ય: ${minKbFormatted} KB).<br>• <strong>Option 2:</strong> નીચે આપેલ 'Allow Resize' સ્વિચ ચાલુ કરો જેથી પિક્સેલ ઘટી શકે.`;
+                }
+
+                previewBadge.className = "absolute top-2 right-2 bg-amber-600/90 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow";
+                previewBadgeText.textContent = "Original px (Min KB reached)";
+            } else {
+                qualityAlert.className = "p-3 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-semibold flex items-start gap-2.5";
+                qualityAlertIcon.className = "w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5";
+                qualityAlertIcon.setAttribute('data-lucide', 'check-circle-2');
+
+                if (w === originalWidth && h === originalHeight) {
+                    qualityAlertText.textContent = (currentLang === 'en')
+                        ? `✅ Target reached with 100% original dimensions (${w} × ${h} px) preserved!`
+                        : (currentLang === 'hi'
+                            ? `✅ मूल रेजोल्यूशन (${w} × ${h} px) बनाए रखते हुए टारगेट साइज़ प्राप्त हो गई!`
+                            : `✅ મૂળ રિઝોલ્યુશન (${w} × ${h} px) યથાવત રાખીને ટાર્ગેટ સાઇઝ સફળતાપૂર્વક મેળવી લીધી!`);
+                    previewBadgeText.textContent = "100% Original px";
+                } else {
+                    qualityAlertText.textContent = (currentLang === 'en')
+                        ? `✅ Optimal Quality Preserved! Dimensions adjusted to ${w} × ${h} px.`
+                        : (currentLang === 'hi'
+                            ? `✅ बेहतरीन क्वालिटी सुरक्षित! पिक्सल एडजस्ट किए गए (${w} × ${h} px)।`
+                            : `✅ ઉત્કૃષ્ટ ક્વોલિટી સચવાયેલ છે! પિક્સેલ એડજસ્ટ કર્યા (${w} × ${h} px).`);
+                    previewBadgeText.textContent = "Resized HD";
+                }
+                previewBadge.className = "absolute top-2 right-2 bg-emerald-600/90 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow";
+            }
+
+            lucide.createIcons();
+        }
+
+        function downloadCompressed() {
+            if (!finalBlobUrl && !finalDataUrl) return;
+            const a = document.createElement('a');
+            a.download = "compressed-photo.jpg";
+            a.href = finalBlobUrl || finalDataUrl;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('formphoto_lang') || 'gu';
+            currentLang = savedLang;
+            applyLanguage(savedLang);
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

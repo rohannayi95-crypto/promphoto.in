@@ -1,0 +1,763 @@
+﻿<!DOCTYPE html>
+<html lang="gu" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-6281788125402302">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6281788125402302" crossorigin="anonymous"></script>
+    <title>FormPhoto.in | સરકારી ભરતી ફોટો & સહી રીસાઇઝર (OJAS, SSC, Bank)</title>
+    <meta name="description" content="OJAS Gujarat, SSC, UPSC અને IBPS બેંક પરીક્ષા ફોર્મ માટે સત્તાવાર માપ અને KB સાઇઝ બનાવવાના અલગ-અલગ ટૂલ્સ. ૧૦૦% મફત, પ્રાઇવેટ અને સુરક્ષિત.">
+    <link rel="canonical" href="https://photoresizer-wine.vercel.app/">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="FormPhoto.in | સરકારી ભરતી ફોટો & સહી રીસાઇઝર (OJAS, SSC, Bank)">
+    <meta property="og:description" content="OJAS Gujarat, SSC, UPSC અને IBPS બેંક પરીક્ષા ફોર્મ માટે સત્તાવાર માપ અને KB સાઇઝ બનાવવાના અલગ-અલગ ટૂલ્સ.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://photoresizer-wine.vercel.app/">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif;
+            background-color: #edf2f9;
+            color: #1e293b;
+        }
+
+        /* Pure Claymorphism 3D Styles */
+        .clay-surface {
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 12px 16px 32px rgba(165, 180, 205, 0.35),
+                        -8px -8px 24px rgba(255, 255, 255, 0.95),
+                        inset 2px 2px 5px rgba(255, 255, 255, 0.9),
+                        inset -3px -3px 7px rgba(180, 195, 220, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .clay-card {
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 10px 14px 28px rgba(165, 180, 205, 0.3),
+                        -8px -8px 20px rgba(255, 255, 255, 0.95),
+                        inset 3px 3px 6px rgba(255, 255, 255, 0.95),
+                        inset -3px -3px 7px rgba(180, 195, 220, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .clay-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 16px 22px 38px rgba(160, 178, 205, 0.4),
+                        -10px -10px 24px rgba(255, 255, 255, 1),
+                        inset 3px 3px 6px rgba(255, 255, 255, 0.95),
+                        inset -3px -3px 7px rgba(180, 195, 220, 0.22);
+        }
+
+        .clay-pill {
+            background: #f1f5fb;
+            border-radius: 9999px;
+            box-shadow: 4px 6px 12px rgba(165, 180, 205, 0.25),
+                        -3px -3px 8px rgba(255, 255, 255, 0.9),
+                        inset 2px 2px 4px rgba(255, 255, 255, 0.9),
+                        inset -2px -2px 4px rgba(180, 195, 220, 0.2);
+        }
+
+        .clay-btn-active {
+            background: #ffffff;
+            border-radius: 12px;
+            color: #2563eb;
+            font-weight: 800;
+            box-shadow: 4px 5px 10px rgba(165, 180, 205, 0.35),
+                        -2px -2px 6px rgba(255, 255, 255, 0.9),
+                        inset 2px 2px 3px rgba(255, 255, 255, 0.9),
+                        inset -1px -1px 3px rgba(180, 195, 220, 0.2);
+        }
+
+        .clay-icon-bubble {
+            border-radius: 22px;
+            box-shadow: 6px 8px 16px rgba(165, 180, 205, 0.28),
+                        -4px -4px 10px rgba(255, 255, 255, 0.9),
+                        inset 2px 2px 4px rgba(255, 255, 255, 0.7),
+                        inset -2px -2px 4px rgba(0, 0, 0, 0.06);
+        }
+
+        .clay-badge {
+            border-radius: 12px;
+            box-shadow: 3px 4px 8px rgba(165, 180, 205, 0.25),
+                        -2px -2px 6px rgba(255, 255, 255, 0.8),
+                        inset 1px 1px 2px rgba(255, 255, 255, 0.8),
+                        inset -1px -1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .clay-action-btn {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            border-radius: 16px;
+            color: #ffffff;
+            box-shadow: 6px 8px 18px rgba(37, 99, 235, 0.38),
+                        -3px -3px 10px rgba(255, 255, 255, 0.8),
+                        inset 2px 2px 4px rgba(255, 255, 255, 0.35),
+                        inset -2px -2px 4px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s ease;
+        }
+        .clay-action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 8px 12px 24px rgba(37, 99, 235, 0.48),
+                        -3px -3px 10px rgba(255, 255, 255, 0.9),
+                        inset 2px 2px 4px rgba(255, 255, 255, 0.35),
+                        inset -2px -2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Mobile Viewport Safety & Custom Horizontal Scroll */
+        html, body {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#edf2f9] text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Header (Clean Floating Clay Style - 100% Mobile & Multi-Device Responsive) -->
+    <header class="sticky top-0 z-40 px-2 sm:px-4 py-2 sm:py-3">
+        <div class="max-w-6xl mx-auto clay-surface px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+            <a href="index.html" class="flex items-center space-x-2 sm:space-x-3 group min-w-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 clay-icon-bubble bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center text-lg sm:text-xl flex-shrink-0 group-hover:scale-105 transition">
+                    <i data-lucide="camera" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                </div>
+                <div class="truncate">
+                    <span class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900">
+                        FormPhoto<span class="text-blue-600">.in</span>
+                    </span>
+                    <span class="hidden md:inline-block text-[10px] clay-badge bg-blue-50 text-blue-700 px-2 py-0.5 font-bold ml-1.5" data-i18n="badge_official">
+                        ઉમેદવાર સહાયક ટૂલ
+                    </span>
+                </div>
+            </a>
+
+            <!-- Header Right: Clay Language Switcher & Rules Link -->
+            <div class="flex items-center space-x-1.5 sm:space-x-3 flex-shrink-0">
+                
+                <!-- Tri-Language Clay Selector (ગુજરાતી | हिन्दी | English) -->
+                <div class="clay-pill p-1 sm:p-1.5 flex items-center text-[11px] sm:text-xs font-semibold">
+                    <button onclick="changeLanguage('gu')" id="lang-gu" class="px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active">
+                        ગુજરાતી
+                    </button>
+                    <button onclick="changeLanguage('hi')" id="lang-hi" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">
+                        हिन्दी
+                    </button>
+                    <button onclick="changeLanguage('en')" id="lang-en" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">
+                        English
+                    </button>
+                </div>
+
+                <!-- Specs Link -->
+                <a href="#specs" class="hidden lg:flex text-xs font-bold text-slate-700 hover:text-blue-600 clay-pill px-3.5 py-1.5 transition items-center gap-1.5">
+                    <i data-lucide="book-open" class="w-4 h-4 text-blue-600"></i>
+                    <span data-i18n="nav_specs">પરીક્ષા નિયમો (Rules)</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Clay Sub-Navigation Tabs with Smooth Horizontal Touch Scroll -->
+        <div class="max-w-6xl mx-auto mt-2 px-1 sm:px-2 overflow-x-auto no-scrollbar">
+            <div class="flex space-x-2 py-1 min-w-max">
+                <a href="image-compressor.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    🗜️ <span data-i18n="tab_compressor">MB to KB</span>
+                </a>
+                <a href="ojas-photo.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    🎯 <span data-i18n="tab_ojas_photo">OJAS Photo</span>
+                </a>
+                <a href="ojas-signature.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    ✍️ <span data-i18n="tab_ojas_sign">OJAS Sign</span>
+                </a>
+                <a href="ssc-photo.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    🏛️ <span data-i18n="tab_ssc_photo">SSC Photo</span>
+                </a>
+                <a href="ssc-signature.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    ✒️ <span data-i18n="tab_ssc_sign">SSC Sign</span>
+                </a>
+                <a href="bank-photo.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    🏦 <span data-i18n="tab_bank_photo">Bank / IBPS</span>
+                </a>
+                <a href="custom-resizer.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    ⚙️ <span data-i18n="tab_custom">Custom Size</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Portal Content -->
+    <main class="max-w-6xl mx-auto px-4 py-8 sm:py-10 flex-grow w-full space-y-10">
+        
+        <!-- Hero Section (Clay Pill Badge + Heading) -->
+        <div class="text-center max-w-3xl mx-auto">
+            <div class="inline-flex items-center gap-2 clay-pill bg-white/90 text-blue-700 px-4 py-1.5 text-xs font-bold mb-4">
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+                <span data-i18n="hero_pill">GPSC, OJAS, SSC, UPSC & IBPS સત્તાવાર નિયમો મુજબ ૧૦૦% માન્ય</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight" data-i18n="hero_title">
+                તમારે કયા ફોર્મ માટે <span class="text-blue-600">ફોટો કે સહી</span> બનાવવી છે?
+            </h1>
+            <p class="mt-2.5 text-sm sm:text-base text-slate-600 max-w-xl mx-auto font-medium" data-i18n="hero_sub">
+                નીચેથી તમારી પરીક્ષા પસંદ કરો. દરેક પેજ પર સત્તાવાર માપ અને સાઇઝ પહેલેથી સેટ કરેલી છે:
+            </p>
+        </div>
+
+        <!-- 6 CLAYMORPHISM 3D CARDS GRID -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 items-stretch">
+            
+            <!-- CARD 1: OJAS Photo -->
+            <a href="ojas-photo.html" class="group clay-card p-5 sm:p-6 flex flex-col justify-between h-full">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 clay-icon-bubble bg-gradient-to-tr from-blue-500 to-indigo-500 text-white flex items-center justify-center text-2xl group-hover:scale-110 transition duration-300">
+                            🎯
+                        </div>
+                        <span class="clay-badge bg-blue-50 text-blue-700 font-extrabold text-xs px-2.5 py-1">≤ 15 KB</span>
+                    </div>
+
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-blue-600 transition" data-i18n="card1_title">OJAS Photo Resizer</h2>
+                    <p class="text-xs text-slate-500 mt-2 font-medium leading-relaxed" data-i18n="card1_desc">GPSC, તલાટી, જુનિયર ક્લાર્ક, ફોરેસ્ટ અને પોલીસ ભરતી માટે પરફેક્ટ માપ.</p>
+                    
+                    <div class="mt-4 pt-3 border-t border-slate-100/80 text-xs text-slate-600 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400 font-medium" data-i18n="lbl_dims">માપ:</span>
+                            <span class="font-bold text-slate-800" data-i18n="card1_spec1">5 cm × 3.6 cm (300×400 px)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400 font-medium" data-i18n="lbl_limit">લિમિટ:</span>
+                            <span class="font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-lg" data-i18n="card1_spec2">મહત્તમ 15 KB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-2 flex items-center justify-between text-blue-600 font-bold text-xs group-hover:translate-x-1 transition">
+                    <span data-i18n="card1_btn">OJAS ફોટો બનાવો</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </div>
+            </a>
+
+            <!-- CARD 2: OJAS Sign -->
+            <a href="ojas-signature.html" class="group clay-card p-5 sm:p-6 flex flex-col justify-between h-full">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 clay-icon-bubble bg-gradient-to-tr from-indigo-500 to-purple-500 text-white flex items-center justify-center text-2xl group-hover:scale-110 transition duration-300">
+                            ✍️
+                        </div>
+                        <span class="clay-badge bg-indigo-50 text-indigo-700 font-extrabold text-xs px-2.5 py-1">≤ 15 KB</span>
+                    </div>
+
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition" data-i18n="card2_title">OJAS સહી રીસાઇઝર</h2>
+                    <p class="text-xs text-slate-500 mt-2 font-medium leading-relaxed" data-i18n="card2_desc">પીળા કાગળવાળી સહીને ઓટોમેટિક ૧૦૦% ચોખ્ખી સફેદ કાગળ પર કન્વર્ટ કરે છે.</p>
+                    
+                    <div class="mt-4 pt-3 border-t border-slate-100/80 text-xs text-slate-600 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400 font-medium" data-i18n="lbl_dims">માપ:</span>
+                            <span class="font-bold text-slate-800" data-i18n="card2_spec1">2.5 cm × 7.5 cm (400×160 px)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400 font-medium" data-i18n="lbl_limit">લિમિટ:</span>
+                            <span class="font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-lg" data-i18n="card2_spec2">મહત્તમ 15 KB (વ્હાઇટનર સાથે)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-2 flex items-center justify-between text-indigo-600 font-bold text-xs group-hover:translate-x-1 transition">
+                    <span data-i18n="card2_btn">OJAS સહી બનાવો</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </div>
+            </a>
+
+            <!-- CARD 3: SSC Photo -->
+            <a href="ssc-photo.html" class="group clay-card p-5 sm:p-6 flex flex-col justify-between h-full">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 clay-icon-bubble bg-gradient-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center text-2xl group-hover:scale-110 transition duration-300">
+                            🏛️
+                        </div>
+                        <span class="clay-badge bg-amber-50 text-amber-800 font-extrabold text-xs px-2.5 py-1">20-50 KB</span>
+                    </div>
+
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-amber-600 transition" data-i18n="card3_title">SSC Photo Maker (DOP)</h2>
+                    <p class="text-xs text-slate-500 mt-2 font-medium leading-relaxed" data-i18n="card3_desc">SSC CGL, CHSL, MTS, GD માટે નામ અને ફોટો પાડ્યાની તારીખ (DOP) સાથે.</p>
+                    
+                    <div class="mt-4 pt-3 border-t border-slate-100/80 text-xs text-slate-600 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400 font-medium" data-i18n="lbl_dims">માપ:</span>
+                            <span class="font-bold text-slate-800" data-i18n="card3_spec1">3.5 cm × 4.5 cm (350×450 px)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400 font-medium" data-i18n="lbl_limit">લિમિટ:</span>
+                            <span class="font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-lg" data-i18n="card3_spec2">20 KB થી 50 KB વચ્ચે</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-2 flex items-center justify-between text-amber-600 font-bold text-xs group-hover:translate-x-1 transition">
+                    <span data-i18n="card3_btn">SSC ફોટો બનાવો</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </div>
+            </a>
+
+            <!-- CARD 4: SSC Sign -->
+            <a href="ssc-signature.html" class="group clay-card p-5 sm:p-6 flex flex-col justify-between h-full">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 clay-icon-bubble bg-gradient-to-tr from-emerald-500 to-teal-500 text-white flex items-center justify-center text-2xl group-hover:scale-110 transition duration-300">
+                            ✒️
+                        </div>
+                        <span class="clay-badge bg-emerald-50 text-emerald-700 font-extrabold text-xs px-2.5 py-1">10-20 KB</span>
+                    </div>
+
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-emerald-600 transition" data-i18n="card4_title">SSC સહી રીસાઇઝર</h2>
+                    <p class="text-xs text-slate-500 mt-2 font-medium leading-relaxed" data-i18n="card4_desc">SSC ના તમામ ઓનલાઇન ફોર્મ માટે સત્તાવાર ૧૦ થી ૨૦ KB સહી ટૂલ.</p>
+                    
+                    <div class="mt-4 pt-3 border-t border-slate-100/80 text-xs text-slate-600 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400 font-medium" data-i18n="lbl_dims">માપ:</span>
+                            <span class="font-bold text-slate-800" data-i18n="card4_spec1">4.0 cm × 2.0 cm (400×200 px)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400 font-medium" data-i18n="lbl_limit">લિમિટ:</span>
+                            <span class="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg" data-i18n="card4_spec2">10 KB થી 20 KB વચ્ચે</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-2 flex items-center justify-between text-emerald-600 font-bold text-xs group-hover:translate-x-1 transition">
+                    <span data-i18n="card4_btn">SSC સહી બનાવો</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </div>
+            </a>
+
+            <!-- CARD 5: Bank Photo -->
+            <a href="bank-photo.html" class="group clay-card p-5 sm:p-6 flex flex-col justify-between h-full">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 clay-icon-bubble bg-gradient-to-tr from-cyan-500 to-blue-600 text-white flex items-center justify-center text-2xl group-hover:scale-110 transition duration-300">
+                            🏦
+                        </div>
+                        <span class="clay-badge bg-cyan-50 text-cyan-800 font-extrabold text-xs px-2.5 py-1">20-50 KB</span>
+                    </div>
+
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-cyan-600 transition" data-i18n="card5_title">Bank / IBPS Photo</h2>
+                    <p class="text-xs text-slate-500 mt-2 font-medium leading-relaxed" data-i18n="card5_desc">IBPS PO, Clerk, SBI PO, RBI પરીક્ષાઓ માટે કલર પાસપોર્ટ ફોટો સાઇઝ.</p>
+                    
+                    <div class="mt-4 pt-3 border-t border-slate-100/80 text-xs text-slate-600 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400 font-medium" data-i18n="lbl_dims">માપ:</span>
+                            <span class="font-bold text-slate-800" data-i18n="card5_spec1">4.5 cm × 3.5 cm (350×450 px)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400 font-medium" data-i18n="lbl_limit">લિમિટ:</span>
+                            <span class="font-bold text-cyan-800 bg-cyan-50 px-2 py-0.5 rounded-lg" data-i18n="card5_spec2">20 KB થી 50 KB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-2 flex items-center justify-between text-cyan-700 font-bold text-xs group-hover:translate-x-1 transition">
+                    <span data-i18n="card5_btn">બેંક ફોટો બનાવો</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </div>
+            </a>
+
+            <!-- CARD 6: Custom Resizer -->
+            <a href="custom-resizer.html" class="group clay-card p-5 sm:p-6 flex flex-col justify-between h-full">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 clay-icon-bubble bg-gradient-to-tr from-slate-600 to-slate-800 text-white flex items-center justify-center text-2xl group-hover:scale-110 transition duration-300">
+                            ⚙️
+                        </div>
+                        <span class="clay-badge bg-slate-100 text-slate-700 font-extrabold text-xs px-2.5 py-1" data-i18n="card6_badge">કસ્ટમ KB</span>
+                    </div>
+
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-slate-700 transition" data-i18n="card6_title">કસ્ટમ રીસાઇઝર (Custom)</h2>
+                    <p class="text-xs text-slate-500 mt-2 font-medium leading-relaxed" data-i18n="card6_desc">કોઈપણ અન્ય સરકારી કે પ્રાઇવેટ ફોર્મ માટે પોતાની મરજી મુજબ પિક્સલ અને KB સેટ કરો.</p>
+                    
+                    <div class="mt-4 pt-3 border-t border-slate-100/80 text-xs text-slate-600 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400 font-medium" data-i18n="lbl_dims">માપ:</span>
+                            <span class="font-bold text-slate-800" data-i18n="card6_spec1">પોતાની મરજી મુજબ (Pixels)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400 font-medium" data-i18n="lbl_limit">લિમિટ:</span>
+                            <span class="font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-lg" data-i18n="card6_spec2">5 KB થી 300 KB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-2 flex items-center justify-between text-slate-700 font-bold text-xs group-hover:translate-x-1 transition">
+                    <span data-i18n="card6_btn">કસ્ટમ સાઇઝ બનાવો</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </div>
+            </a>
+
+            <!-- CARD 7: Photo Compressor (MB to KB) -->
+            <a href="image-compressor.html" class="group clay-card p-5 sm:p-6 flex flex-col justify-between h-full border-2 border-rose-500/20 hover:border-rose-500/50">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 clay-icon-bubble bg-gradient-to-tr from-rose-500 to-pink-600 text-white flex items-center justify-center text-2xl group-hover:scale-110 transition duration-300">
+                            🗜️
+                        </div>
+                        <span class="clay-badge bg-rose-50 text-rose-700 font-extrabold text-xs px-2.5 py-1" data-i18n="card7_badge">MB to KB</span>
+                    </div>
+
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-rose-600 transition" data-i18n="card7_title">Photo Compressor (MB to KB)</h2>
+                    <p class="text-xs text-slate-500 mt-2 font-medium leading-relaxed" data-i18n="card7_desc">ગમે તેટલા મોટા ફોટાને (2MB, 5MB, 10MB, 25MB) ક્વોલિટી બગાડ્યા વગર તમારી જોઈતી KB સાઇઝમાં કમ્પ્રેસ કરો.</p>
+                    
+                    <div class="mt-4 pt-3 border-t border-slate-100/80 text-xs text-slate-600 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400 font-medium" data-i18n="lbl_input">ઇનપુટ:</span>
+                            <span class="font-bold text-slate-800" data-i18n="card7_spec1">JPG, PNG, WEBP, કેમેરા</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400 font-medium" data-i18n="lbl_limit">ટાર્ગેટ KB:</span>
+                            <span class="font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-lg" data-i18n="card7_spec2">20, 50, 100, 200, 500 KB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-2 flex items-center justify-between text-rose-600 font-bold text-xs group-hover:translate-x-1 transition">
+                    <span data-i18n="card7_btn">ફોટો કમ્પ્રેસ કરો</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </div>
+            </a>
+
+        </div>
+
+        <!-- Official Specs Reference Section (Clay Style) -->
+        <section class="clay-surface p-4 sm:p-8" id="specs">
+            <h2 class="text-sm sm:text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <div class="w-7 h-7 sm:w-8 sm:h-8 clay-icon-bubble bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="info" class="w-4 h-4 text-blue-600"></i>
+                </div>
+                <span data-i18n="rules_heading">સરકારી ભરતી બોર્ડના સત્તાવાર માપદંડો (Official Specs Quick Reference)</span>
+            </h2>
+
+            <div class="overflow-x-auto no-scrollbar -mx-1 px-1">
+                <table class="w-full min-w-[500px] text-xs text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-200/80 text-slate-600">
+                            <th class="p-3.5 font-bold" data-i18n="th_board">પરીક્ષા બોર્ડ</th>
+                            <th class="p-3.5 font-bold" data-i18n="th_photo">ફોટો માપ & સાઇઝ</th>
+                            <th class="p-3.5 font-bold" data-i18n="th_sign">સહી માપ & સાઇઝ</th>
+                            <th class="p-3.5 font-bold" data-i18n="th_rule">વિશેષ નિયમ</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-700 font-medium">
+                        <tr>
+                            <td class="p-3.5 font-bold text-slate-900" data-i18n="tb_board1">OJAS Gujarat (GPSC/તલાટી)</td>
+                            <td class="p-3.5 font-semibold text-blue-700">5×3.6 cm (≤ 15 KB)</td>
+                            <td class="p-3.5 font-semibold text-blue-700">2.5×7.5 cm (≤ 15 KB)</td>
+                            <td class="p-3.5" data-i18n="tb_rule1">૧૫ KB થી મોટો ફોટો સ્વીકારાશે નહીં.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5 font-bold text-slate-900">SSC (CGL/CHSL/MTS)</td>
+                            <td class="p-3.5 font-semibold text-blue-700">3.5×4.5 cm (20-50 KB)</td>
+                            <td class="p-3.5 font-semibold text-blue-700">4×2 cm (10-20 KB)</td>
+                            <td class="p-3.5" data-i18n="tb_rule2">ફોટો પર નામ અને તારીખ (DOP) જરૂરી.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5 font-bold text-slate-900" data-i18n="tb_board3">IBPS / SBI બેંક</td>
+                            <td class="p-3.5 font-semibold text-blue-700">4.5×3.5 cm (20-50 KB)</td>
+                            <td class="p-3.5 font-semibold text-blue-700">10-20 KB</td>
+                            <td class="p-3.5" data-i18n="tb_rule3">સફેદ કાગળ પર કાળી શાહી.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer with Soft Clay Pill Design -->
+    <footer class="mt-14 pb-8 text-slate-500 text-xs px-2 sm:px-4">
+        <div class="max-w-6xl mx-auto clay-surface px-4 sm:px-6 py-5 sm:py-6 flex flex-col gap-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                <div class="flex items-center space-x-2.5">
+                    <div class="w-7 h-7 clay-icon-bubble bg-blue-600 text-white flex items-center justify-center text-xs font-bold">
+                        F
+                    </div>
+                    <span class="font-extrabold text-slate-900 text-sm">FormPhoto.in</span>
+                    <span>•</span>
+                    <span class="font-medium" data-i18n="foot_safe">🔒 ૧૦૦% સુરક્ષિત અને પ્રાઇવેટ</span>
+                </div>
+                
+                <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 font-semibold text-slate-600 text-xs">
+                    <a href="privacy.html" class="hover:text-blue-600 transition" data-i18n="foot_privacy">Privacy Policy</a>
+                    <span>•</span>
+                    <a href="terms.html" class="hover:text-blue-600 transition" data-i18n="foot_terms">Terms of Service</a>
+                    <span>•</span>
+                    <a href="contact.html" class="hover:text-blue-600 transition" data-i18n="foot_contact">Contact Us</a>
+                </div>
+
+                <div class="flex items-center space-x-2 text-[11px] font-bold text-emerald-600">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500"></i>
+                    <span data-i18n="foot_logs">Zero Server Logs</span>
+                </div>
+            </div>
+            
+            <div class="pt-3 border-t border-slate-200/60 text-center">
+                <p class="text-[11px] text-slate-500" data-i18n="footer_sub">
+                    ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી. તમામ પ્રોસેસિંગ તમારા પોતાના બ્રાઉઝરમાં જ થાય છે.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Multilingual Dictionary Scripts -->
+    <script>
+        const I18N = {
+            gu: {
+                badge_official: "ઉમેદવાર સહાયક ટૂલ",
+                nav_specs: "પરીક્ષા નિયમો (Rules)",
+                tab_ojas_photo: "OJAS Photo",
+                tab_compressor: "MB to KB",
+                tab_ojas_sign: "OJAS Sign",
+                tab_ssc_photo: "SSC Photo",
+                tab_ssc_sign: "SSC Sign",
+                tab_bank_photo: "Bank / IBPS",
+                tab_custom: "Custom Size",
+                hero_pill: "GPSC, OJAS, SSC, UPSC & IBPS સત્તાવાર નિયમો મુજબ ૧૦૦% માન્ય",
+                hero_title: "તમારે કયા ફોર્મ માટે ફોટો કે સહી બનાવવી છે?",
+                hero_sub: "નીચેથી તમારી પરીક્ષા પસંદ કરો. દરેક પેજ પર સત્તાવાર માપ અને સાઇઝ પહેલેથી સેટ કરેલી છે:",
+                lbl_dims: "માપ:",
+                lbl_limit: "લિમિટ:",
+                lbl_input: "ઇનપુટ:",
+                card1_title: "OJAS Photo Resizer",
+                card1_desc: "GPSC, તલાટી, જુનિયર ક્લાર્ક, ફોરેસ્ટ અને પોલીસ ભરતી માટે પરફેક્ટ માપ.",
+                card1_spec1: "5 cm × 3.6 cm (300×400 px)",
+                card1_spec2: "મહત્તમ 15 KB",
+                card1_btn: "OJAS ફોટો બનાવો",
+                card2_title: "OJAS સહી રીસાઇઝર",
+                card2_desc: "પીળા કાગળવાળી સહીને ઓટોમેટિક ૧૦૦% ચોખ્ખી સફેદ કાગળ પર કન્વર્ટ કરે છે.",
+                card2_spec1: "2.5 cm × 7.5 cm (400×160 px)",
+                card2_spec2: "મહત્તમ 15 KB (વ્હાઇટનર સાથે)",
+                card2_btn: "OJAS સહી બનાવો",
+                card3_title: "SSC Photo Maker (DOP)",
+                card3_desc: "SSC CGL, CHSL, MTS, GD માટે નામ અને ફોટો પાડ્યાની તારીખ (DOP) સાથે.",
+                card3_spec1: "3.5 cm × 4.5 cm (350×450 px)",
+                card3_spec2: "20 KB થી 50 KB વચ્ચે",
+                card3_btn: "SSC ફોટો બનાવો",
+                card4_title: "SSC સહી રીસાઇઝર",
+                card4_desc: "SSC ના તમામ ઓનલાઇન ફોર્મ માટે સત્તાવાર ૧૦ થી ૨૦ KB સહી ટૂલ.",
+                card4_spec1: "4.0 cm × 2.0 cm (400×200 px)",
+                card4_spec2: "10 KB થી 20 KB વચ્ચે",
+                card4_btn: "SSC સહી બનાવો",
+                card5_title: "Bank / IBPS Photo",
+                card5_desc: "IBPS PO, Clerk, SBI PO, RBI પરીક્ષાઓ માટે કલર પાસપોર્ટ ફોટો સાઇઝ.",
+                card5_spec1: "4.5 cm × 3.5 cm (350×450 px)",
+                card5_spec2: "20 KB થી 50 KB",
+                card5_btn: "બેંક ફોટો બનાવો",
+                card6_title: "કસ્ટમ રીસાઇઝર (Custom)",
+                card6_desc: "કોઈપણ અન્ય સરકારી કે પ્રાઇવેટ ફોર્મ માટે પોતાની મરજી મુજબ પિક્સલ અને KB સેટ કરો.",
+                card6_badge: "કસ્ટમ KB",
+                card6_spec1: "પોતાની મરજી મુજબ (Pixels)",
+                card6_spec2: "5 KB થી 300 KB",
+                card6_btn: "કસ્ટમ સાઇઝ બનાવો",
+                card7_badge: "MB to KB",
+                card7_title: "Photo Compressor (MB to KB)",
+                card7_desc: "ગમે તેટલા મોટા ફોટાને (2MB, 5MB, 10MB, 25MB) ક્વોલિટી બગાડ્યા વગર તમારી જોઈતી KB સાઇઝમાં કમ્પ્રેસ કરો.",
+                card7_spec1: "JPG, PNG, WEBP, કેમેરા",
+                card7_spec2: "20, 50, 100, 200, 500 KB",
+                card7_btn: "ફોટો કમ્પ્રેસ કરો",
+                rules_heading: "સરકારી ભરતી બોર્ડના સત્તાવાર માપદંડો (Official Specs Quick Reference)",
+                th_board: "પરીક્ષા બોર્ડ",
+                th_photo: "ફોટો માપ & સાઇઝ",
+                th_sign: "સહી માપ & સાઇઝ",
+                th_rule: "વિશેષ નિયમ",
+                tb_board1: "OJAS Gujarat (GPSC/તલાટી)",
+                tb_rule1: "૧૫ KB થી મોટો ફોટો સ્વીકારાશે નહીં.",
+                tb_rule2: "ફોટો પર નામ અને તારીખ (DOP) જરૂરી.",
+                tb_board3: "IBPS / SBI બેંક",
+                tb_rule3: "સફેદ કાગળ પર કાળી શાહી.",
+                footer_sub: "ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી. તમામ પ્રોસેસિંગ તમારા પોતાના બ્રાઉઝરમાં જ થાય છે.",
+                foot_safe: "🔒 ૧૦૦% સુરક્ષિત અને પ્રાઇવેટ",
+                foot_logs: "Zero Server Logs",
+                foot_privacy: "પ્રાઇવસી પોલિસી",
+                foot_terms: "નિયમો અને શરતો",
+                foot_contact: "સંપર્ક કરો"
+            },
+            hi: {
+                badge_official: "उम्मीदवार सहायक टूल",
+                nav_specs: "परीक्षा नियम (Rules)",
+                tab_compressor: "MB से KB",
+                tab_ojas_photo: "OJAS फोटो",
+                tab_ojas_sign: "OJAS हस्ताक्षर",
+                tab_ssc_photo: "SSC फोटो",
+                tab_ssc_sign: "SSC हस्ताक्षर",
+                tab_bank_photo: "बैंक / IBPS",
+                tab_custom: "कस्टम साइज",
+                hero_pill: "GPSC, OJAS, SSC, UPSC और IBPS आधिकारिक नियमों के अनुसार 100% मान्य",
+                hero_title: "आपको किस फॉर्म के लिए फोटो या हस्ताक्षर बनाना है?",
+                hero_sub: "नीचे से अपनी परीक्षा चुनें। प्रत्येक पेज पर आधिकारिक आकार और साइज़ पहले से सेट है:",
+                lbl_dims: "माप:",
+                lbl_limit: "लिमिट:",
+                lbl_input: "इनपुट:",
+                card1_title: "OJAS फोटो रिसाइज़र",
+                card1_desc: "GPSC, तलाटी, क्लर्क, फॉरेस्ट और पुलिस भर्ती के लिए सटीक आकार।",
+                card1_spec1: "5 cm × 3.6 cm (300×400 px)",
+                card1_spec2: "अधिकतम 15 KB",
+                card1_btn: "OJAS फोटो बनाएं",
+                card2_title: "OJAS हस्ताक्षर रिसाइज़र",
+                card2_desc: "पीले कागज वाले हस्ताक्षर को अपने आप 100% साफ सफेद कागज में बदलें।",
+                card2_spec1: "2.5 cm × 7.5 cm (400×160 px)",
+                card2_spec2: "अधिकतम 15 KB (व्हाइटनर सहित)",
+                card2_btn: "OJAS हस्ताक्षर बनाएं",
+                card3_title: "SSC फोटो मेकर (DOP)",
+                card3_desc: "SSC CGL, CHSL, MTS, GD के लिए नाम और तारीख (DOP) के साथ।",
+                card3_spec1: "3.5 cm × 4.5 cm (350×450 px)",
+                card3_spec2: "20 KB से 50 KB के बीच",
+                card3_btn: "SSC फोटो बनाएं",
+                card4_title: "SSC हस्ताक्षर रिसाइज़र",
+                card4_desc: "SSC के सभी फॉर्म के लिए आधिकारिक 10 से 20 KB हस्ताक्षर टूल।",
+                card4_spec1: "4.0 cm × 2.0 cm (400×200 px)",
+                card4_spec2: "10 KB से 20 KB के बीच",
+                card4_btn: "SSC हस्ताक्षर बनाएं",
+                card5_title: "बैंक / IBPS फोटो",
+                card5_desc: "IBPS PO, Clerk, SBI PO, RBI परीक्षाओं के लिए पासपोर्ट फोटो साइज।",
+                card5_spec1: "4.5 cm × 3.5 cm (350×450 px)",
+                card5_spec2: "20 KB से 50 KB",
+                card5_btn: "बैंक फोटो बनाएं",
+                card6_title: "कस्टम रिसाइज़र (Custom)",
+                card6_desc: "किसी भी अन्य सरकारी या निजी फॉर्म के लिए अपनी पसंद के पिक्सल और KB सेट करें।",
+                card6_badge: "कस्टम KB",
+                card6_spec1: "अपनी पसंद अनुसार (Pixels)",
+                card6_spec2: "5 KB से 300 KB",
+                card6_btn: "कस्टम साइज बनाएं",
+                card7_badge: "MB to KB",
+                card7_title: "Photo Compressor (MB से KB)",
+                card7_desc: "किसी भी बड़ी फोटो (2MB, 5MB, 10MB, 25MB) को बिना क्वालिटी खोए मनचाही KB में कंप्रेस करें।",
+                card7_spec1: "JPG, PNG, WEBP, कैमरा",
+                card7_spec2: "20, 50, 100, 200, 500 KB",
+                card7_btn: "फोटो कंप्रेस करें",
+                rules_heading: "सरकारी भर्ती बोर्ड के आधिकारिक नियम (Guidelines Quick Reference)",
+                th_board: "परीक्षा बोर्ड",
+                th_photo: "फोटो माप और साइज़",
+                th_sign: "हस्ताक्षर माप और साइज़",
+                th_rule: "विशेष नियम",
+                tb_board1: "OJAS Gujarat (GPSC/तलाटी)",
+                tb_rule1: "15 KB से बड़ी फोटो स्वीकार नहीं होगी।",
+                tb_rule2: "फोटो पर नाम और तारीख (DOP) जरूरी।",
+                tb_board3: "IBPS / SBI बैंक",
+                tb_rule3: "सफेद कागज पर काली स्याही।",
+                footer_sub: "अस्वीकरण: FormPhoto.in एक स्वतंत्र छात्र सहायता उपकरण है और किसी भी सरकारी भर्ती बोर्ड से संबद्ध नहीं है। 100% सुरक्षित और स्थानीय ब्राउज़र प्रोसेसिंग।",
+                foot_safe: "🔒 100% सुरक्षित और प्राइवेट",
+                foot_logs: "Zero Server Logs",
+                foot_privacy: "प्राइवेसी पॉलिसी",
+                foot_terms: "नियम और शर्तें",
+                foot_contact: "संपर्क करें"
+            },
+            en: {
+                badge_official: "Candidate Utility",
+                nav_specs: "Exam Rules (Specs)",
+                tab_compressor: "MB to KB",
+                tab_ojas_photo: "OJAS Photo",
+                tab_ojas_sign: "OJAS Sign",
+                tab_ssc_photo: "SSC Photo",
+                tab_ssc_sign: "SSC Sign",
+                tab_bank_photo: "Bank / IBPS",
+                tab_custom: "Custom Size",
+                hero_pill: "Compliant with GPSC, OJAS, SSC, UPSC & IBPS Official Guidelines",
+                hero_title: "Which exam form do you need a photo or signature for?",
+                hero_sub: "Choose your exam below. Exact dimensions and KB limits are already pre-configured on each dedicated page:",
+                lbl_dims: "Dimensions:",
+                lbl_limit: "File Limit:",
+                lbl_input: "Input:",
+                card1_title: "OJAS Photo Resizer",
+                card1_desc: "Perfect dimensions for GPSC, Talati, Clerk, Forest & Police exam forms.",
+                card1_spec1: "5 cm × 3.6 cm (300×400 px)",
+                card1_spec2: "Maximum 15 KB",
+                card1_btn: "Create OJAS Photo",
+                card2_title: "OJAS Signature Resizer",
+                card2_desc: "Automatically converts grey/yellow mobile photos to clean white paper signature.",
+                card2_spec1: "2.5 cm × 7.5 cm (400×160 px)",
+                card2_spec2: "Maximum 15 KB (With Cleaner)",
+                card2_btn: "Create OJAS Signature",
+                card3_title: "SSC Photo Maker (DOP)",
+                card3_desc: "For SSC CGL, CHSL, MTS, GD with Candidate Name & Date of Photo stamp.",
+                card3_spec1: "3.5 cm × 4.5 cm (350×450 px)",
+                card3_spec2: "Between 20 KB and 50 KB",
+                card3_btn: "Create SSC Photo",
+                card4_title: "SSC Signature Resizer",
+                card4_desc: "Official 10 to 20 KB signature utility for all SSC online recruitments.",
+                card4_spec1: "4.0 cm × 2.0 cm (400×200 px)",
+                card4_spec2: "Between 10 KB and 20 KB",
+                card4_btn: "Create SSC Signature",
+                card5_title: "Bank / IBPS Photo Resizer",
+                card5_desc: "Passport photo dimensions for IBPS PO, Clerk, SBI PO, RBI applications.",
+                card5_spec1: "4.5 cm × 3.5 cm (350×450 px)",
+                card5_spec2: "20 KB to 50 KB",
+                card5_btn: "Create Bank Photo",
+                card6_title: "Custom Photo Resizer",
+                card6_desc: "Set your own custom width, height, and target KB for any admission or job form.",
+                card6_badge: "Custom KB",
+                card6_spec1: "Custom Dimensions (Pixels)",
+                card6_spec2: "5 KB to 300 KB",
+                card6_btn: "Create Custom Size",
+                card7_badge: "MB to KB",
+                card7_title: "Photo Compressor (MB to KB)",
+                card7_desc: "Compress any large photo (2MB, 5MB, 10MB, 25MB) to your exact target KB size without quality loss.",
+                card7_spec1: "JPG, PNG, WEBP, Camera",
+                card7_spec2: "20, 50, 100, 200, 500 KB",
+                card7_btn: "Compress Photo Now",
+                rules_heading: "Official Examination Specifications Quick Reference",
+                th_board: "Exam Board",
+                th_photo: "Photo Specs",
+                th_sign: "Signature Specs",
+                th_rule: "Special Rule",
+                tb_board1: "OJAS Gujarat (GPSC/Talati)",
+                tb_rule1: "Photos over 15 KB are strictly rejected.",
+                tb_rule2: "Name and Date of Photo (DOP) required.",
+                tb_board3: "IBPS / SBI Bank",
+                tb_rule3: "Black ink on clear white paper.",
+                footer_sub: "Disclaimer: FormPhoto.in is an independent candidate assistance utility tool. We are NOT associated with any government agency or recruitment board. 100% Private - all processing happens locally in your browser.",
+                foot_safe: "🔒 100% Secure & Private",
+                foot_logs: "Zero Server Logs",
+                foot_privacy: "Privacy Policy",
+                foot_terms: "Terms of Service",
+                foot_contact: "Contact Us"
+            }
+        };
+
+        function changeLanguage(lang) {
+            localStorage.setItem('formphoto_lang', lang);
+            applyLanguage(lang);
+        }
+
+        function applyLanguage(lang) {
+            ['gu', 'hi', 'en'].forEach(l => {
+                const b = document.getElementById('lang-' + l);
+                if (b) {
+                    if (l === lang) {
+                        b.className = "px-3 py-1 rounded-xl transition clay-btn-active";
+                    } else {
+                        b.className = "px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900";
+                    }
+                }
+            });
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (I18N[lang] && I18N[lang][k]) {
+                    el.textContent = I18N[lang][k];
+                }
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('formphoto_lang') || 'gu';
+            applyLanguage(savedLang);
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

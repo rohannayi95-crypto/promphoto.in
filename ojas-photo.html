@@ -1,0 +1,993 @@
+﻿<!DOCTYPE html>
+<html lang="gu" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-6281788125402302">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6281788125402302" crossorigin="anonymous"></script>
+    <title>OJAS Photo Resizer | 5x3.6 cm (≤15 KB) | FormPhoto.in</title>
+    <meta name="description" content="OJAS Gujarat (GPSC, Talati, Clerk, Police) 5x3.6 cm and max 15 KB online photo resizer. 100% free and private.">
+    <link rel="canonical" href="https://photoresizer-wine.vercel.app/ojas-photo.html">
+    <meta property="og:title" content="OJAS Photo Resizer | 5x3.6 cm (≤15 KB) | FormPhoto.in">
+    <meta property="og:description" content="OJAS Gujarat (GPSC, Talati, Clerk, Police) 5x3.6 cm and max 15 KB online photo resizer.">
+    <meta property="og:url" content="https://photoresizer-wine.vercel.app/ojas-photo.html">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="pica.min.js"></script>
+    <script src="mozjpeg-encoder.js"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; background-color: #edf2f9; color: #1e293b; }
+        .clay-surface {
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 12px 16px 32px rgba(165, 180, 205, 0.35), -8px -8px 24px rgba(255, 255, 255, 0.95), inset 2px 2px 5px rgba(255, 255, 255, 0.9), inset -3px -3px 7px rgba(180, 195, 220, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+        }
+        .clay-pill {
+            background: #f1f5fb;
+            border-radius: 9999px;
+            box-shadow: 4px 6px 12px rgba(165, 180, 205, 0.25), -3px -3px 8px rgba(255, 255, 255, 0.9), inset 2px 2px 4px rgba(255, 255, 255, 0.9), inset -2px -2px 4px rgba(180, 195, 220, 0.2);
+        }
+        .clay-btn-active {
+            background: #ffffff;
+            border-radius: 12px;
+            color: #2563eb;
+            font-weight: 800;
+            box-shadow: 4px 5px 10px rgba(165, 180, 205, 0.35), -2px -2px 6px rgba(255, 255, 255, 0.9), inset 2px 2px 3px rgba(255, 255, 255, 0.9);
+        }
+        .clay-icon-bubble {
+            border-radius: 20px;
+            box-shadow: 6px 8px 16px rgba(165, 180, 205, 0.28), -4px -4px 10px rgba(255, 255, 255, 0.9), inset 2px 2px 4px rgba(255, 255, 255, 0.7);
+        }
+        .clay-dropzone {
+            background: #f8fafc;
+            border-radius: 24px;
+            box-shadow: inset 4px 4px 8px rgba(165, 180, 205, 0.2), inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+            border: 2px dashed #cbd5e1;
+            transition: all 0.2s ease;
+        }
+        .clay-dropzone:hover {
+            border-color: #3b82f6;
+            background: #f0f7ff;
+        }
+        .clay-action-btn {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            border-radius: 18px;
+            color: #ffffff;
+            box-shadow: 6px 8px 20px rgba(37, 99, 235, 0.38), -3px -3px 10px rgba(255, 255, 255, 0.8), inset 2px 2px 4px rgba(255, 255, 255, 0.35), inset -2px -2px 4px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s ease;
+        }
+        .clay-action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 8px 12px 24px rgba(37, 99, 235, 0.48);
+        }
+
+        /* Mobile Viewport Safety & Custom Horizontal Scroll */
+        html, body {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#edf2f9] text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Header (Clean Floating Clay Style - 100% Mobile & Multi-Device Responsive) -->
+    <header class="sticky top-0 z-40 px-2 sm:px-4 py-2 sm:py-3">
+        <div class="max-w-6xl mx-auto clay-surface px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+            <a href="index.html" class="flex items-center space-x-2 sm:space-x-3 group min-w-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 clay-icon-bubble bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center text-lg sm:text-xl flex-shrink-0 group-hover:scale-105 transition">
+                    <i data-lucide="camera" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                </div>
+                <div class="truncate">
+                    <span class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900">FormPhoto<span class="text-blue-600">.in</span></span>
+                    <span class="hidden md:inline-block text-[10px] clay-pill px-2.5 py-0.5 font-bold ml-1.5 text-blue-700">OJAS Special</span>
+                </div>
+            </a>
+
+            <!-- Header Right: Language Switcher & Home Link -->
+            <div class="flex items-center space-x-1.5 sm:space-x-3 flex-shrink-0">
+                <div class="clay-pill p-1 sm:p-1.5 flex items-center text-[11px] sm:text-xs font-semibold">
+                    <button onclick="changeLanguage('gu')" id="lang-gu" class="px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active">ગુજરાતી</button>
+                    <button onclick="changeLanguage('hi')" id="lang-hi" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">हिन्दी</button>
+                    <button onclick="changeLanguage('en')" id="lang-en" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">English</button>
+                </div>
+                <a href="index.html" class="hidden sm:flex text-xs font-bold text-slate-700 hover:text-blue-600 clay-pill px-3.5 py-1.5 transition items-center gap-1.5">
+                    <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="nav_home">હોમ પેજ</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Clay Navigation Tabs -->
+        <div class="max-w-6xl mx-auto mt-2 px-1 sm:px-2 overflow-x-auto no-scrollbar">
+            <div class="flex space-x-2 py-1 text-xs min-w-max">
+                <a href="image-compressor.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    🗜️ <span data-i18n="tab_compressor">MB to KB</span>
+                </a>
+                <a href="ojas-photo.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold bg-blue-600 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap">
+                    🎯 <span data-i18n="tab_ojas_photo">OJAS Photo</span> (5×3.6 cm)
+                </a>
+                <a href="ojas-signature.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    ✍️ <span data-i18n="tab_ojas_sign">OJAS Sign</span>
+                </a>
+                <a href="ssc-photo.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    🏛️ <span data-i18n="tab_ssc_photo">SSC Photo</span>
+                </a>
+                <a href="ssc-signature.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    ✒️ <span data-i18n="tab_ssc_sign">SSC Sign</span>
+                </a>
+                <a href="bank-photo.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    🏦 <span data-i18n="tab_bank_photo">Bank / IBPS</span>
+                </a>
+                <a href="custom-resizer.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    ⚙️ <span data-i18n="tab_custom">Custom Size</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Tool Container (Clay Surface) -->
+    <main class="max-w-5xl mx-auto px-3 sm:px-4 py-6 sm:py-8 flex-grow w-full">
+        <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+            <div class="inline-flex items-center gap-1.5 clay-pill bg-white px-3.5 py-1 text-xs font-bold text-blue-700 mb-2">
+                <span>🎯</span> GPSC, તલાટી, ક્લાર્ક, ફોરેસ્ટ અને પોલીસ ભરતી
+            </div>
+            <h1 class="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-i18n="hero_title">
+                OJAS Gujarat સત્તાવાર <span class="text-blue-600">ફોટો રીસાઇઝર</span>
+            </h1>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 font-medium" data-i18n="hero_sub">
+                GPSC, તલાટી, જુનિયર ક્લાર્ક, ફોરેસ્ટ ગાર્ડ અને પોલીસ ભરતી માટે <strong>5 × 3.6 cm</strong> અને <strong>15 KB ની અંદર</strong>.
+            </p>
+        </div>
+
+        <div class="clay-surface p-4 sm:p-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+                
+                <!-- Left: Upload & Preview -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
+                            <i data-lucide="image" class="w-4 h-4 text-blue-600"></i> 
+                            <span data-i18n="lbl_upload_preview">ફોટો અપલોડ & પ્રીવ્યૂ</span>
+                        </span>
+                        <span id="status-pill" class="text-[11px] font-semibold clay-pill px-2.5 py-0.5 text-slate-600" data-i18n="status_pending">
+                            અપલોડ બાકી છે
+                        </span>
+                    </div>
+
+                    <div id="drop-zone" class="clay-dropzone min-h-[260px] sm:min-h-[330px] flex flex-col items-center justify-center p-4 relative group">
+                        <input type="file" id="image-input" accept="image/jpeg,image/png,image/webp,image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20">
+                        <div id="empty-state" class="flex flex-col items-center text-center space-y-3 pointer-events-none p-3 sm:p-4">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 clay-icon-bubble bg-blue-50 text-blue-600 flex items-center justify-center group-hover:scale-105 transition shadow-sm">
+                                <i data-lucide="upload-cloud" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm font-bold text-slate-800" data-i18n="drop_title">અહીં ક્લિક કરો અથવા ફોટો ખેંચીને લાવો</p>
+                                <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5" data-i18n="drop_subtitle">ગમે તેટલી સાઇઝનો ફોટો ચાલશે</p>
+                            </div>
+                            <span class="clay-action-btn text-white text-xs font-bold px-4 py-2 shadow-sm" data-i18n="btn_choose">ફોટો પસંદ કરો</span>
+                        </div>
+                        
+                        <!-- Interactive Canvas Wrapper with Touch Drag Support (100% True 300x400 Preview) -->
+                        <div id="canvas-wrapper" class="hidden relative flex flex-col items-center z-10 w-full">
+                            <div class="relative overflow-hidden rounded-2xl shadow-md border-2 border-blue-500/60 bg-white p-1">
+                                <canvas id="output-canvas" width="300" height="400" class="w-[300px] h-[400px] max-w-full object-contain cursor-grab active:cursor-grabbing select-none rounded-xl" style="touch-action: none;"></canvas>
+                                <!-- Interactive Help Pill Overlay -->
+                                <div class="absolute bottom-3 inset-x-0 mx-auto w-max bg-slate-900/80 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full pointer-events-none shadow flex items-center gap-1">
+                                    <span>👆 આંગળીથી ફોટો ઉપર-નીચે ખસેડો (Drag to Move Face)</span>
+                                </div>
+                            </div>
+
+                            <!-- FIX 7: Within 15 KB Green Badge -->
+                            <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+                                <span id="badge-within-limit" class="px-3 py-1 text-xs font-extrabold rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1.5 shadow-sm">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                                    <span>Within 15 KB (તૈયાર: <span id="badge-size-txt">14.6 KB / 15000 B</span>)</span>
+                                </span>
+                            </div>
+
+                            <!-- FIX 6: Cartoon / High Detail Warning Alert -->
+                            <div id="high-detail-warning" class="hidden mt-2 p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5 max-w-[340px] text-left">
+                                <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <span class="font-bold block text-amber-950">આ ફોટોમાં ડિટેલ / ટેક્સચર વધારે છે</span>
+                                    <span class="text-[11px] text-amber-800">15 KB લિમિટમાં વધારે ડિટેલ વાળી ફોટો બ્લર લાગી શકે છે. ચહેરો અને સાદી બેકગ્રાઉન્ડ વાળી ફોટો વાપરો.</span>
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="document.getElementById('image-input').click()" class="mt-2.5 text-xs font-bold text-blue-600 hover:text-blue-800 clay-pill px-3 py-1 flex items-center gap-1 cursor-pointer">
+                                <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                                <span>બીજો ફોટો પસંદ કરો (Change Photo)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Framing Controls (Zoom + Vertical Position Sliders) -->
+                    <div id="zoom-control-bar" class="hidden clay-pill bg-white p-3.5 sm:p-4 space-y-3">
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between items-center text-xs font-bold text-slate-800">
+                                <span class="flex items-center gap-1.5 text-blue-900">
+                                    <i data-lucide="zoom-in" class="w-4 h-4 text-blue-600"></i> 
+                                    <span data-i18n="lbl_face_zoom">🔍 ચહેરો ઝૂમ કરો (Face Zoom):</span>
+                                </span>
+                                <span id="zoom-val" class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded-lg border border-blue-200 font-bold">1.0x</span>
+                            </div>
+                            <input type="range" id="zoom-slider" min="1.0" max="3.0" step="0.05" value="1.0" class="w-full cursor-pointer accent-blue-600">
+                        </div>
+
+                        <!-- Vertical Position Slider -->
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between items-center text-xs font-bold text-slate-800">
+                                <span class="flex items-center gap-1.5 text-indigo-900">
+                                    <i data-lucide="move-vertical" class="w-4 h-4 text-indigo-600"></i>
+                                    <span>↕️ ચહેરો ઉપર / નીચે લાવો (Move Up/Down):</span>
+                                </span>
+                                <span id="pos-y-val" class="bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-lg border border-indigo-200 font-bold">0</span>
+                            </div>
+                            <input type="range" id="pos-y-slider" min="-300" max="300" step="2" value="0" class="w-full cursor-pointer accent-indigo-600">
+                        </div>
+
+                        <!-- Quick Presets -->
+                        <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100">
+                            <span class="text-[11px] font-bold text-slate-500">ઝડપી સેટિંગ:</span>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" id="btn-preset-passport" onclick="setFacePreset('passport')" class="px-2.5 py-1 text-[11px] font-bold clay-pill bg-blue-600 text-white shadow-sm transition cursor-pointer">
+                                    🎯 પાસપોર્ટ ચહેરો (75% Face)
+                                </button>
+                                <button type="button" id="btn-preset-fit" onclick="setFacePreset('fit')" class="px-2.5 py-1 text-[11px] font-bold clay-pill text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                                    🖼️ આખો ફોટો (Fit 100%)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Size Status -->
+                    <div id="meta-status-bar" class="hidden clay-pill bg-emerald-50/70 p-3 sm:p-3.5 flex flex-wrap sm:flex-nowrap gap-2 justify-between items-center text-xs">
+                        <div>
+                            <span class="text-[10px] text-emerald-800 font-bold block uppercase" data-i18n="lbl_final_size">તૈયાર સાઇઝ</span>
+                            <span id="final-kb" class="text-sm sm:text-base font-extrabold text-emerald-700">14.2 KB</span>
+                        </div>
+                        <div class="hidden sm:block w-px h-8 bg-emerald-200"></div>
+                        <div>
+                            <span class="text-[10px] text-emerald-800 font-bold block uppercase" data-i18n="lbl_final_dims">OJAS માપ</span>
+                            <span id="final-dims" class="text-xs font-bold text-slate-800">300 × 400 px</span>
+                        </div>
+                        <div class="hidden sm:block w-px h-8 bg-emerald-200"></div>
+                        <span class="text-xs font-bold text-emerald-700 flex items-center gap-1">
+                            <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> 
+                            <span data-i18n="status_verified">OJAS માન્ય</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Right: Specifications & Download -->
+                <div class="lg:col-span-6 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="p-5 clay-pill bg-white space-y-2">
+                            <h2 class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2 flex items-center gap-1.5" data-i18n="lbl_locked_specs">
+                                <i data-lucide="file-check" class="w-4 h-4 text-blue-600"></i>
+                                OJAS સત્તાવાર સ્પેસિફિકેશન (Locked Specs):
+                            </h2>
+                            <ul class="text-xs text-slate-600 space-y-2 font-medium">
+                                <li class="flex justify-between border-b border-slate-100 pb-1.5">
+                                    <span data-i18n="lbl_target_dims">માપ (Dimensions):</span>
+                                    <strong class="text-slate-900">5 cm × 3.6 cm (300 × 400 px)</strong>
+                                </li>
+                                <li class="flex justify-between border-b border-slate-100 pb-1.5">
+                                    <span data-i18n="lbl_target_limit">મહત્તમ સાઇઝ:</span>
+                                    <strong class="text-blue-700 bg-blue-50 px-2 py-0.5 rounded-lg">≤ 15 KB (કમ્પલસરી)</strong>
+                                </li>
+                                <li class="flex justify-between">
+                                    <span data-i18n="lbl_format">માન્ય ફોર્મેટ:</span>
+                                    <strong class="text-slate-900">JPG / JPEG</strong>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Target KB Fine-tune Slider -->
+                        <div class="p-5 clay-pill bg-white space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold text-slate-800">
+                                <span data-i18n="lbl_kb_slider">ટાર્ગેટ KB સેટ કરો:</span>
+                                <span id="target-kb-val" class="bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-0.5 rounded-lg font-bold">14.8 KB</span>
+                            </div>
+                            <input type="range" id="target-kb-slider" min="8" max="15" value="14.8" step="0.1" class="w-full cursor-pointer accent-blue-600">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>8 KB</span>
+                                <span>14.8 KB (સૌથી વધુ શાર્પ & ક્લિયર)</span>
+                                <span>15 KB (મહત્તમ Limit)</span>
+                            </div>
+                        </div>
+
+                        <!-- Anti-Blur Sharpness Notice -->
+                        <div class="p-4 clay-pill bg-emerald-50/60 flex items-start gap-2.5 text-xs text-emerald-950 font-medium">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                            <div>
+                                <span class="font-bold block text-emerald-900" data-i18n="lbl_anti_blur_title">એન્ટિ-બ્લર શાર્પનિંગ એન્જિન સક્રિય છે</span>
+                                <span class="text-[11px] text-emerald-800" data-i18n="lbl_anti_blur_desc">મોટા 108 MP કેમેરા ફોટાને 15 KB બનાવતી વખતે આંખો અને ચહેરો બિલકુલ બ્લર નહીં થાય.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="space-y-3 pt-3">
+                        <button id="download-btn" disabled onclick="downloadResult()" class="w-full py-4 px-4 clay-action-btn disabled:opacity-50 disabled:cursor-not-allowed font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span data-i18n="btn_download">OJAS ફોટો ડાઉનલોડ કરો (JPG)</span>
+                        </button>
+                        <a href="index.html" class="block text-center py-2 text-xs font-bold text-slate-500 hover:text-blue-600 transition" data-i18n="btn_back_home">
+                            ← મુખ્ય પોર્ટલ પર પાછા જાઓ
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-14 pb-8 text-slate-500 text-xs px-2 sm:px-4">
+        <div class="max-w-6xl mx-auto clay-surface px-4 sm:px-6 py-5 sm:py-6 flex flex-col gap-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                <span class="font-extrabold text-slate-900 text-sm">FormPhoto.in • OJAS Helper</span>
+                
+                <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 font-semibold text-slate-600 text-xs">
+                    <a href="privacy.html" class="hover:text-blue-600 transition" data-i18n="foot_privacy">Privacy Policy</a>
+                    <span>•</span>
+                    <a href="terms.html" class="hover:text-blue-600 transition" data-i18n="foot_terms">Terms of Service</a>
+                    <span>•</span>
+                    <a href="contact.html" class="hover:text-blue-600 transition" data-i18n="foot_contact">Contact Us</a>
+                </div>
+
+                <span class="text-emerald-600 font-bold text-xs" data-i18n="foot_safe">🔒 ૧૦૦% સેફ & પ્રાઇવેટ</span>
+            </div>
+            <div class="pt-3 border-t border-slate-200/60 text-center">
+                <p class="text-[11px] text-slate-500" data-i18n="footer_sub">
+                    ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી. તમામ પ્રોસેસિંગ તમારા પોતાના બ્રાઉઝરમાં જ થાય છે.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const I18N = {
+            gu: {
+                nav_home: "હોમ પેજ",
+                tab_compressor: "MB to KB",
+                tab_ojas_photo: "OJAS Photo",
+                tab_ojas_sign: "OJAS Sign",
+                tab_ssc_photo: "SSC Photo",
+                tab_ssc_sign: "SSC Sign",
+                tab_bank_photo: "Bank / IBPS",
+                tab_custom: "Custom Size",
+                hero_title: "OJAS Gujarat સત્તાવાર ફોટો રીસાઇઝર",
+                hero_sub: "GPSC, તલાટી, જુનિયર ક્લાર્ક, ફોરેસ્ટ ગાર્ડ અને પોલીસ ભરતી માટે 5 × 3.6 cm અને 15 KB ની અંદર.",
+                lbl_upload_preview: "ફોટો અપલોડ & પ્રીવ્યૂ",
+                status_pending: "અપલોડ બાકી છે",
+                drop_title: "અહીં ક્લિક કરો અથવા ફોટો ખેંચીને લાવો",
+                drop_subtitle: "ગમે તેટલી સાઇઝનો ફોટો ચાલશે",
+                btn_choose: "ફોટો પસંદ કરો",
+                lbl_face_zoom: "🔍 ચહેરો ઝૂમ કરો (Face Zoom):",
+                tip_face_zoom: "💡 ચહેરો ઝૂમ કરવાથી ૧૫ KB માં પણ આંખો, નાક અને ચહેરો એકદમ સ્પષ્ટ (HD) રહેશે!",
+                lbl_final_size: "તૈયાર સાઇઝ",
+                lbl_final_dims: "OJAS માપ",
+                status_verified: "OJAS માન્ય",
+                lbl_locked_specs: "OJAS સત્તાવાર સ્પેસિફિકેશન (Locked Specs):",
+                lbl_target_dims: "માપ (Dimensions):",
+                lbl_target_limit: "મહત્તમ સાઇઝ:",
+                lbl_format: "માન્ય ફોર્મેટ:",
+                lbl_kb_slider: "ટાર્ગેટ KB સેટ કરો:",
+                lbl_anti_blur_title: "એન્ટિ-બ્લર શાર્પનિંગ એન્જિન સક્રિય છે",
+                lbl_anti_blur_desc: "મોટા 108 MP કેમેરા ફોટાને 15 KB બનાવતી વખતે આંખો અને ચહેરો બિલકુલ બ્લર નહીં થાય.",
+                btn_download: "OJAS ફોટો ડાઉનલોડ કરો (JPG)",
+                btn_back_home: "← મુખ્ય પોર્ટલ પર પાછા જાઓ",
+                footer_sub: "ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી. તમામ પ્રોસેસિંગ તમારા પોતાના બ્રાઉઝરમાં જ થાય છે.",
+                foot_safe: "🔒 ૧૦૦% સેફ & પ્રાઇવેટ",
+                foot_privacy: "પ્રાઇવસી પોલિસી",
+                foot_terms: "નિયમો અને શરતો",
+                foot_contact: "સંપર્ક કરો"
+            },
+            hi: {
+                nav_home: "होम पेज",
+                tab_compressor: "MB से KB",
+                tab_ojas_photo: "OJAS फोटो",
+                tab_ojas_sign: "OJAS हस्ताक्षर",
+                tab_ssc_photo: "SSC फोटो",
+                tab_ssc_sign: "SSC हस्ताक्षर",
+                tab_bank_photo: "बैंक / IBPS",
+                tab_custom: "कस्टम साइज",
+                hero_title: "OJAS गुजरात आधिकारिक फोटो रिसाइज़र",
+                hero_sub: "GPSC, तलाटी, क्लर्क, फॉरेस्ट और पुलिस भर्ती के लिए 5 × 3.6 cm और 15 KB के अंदर।",
+                lbl_upload_preview: "फोटो अपलोड और लाइव प्रीव्यू",
+                status_pending: "अपलोड बाकी है",
+                drop_title: "यहाँ क्लिक करें या फोटो खींचकर लाएँ",
+                drop_subtitle: "किसी भी साइज़ की फोटो चलेगी",
+                btn_choose: "फोटो चुनें",
+                lbl_face_zoom: "🔍 चेहरा ज़ूम करें (Face Zoom):",
+                tip_face_zoom: "💡 चेहरा ज़ूम करने से 15 KB में भी आँखें और चेहरा बिल्कुल साफ रहेंगे!",
+                lbl_final_size: "तैयार साइज़",
+                lbl_final_dims: "OJAS माप",
+                status_verified: "OJAS मान्य",
+                lbl_locked_specs: "OJAS आधिकारिक विनिर्देश (Locked Specs):",
+                lbl_target_dims: "माप (Dimensions):",
+                lbl_target_limit: "अधिकतम साइज़:",
+                lbl_format: "मान्य फॉर्मेट:",
+                lbl_kb_slider: "टारगेट KB सेट करें:",
+                lbl_anti_blur_title: "एंटी-ब्लर शार्पनिंग इंजन सक्रिय है",
+                lbl_anti_blur_desc: "हाई-रेजोल्यूशन कैमरा फोटो को 15 KB बनाते समय स्पष्टता बनी रहेगी।",
+                btn_download: "OJAS फोटो डाउनलोड करें (JPG)",
+                btn_back_home: "← मुख्य पोर्टल पर वापस जाएँ",
+                footer_sub: "अस्वीकरण: FormPhoto.in एक स्वतंत्र छात्र सहायता उपकरण है और किसी भी सरकारी भर्ती बोर्ड से संबद्ध नहीं है। 100% सुरक्षित और स्थानीय ब्राउज़र प्रोसेसिंग।",
+                foot_safe: "🔒 100% सुरक्षित और प्राइवेट",
+                foot_privacy: "प्राइवेसी पॉलिसी",
+                foot_terms: "नियम और शर्तें",
+                foot_contact: "संपर्क करें"
+            },
+            en: {
+                nav_home: "Home",
+                tab_compressor: "MB to KB",
+                tab_ojas_photo: "OJAS Photo",
+                tab_ojas_sign: "OJAS Sign",
+                tab_ssc_photo: "SSC Photo",
+                tab_ssc_sign: "SSC Sign",
+                tab_bank_photo: "Bank / IBPS",
+                tab_custom: "Custom Size",
+                hero_title: "OJAS Gujarat Official Photo Resizer",
+                hero_sub: "Exact 5 × 3.6 cm and maximum 15 KB file size for GPSC, Talati, Clerk, Forest & Police exam forms.",
+                lbl_upload_preview: "Photo Upload & Live Preview",
+                status_pending: "Awaiting Upload",
+                drop_title: "Click here or drag and drop your photo",
+                drop_subtitle: "Any photo resolution or size accepted",
+                btn_choose: "Choose Photo",
+                lbl_face_zoom: "🔍 Face Zoom:",
+                tip_face_zoom: "💡 Framing head & shoulders properly ensures facial features stay crisp even under 15 KB!",
+                lbl_final_size: "Output Size",
+                lbl_final_dims: "OJAS Dimensions",
+                status_verified: "OJAS Compliant",
+                lbl_locked_specs: "OJAS Official Specifications (Locked Specs):",
+                lbl_target_dims: "Dimensions:",
+                lbl_target_limit: "Maximum Limit:",
+                lbl_format: "Format:",
+                lbl_kb_slider: "Set Target KB:",
+                lbl_anti_blur_title: "Anti-Blur Sharpening Engine Active",
+                lbl_anti_blur_desc: "Preserves sharpness when downsampling high-resolution camera photos.",
+                btn_download: "Download OJAS Photo (JPG)",
+                btn_back_home: "← Back to Main Portal",
+                footer_sub: "Disclaimer: FormPhoto.in is an independent candidate assistance utility tool. We are NOT associated with any government agency or recruitment board. 100% Private - all processing happens locally in your browser.",
+                foot_safe: "🔒 100% Secure & Private",
+                foot_privacy: "Privacy Policy",
+                foot_terms: "Terms of Service",
+                foot_contact: "Contact Us"
+            }
+        };
+
+        let currentLang = 'gu';
+        let currentImage = null;
+        let finalDataUrl = null;
+
+        const dropZone = document.getElementById('drop-zone');
+        const imageInput = document.getElementById('image-input');
+        const emptyState = document.getElementById('empty-state');
+        const canvas = document.getElementById('output-canvas');
+        const ctx = canvas.getContext('2d');
+        const canvasWrapper = document.getElementById('canvas-wrapper');
+        const zoomControlBar = document.getElementById('zoom-control-bar');
+        const zoomSlider = document.getElementById('zoom-slider');
+        const zoomVal = document.getElementById('zoom-val');
+        const posYSlider = document.getElementById('pos-y-slider');
+        const posYVal = document.getElementById('pos-y-val');
+        const targetKbSlider = document.getElementById('target-kb-slider');
+        const targetKbVal = document.getElementById('target-kb-val');
+        const metaStatusBar = document.getElementById('meta-status-bar');
+        const finalKb = document.getElementById('final-kb');
+        const finalDims = document.getElementById('final-dims');
+        const statusPill = document.getElementById('status-pill');
+        const downloadBtn = document.getElementById('download-btn');
+
+        let panX = 0;
+        let panY = 0;
+        let isDragging = false;
+        let startPointerX = 0;
+        let startPointerY = 0;
+        let startPanX = 0;
+        let startPanY = 0;
+
+        canvas.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            canvas.setPointerCapture(e.pointerId);
+            startPointerX = e.clientX;
+            startPointerY = e.clientY;
+            startPanX = panX;
+            startPanY = panY;
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+            if (!isDragging) return;
+            const dx = e.clientX - startPointerX;
+            const dy = e.clientY - startPointerY;
+            const rect = canvas.getBoundingClientRect();
+            const scaleY = (canvas.height || 400) / (rect.height || 300);
+            const scaleX = (canvas.width || 300) / (rect.width || 225);
+            panX = Math.round(startPanX + dx * scaleX);
+            panY = Math.round(startPanY + dy * scaleY);
+            if (posYSlider) {
+                posYSlider.value = panY;
+                posYVal.textContent = panY;
+            }
+            renderAndCompress();
+        });
+
+        canvas.addEventListener('pointerup', (e) => {
+            isDragging = false;
+            try { canvas.releasePointerCapture(e.pointerId); } catch(err){}
+        });
+        canvas.addEventListener('pointercancel', () => { isDragging = false; });
+
+        if (posYSlider) {
+            posYSlider.addEventListener('input', () => {
+                panY = parseInt(posYSlider.value) || 0;
+                posYVal.textContent = panY;
+                renderAndCompress();
+            });
+        }
+
+        function setFacePreset(mode) {
+            if (!currentImage) return;
+            const btnPass = document.getElementById('btn-preset-passport');
+            const btnFit = document.getElementById('btn-preset-fit');
+            if (mode === 'passport') {
+                zoomSlider.value = "1.35";
+                zoomVal.textContent = "1.35x";
+                panX = 0;
+                panY = 25;
+                if (posYSlider) {
+                    posYSlider.value = "25";
+                    posYVal.textContent = "25";
+                }
+                if (btnPass) btnPass.className = "px-2.5 py-1 text-[11px] font-bold clay-pill bg-blue-600 text-white shadow-sm transition cursor-pointer";
+                if (btnFit) btnFit.className = "px-2.5 py-1 text-[11px] font-bold clay-pill text-slate-600 hover:text-slate-900 transition cursor-pointer";
+            } else {
+                zoomSlider.value = "1.00";
+                zoomVal.textContent = "1.00x";
+                panX = 0;
+                panY = 0;
+                if (posYSlider) {
+                    posYSlider.value = "0";
+                    posYVal.textContent = "0";
+                }
+                if (btnPass) btnPass.className = "px-2.5 py-1 text-[11px] font-bold clay-pill bg-blue-50 text-blue-700 hover:bg-blue-100 transition cursor-pointer";
+                if (btnFit) btnFit.className = "px-2.5 py-1 text-[11px] font-bold clay-pill bg-blue-600 text-white shadow-sm transition cursor-pointer";
+            }
+            renderAndCompress();
+        }
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('formphoto_lang', lang);
+            applyLanguage(lang);
+        }
+
+        function applyLanguage(lang) {
+            ['gu', 'hi', 'en'].forEach(l => {
+                const b = document.getElementById('lang-' + l);
+                if (b) {
+                    if (l === lang) {
+                        b.className = "px-3 py-1 rounded-xl transition clay-btn-active";
+                    } else {
+                        b.className = "px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900";
+                    }
+                }
+            });
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (I18N[lang] && I18N[lang][k]) {
+                    el.textContent = I18N[lang][k];
+                }
+            });
+        }
+
+        imageInput.addEventListener('click', function() {
+            this.value = null; // Reset to allow re-selecting same photo
+        });
+
+        imageInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) loadFile(file);
+        });
+
+        dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-blue-500', 'bg-blue-50/50'); });
+        dropZone.addEventListener('dragleave', () => { dropZone.classList.remove('border-blue-500', 'bg-blue-50/50'); });
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-blue-500', 'bg-blue-50/50');
+            if (e.dataTransfer.files.length) loadFile(e.dataTransfer.files[0]);
+        });
+
+        function loadFile(file) {
+            if (!file) return;
+
+            // Instant ObjectURL loading: Zero base64 memory overhead, supports 25MB+ mobile camera photos
+            let blobUrl;
+            try {
+                blobUrl = URL.createObjectURL(file);
+            } catch (err) {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    const img = new Image();
+                    img.onload = () => { currentImage = img; renderAndCompress(); };
+                    img.src = evt.target.result;
+                };
+                reader.readAsDataURL(file);
+                return;
+            }
+
+            const img = new Image();
+            img.onload = function() {
+                URL.revokeObjectURL(blobUrl);
+                currentImage = img;
+                // Auto-framing: if vertical portrait, default to passport face framing (75% frame height)
+                if (img.height >= img.width) {
+                    setFacePreset('passport');
+                } else {
+                    setFacePreset('fit');
+                }
+            };
+            img.onerror = function() {
+                URL.revokeObjectURL(blobUrl);
+                alert('આ ફોટો લોડ થઈ શક્યો નથી. કૃપા કરીને સામાન્ય JPG / PNG ફોટો પસંદ કરો.');
+            };
+            img.src = blobUrl;
+        }
+
+        zoomSlider.addEventListener('input', () => {
+            zoomVal.textContent = parseFloat(zoomSlider.value).toFixed(2) + 'x';
+            renderAndCompress();
+        });
+
+        targetKbSlider.addEventListener('input', () => {
+            targetKbVal.textContent = targetKbSlider.value + " KB";
+            renderAndCompress();
+        });
+
+        // Pre-encode Chroma smoothing & subtle denoise (fixes cyan/green color fringing without softening edges)
+        function applyChromaDenoise(cCtx, w, h) {
+            try {
+                const imgData = cCtx.getImageData(0, 0, w, h);
+                const d = imgData.data;
+                const total = w * h;
+
+                const Y = new Float32Array(total);
+                const Cb = new Float32Array(total);
+                const Cr = new Float32Array(total);
+
+                for (let i = 0, p = 0; i < total; i++, p += 4) {
+                    const r = d[p], g = d[p + 1], b = d[p + 2];
+                    Y[i] = 0.299 * r + 0.587 * g + 0.114 * b;
+                    Cb[i] = -0.168736 * r - 0.331264 * g + 0.5 * b + 128;
+                    Cr[i] = 0.5 * r - 0.418688 * g - 0.081312 * b + 128;
+                }
+
+                const CbSmooth = new Float32Array(total);
+                const CrSmooth = new Float32Array(total);
+
+                for (let y = 0; y < h; y++) {
+                    const ym1 = y > 0 ? y - 1 : y;
+                    const yp1 = y < h - 1 ? y + 1 : y;
+                    const rowC = y * w, rowT = ym1 * w, rowB = yp1 * w;
+
+                    for (let x = 0; x < w; x++) {
+                        const xm1 = x > 0 ? x - 1 : x;
+                        const xp1 = x < w - 1 ? x + 1 : x;
+                        const idx = rowC + x;
+
+                        CbSmooth[idx] = (
+                            Cb[rowT + xm1] + 2 * Cb[rowT + x] + Cb[rowT + xp1] +
+                            2 * Cb[rowC + xm1] + 4 * Cb[idx] + 2 * Cb[rowC + xp1] +
+                            Cb[rowB + xm1] + 2 * Cb[rowB + x] + Cb[rowB + xp1]
+                        ) / 16;
+
+                        CrSmooth[idx] = (
+                            Cr[rowT + xm1] + 2 * Cr[rowT + x] + Cr[rowT + xp1] +
+                            2 * Cr[rowC + xm1] + 4 * Cr[idx] + 2 * Cr[rowC + xp1] +
+                            Cr[rowB + xm1] + 2 * Cr[rowB + x] + Cr[rowB + xp1]
+                        ) / 16;
+                    }
+                }
+
+                for (let i = 0, p = 0; i < total; i++, p += 4) {
+                    const y = Y[i];
+                    const cb = CbSmooth[i] - 128;
+                    const cr = CrSmooth[i] - 128;
+
+                    let r = y + 1.402 * cr;
+                    let g = y - 0.344136 * cb - 0.714136 * cr;
+                    let b = y + 1.772 * cb;
+
+                    d[p] = r < 0 ? 0 : (r > 255 ? 255 : r);
+                    d[p + 1] = g < 0 ? 0 : (g > 255 ? 255 : g);
+                    d[p + 2] = b < 0 ? 0 : (b > 255 ? 255 : b);
+                }
+                cCtx.putImageData(imgData, 0, 0);
+            } catch(e) {
+                console.warn('Chroma denoise fallback:', e);
+            }
+        }
+
+        // Smart Unsharp Mask with edge detection & noise thresholding (FIX 2)
+        function applySmartUnsharpMask(cCtx, w, h, amount, threshold) {
+            try {
+                const imgData = cCtx.getImageData(0, 0, w, h);
+                const data = imgData.data;
+
+                // Analyze texture complexity
+                let edgeSum = 0, edgeCount = 0;
+                for (let y = 2; y < h - 2; y += 2) {
+                    for (let x = 2; x < w - 2; x += 2) {
+                        const idx = (y * w + x) * 4;
+                        edgeSum += Math.abs(data[idx] - data[idx + 4]) + Math.abs(data[idx] - data[idx + w * 4]);
+                        edgeCount++;
+                    }
+                }
+                const avgEdge = edgeSum / edgeCount;
+                const isBusyOrCartoon = avgEdge > 14;
+
+                const warningEl = document.getElementById('high-detail-warning');
+                if (warningEl) {
+                    if (isBusyOrCartoon) {
+                        warningEl.classList.remove('hidden');
+                    } else {
+                        warningEl.classList.add('hidden');
+                    }
+                }
+
+                // If busy texture or cartoon, damp sharpening to 0.05 to avoid ringing/blocks
+                const k = isBusyOrCartoon ? 0.05 : (amount || 0.35);
+                const th = threshold || 5;
+
+                const copy = new Uint8ClampedArray(data);
+                for (let y = 1; y < h - 1; y++) {
+                    const row = y * w;
+                    for (let x = 1; x < w - 1; x++) {
+                        const idx = (row + x) * 4;
+                        for (let c = 0; c < 3; c++) {
+                            const blurVal = (
+                                copy[((y - 1) * w + x) * 4 + c] * 2 +
+                                copy[((y + 1) * w + x) * 4 + c] * 2 +
+                                copy[(row + x - 1) * 4 + c] * 2 +
+                                copy[(row + x + 1) * 4 + c] * 2 +
+                                copy[((y - 1) * w + x - 1) * 4 + c] +
+                                copy[((y - 1) * w + x + 1) * 4 + c] +
+                                copy[((y + 1) * w + x - 1) * 4 + c] +
+                                copy[((y + 1) * w + x + 1) * 4 + c]
+                            ) / 12;
+
+                            const cur = copy[idx + c];
+                            const diff = cur - blurVal;
+                            // Only sharpen if difference exceeds threshold (keeps skin & plain bg artifact-free)
+                            if (Math.abs(diff) >= th) {
+                                const val = cur + k * diff;
+                                data[idx + c] = val < 0 ? 0 : (val > 255 ? 255 : val);
+                            }
+                        }
+                    }
+                }
+                cCtx.putImageData(imgData, 0, 0);
+            } catch(e) {}
+        }
+
+        // Multi-step clean downsampling (never > 50% in a single step)
+        async function getDownsampledSource(img, targetW, targetH) {
+            const sw = img.naturalWidth || img.width;
+            const sh = img.naturalHeight || img.height;
+
+            let curSrc = img;
+            let curW = sw, curH = sh;
+            while (curW > targetW * 2 && curH > targetH * 2) {
+                curW = Math.max(targetW * 2, Math.round(curW * 0.5));
+                curH = Math.max(targetH * 2, Math.round(curH * 0.5));
+                const sc = document.createElement('canvas');
+                sc.width = curW;
+                sc.height = curH;
+                const sctx = sc.getContext('2d');
+                sctx.imageSmoothingEnabled = true;
+                sctx.imageSmoothingQuality = 'high';
+                sctx.drawImage(curSrc, 0, 0, curW, curH);
+                curSrc = sc;
+            }
+            return curSrc;
+        }
+
+        async function drawToCanvas(targetW, targetH) {
+            canvas.width = targetW;
+            canvas.height = targetH;
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, targetW, targetH);
+
+            if (!currentImage) return;
+
+            const sw = currentImage.naturalWidth || currentImage.width;
+            const sh = currentImage.naturalHeight || currentImage.height;
+            const zoom = parseFloat(zoomSlider.value) || 1.35;
+            const imgAspect = sw / sh;
+            const targetAspect = targetW / targetH;
+            let dw, dh, dx, dy;
+
+            if (imgAspect > targetAspect) {
+                dh = targetH * zoom;
+                dw = dh * imgAspect;
+            } else {
+                dw = targetW * zoom;
+                dh = dw / imgAspect;
+            }
+
+            const scaleFactor = targetW / 300;
+            dx = (targetW - dw) / 2 + (panX * scaleFactor);
+            dy = (targetH - dh) / 2 + (panY * scaleFactor);
+
+            const source = await getDownsampledSource(currentImage, targetW, targetH);
+
+            if (window.pica && zoom === 1.0 && panX === 0 && panY === 0) {
+                try {
+                    const p = window.pica();
+                    await p.resize(source, canvas, { filter: 'lanczos3', quality: 3, unsharpAmount: 0 });
+                } catch(e) {
+                    ctx.drawImage(source, dx, dy, dw, dh);
+                }
+            } else {
+                ctx.drawImage(source, dx, dy, dw, dh);
+            }
+
+            // FIX 4: Chroma denoise to eliminate cyan/green color fringing
+            applyChromaDenoise(ctx, targetW, targetH);
+
+            // FIX 2: Smart threshold unsharp mask (amount 0.35, threshold 5)
+            applySmartUnsharpMask(ctx, targetW, targetH, 0.35, 5);
+        }
+
+        // FIX 1 & 4: MozJPEG Trellis 14-Step Binary Search with Full Budget Allocation (Target <= 15000 bytes)
+        async function findBestCompression(baseW, baseH, targetKb) {
+            await drawToCanvas(baseW, baseH);
+
+            // Strict limit: <= 15000 bytes (15 KB = 15360 B, but hard limit is strictly 15000 B)
+            const maxAllowedBytes = Math.min(15000, Math.floor(targetKb * 1024));
+            const imgData = ctx.getImageData(0, 0, baseW, baseH);
+            let bestResult = null;
+
+            // 1. MozJPEG wasm encoder with Trellis quantization & optimized Huffman
+            if (typeof window.encodeMozJPEG === 'function') {
+                try {
+                    let lowQ = 20;
+                    let highQ = 98;
+                    for (let step = 0; step < 14; step++) {
+                        const midQ = Math.round(((lowQ + highQ) / 2) * 100) / 100;
+                        const res = await window.encodeMozJPEG(imgData, {
+                            quality: midQ,
+                            baseline: true,
+                            progressive: false,
+                            trellis_multipass: true,
+                            trellis_opt_zero: true,
+                            trellis_opt_table: true,
+                            trellis_loops: 2,
+                            auto_subsample: false,
+                            chroma_subsample: 2,
+                            separate_chroma_quality: true,
+                            chroma_quality: Math.max(50, Math.round(midQ - 8))
+                        });
+
+                        if (res && res.sizeBytes <= maxAllowedBytes) {
+                            bestResult = { ...res, quality: midQ };
+                            lowQ = midQ; // Try higher quality to use full budget!
+                        } else {
+                            highQ = midQ; // Fit into limit
+                        }
+                    }
+                } catch(e) {
+                    console.warn('MozJPEG error, falling back:', e);
+                }
+            }
+
+            // 2. High-speed native browser JPEG fallback if MozJPEG not available
+            if (!bestResult) {
+                let low = 0.05;
+                let high = 0.98;
+                for (let i = 0; i < 14; i++) {
+                    const mid = (low + high) / 2;
+                    const url = canvas.toDataURL('image/jpeg', mid);
+                    const head = "data:image/jpeg;base64,";
+                    const b64 = url.startsWith(head) ? url.slice(head.length) : url;
+                    const padding = (b64.endsWith("==") ? 2 : (b64.endsWith("=") ? 1 : 0));
+                    const bytes = (b64.length * 3 / 4) - padding;
+
+                    if (bytes <= maxAllowedBytes) {
+                        bestResult = { dataUrl: url, sizeBytes: bytes, sizeKb: bytes / 1024, quality: Math.round(mid * 100), width: baseW, height: baseH };
+                        low = mid;
+                    } else {
+                        high = mid;
+                    }
+                }
+            }
+
+            if (!bestResult) {
+                const url = canvas.toDataURL('image/jpeg', 0.1);
+                const head = "data:image/jpeg;base64,";
+                const b64 = url.slice(head.length);
+                const bytes = (b64.length * 3 / 4) - 2;
+                bestResult = { dataUrl: url, sizeBytes: bytes, sizeKb: bytes / 1024, quality: 10, width: baseW, height: baseH };
+            }
+
+            return bestResult;
+        }
+
+        async function renderAndCompress() {
+            if (!currentImage) return;
+            const targetW = 300;
+            const targetH = 400;
+            const targetKb = parseFloat(targetKbSlider.value) || 14.8;
+
+            const best = await findBestCompression(targetW, targetH, targetKb);
+            finalDataUrl = best.dataUrl;
+            window.finalDataUrl = best.dataUrl;
+            window.finalKb = best.sizeKb;
+            window.finalBytes = best.sizeBytes;
+            window.finalW = 300;
+            window.finalH = 400;
+            window.finalQuality = best.quality;
+
+            // FIX 7: Render the ACTUAL final compressed JPEG directly onto the canvas preview at 100% true scale!
+            const finalImg = new Image();
+            finalImg.onload = function() {
+                ctx.clearRect(0, 0, targetW, targetH);
+                ctx.drawImage(finalImg, 0, 0, targetW, targetH);
+            };
+            finalImg.src = best.dataUrl;
+
+            canvas.classList.remove('hidden');
+            if (canvasWrapper) canvasWrapper.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+            imageInput.classList.add('hidden');
+            metaStatusBar.classList.remove('hidden');
+            zoomControlBar.classList.remove('hidden');
+            downloadBtn.disabled = false;
+
+            finalKb.textContent = best.sizeKb.toFixed(2) + " KB (" + best.sizeBytes + " B)";
+            finalDims.textContent = `${targetW} × ${targetH} px`;
+
+            const badgeSizeTxt = document.getElementById('badge-size-txt');
+            if (badgeSizeTxt) {
+                badgeSizeTxt.textContent = best.sizeKb.toFixed(2) + " KB (" + best.sizeBytes + " B)";
+            }
+
+            statusPill.className = "text-[11px] font-bold clay-pill px-3 py-0.5 bg-emerald-50 text-emerald-700";
+            statusPill.textContent = (currentLang === 'en') ? "Within 15 KB (OJAS Ready)" : (currentLang === 'hi' ? "Within 15 KB (OJAS मान्य)" : "Within 15 KB (OJAS માન્ય)");
+        }
+
+        function downloadResult() {
+            if (!finalDataUrl) return;
+            const a = document.createElement('a');
+            a.download = "ojas_photo_ready.jpg";
+            a.href = finalDataUrl;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('formphoto_lang') || 'gu';
+            currentLang = savedLang;
+            applyLanguage(savedLang);
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

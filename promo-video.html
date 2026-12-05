@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="gu" class="h-full bg-slate-950 text-white">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-6281788125402302">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6281788125402302" crossorigin="anonymous"></script>
+    <title>Professional Video Generator | FormPhoto.in</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800;900&family=Noto+Sans+Gujarati:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', sans-serif; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-3 sm:p-6 selection:bg-blue-600">
+
+    <div class="max-w-md w-full bg-slate-900/90 backdrop-blur-xl border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-2xl text-center space-y-4">
+        
+        <!-- Header -->
+        <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <div class="text-left">
+                    <h1 class="text-sm font-extrabold text-white">પ્રોફેશનલ ડેમો વિડિયો</h1>
+                    <p class="text-[11px] text-slate-400">અસલી સાઇટ UI & સાઉન્ડ ઇફેક્ટ્સ સાથે</p>
+                </div>
+            </div>
+            <span class="text-[10px] bg-blue-500/20 text-blue-400 font-extrabold px-3 py-1 rounded-full border border-blue-500/30">
+                Full HD Audio
+            </span>
+        </div>
+
+        <!-- Phone Mockup Container displaying LIVE VIDEO with Realistic FormPhoto.in UI -->
+        <div class="relative mx-auto w-[280px] h-[500px] bg-slate-950 rounded-[36px] border-4 border-slate-700/80 shadow-2xl overflow-hidden flex items-center justify-center">
+            <canvas id="videoCanvas" width="720" height="1280" class="w-full h-full object-cover"></canvas>
+            
+            <!-- Dynamic Island / Camera Notch -->
+            <div class="absolute top-2 w-24 h-4 bg-black rounded-full border border-slate-800/80 flex items-center justify-end px-2 pointer-events-none">
+                <div class="w-2 h-2 rounded-full bg-blue-950 border border-blue-800"></div>
+            </div>
+        </div>
+
+        <!-- Live Status & Progress Bar -->
+        <div id="progressBox" class="hidden bg-slate-950/80 border border-slate-800 rounded-2xl p-3.5 space-y-1.5 text-left">
+            <div class="flex justify-between text-xs font-bold">
+                <span id="statusText" class="text-blue-400 flex items-center gap-1.5">
+                    <i data-lucide="loader" class="w-3.5 h-3.5 animate-spin"></i>
+                    <span>વિડિયો & સાઉન્ડ રેકોર્ડ થઈ રહ્યા છે...</span>
+                </span>
+                <span id="percentText" class="text-slate-400">0%</span>
+            </div>
+            <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                <div id="progressBar" class="bg-gradient-to-r from-blue-500 to-emerald-400 h-2 rounded-full transition-all duration-150" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="space-y-2">
+            <button id="btnGenerate" onclick="generateAndDownloadVideo()" class="w-full py-4 px-5 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-500 hover:to-indigo-500 text-white rounded-2xl font-black text-sm shadow-xl shadow-blue-500/30 flex items-center justify-center gap-2 transition transform hover:-translate-y-0.5 cursor-pointer">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+                <span>ઓડિયો સાથે વિડિયો ડાઉનલોડ કરો (Download with Audio)</span>
+            </button>
+        </div>
+
+        <!-- Success Box -->
+        <div id="successBox" class="hidden bg-emerald-950/60 border border-emerald-500/40 rounded-2xl p-3 text-emerald-300 text-xs font-bold flex items-center justify-center gap-2">
+            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+            <span>વિડિયો Downloads ફોલ્ડરમાં સેવ થઈ ગયો!</span>
+        </div>
+
+        <p class="text-[11px] text-slate-400 leading-normal">
+            💡 <b>પ્રો ટિપ:</b> આ વિડિયોમાં સાઉન્ડ ઇફેક્ટ્સ સામેલ છે. તેને Instagram Reels અથવા YouTube Shorts પર અપલોડ કરતી વખતે તમે તમારું મનપસંદ ગુજરાતી કે ટ્રેન્ડિંગ બેકગ્રાઉન્ડ મ્યુઝિક પણ ઉમેરી શકો છો!
+        </p>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const canvas = document.getElementById('videoCanvas');
+        const ctx = canvas.getContext('2d');
+        const fps = 30;
+        const totalSeconds = 12;
+        const totalFrames = fps * totalSeconds; // 360 frames
+
+        let currentFrame = 0;
+        let isRecording = false;
+
+        // Auto-play the live preview animation in a continuous loop
+        function previewLoop() {
+            if (!isRecording) {
+                drawRealisticFrame(ctx, currentFrame, totalFrames);
+                currentFrame = (currentFrame + 1) % totalFrames;
+            }
+            requestAnimationFrame(previewLoop);
+        }
+
+        document.fonts.ready.then(() => {
+            previewLoop();
+        });
+
+        // Web Audio Synthesizer for High-End SFX
+        class SoundFX {
+            constructor(audioCtx) {
+                this.ctx = audioCtx;
+            }
+
+            playBeep(time, freq = 600, duration = 0.08) {
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, time);
+                gain.gain.setValueAtTime(0.15, time);
+                gain.gain.exponentialRampToValueAtTime(0.001, time + duration);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(time);
+                osc.stop(time + duration);
+            }
+
+            playWhoosh(time) {
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(150, time);
+                osc.frequency.exponentialRampToValueAtTime(600, time + 0.25);
+                gain.gain.setValueAtTime(0.12, time);
+                gain.gain.exponentialRampToValueAtTime(0.001, time + 0.25);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(time);
+                osc.stop(time + 0.25);
+            }
+
+            playSuccessChime(time) {
+                [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    const noteTime = time + idx * 0.09;
+                    osc.frequency.setValueAtTime(freq, noteTime);
+                    gain.gain.setValueAtTime(0.2, noteTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, noteTime + 0.35);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(noteTime);
+                    osc.stop(noteTime + 0.35);
+                });
+            }
+        }
+
+        async function generateAndDownloadVideo() {
+            if (isRecording) return;
+            isRecording = true;
+
+            const btn = document.getElementById('btnGenerate');
+            const progressBox = document.getElementById('progressBox');
+            const progressBar = document.getElementById('progressBar');
+            const percentText = document.getElementById('percentText');
+            const statusText = document.getElementById('statusText');
+            const successBox = document.getElementById('successBox');
+
+            btn.disabled = true;
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+            progressBox.classList.remove('hidden');
+            successBox.classList.add('hidden');
+
+            await document.fonts.ready;
+
+            // Audio Context & Destination
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') {
+                await audioCtx.resume();
+            }
+            const audioDest = audioCtx.createMediaStreamDestination();
+            const sfx = new SoundFX(audioCtx);
+
+            // Connect SFX directly to audio stream
+            const originalDest = audioCtx.destination;
+            audioCtx.destination = audioDest;
+
+            // Schedule audio events aligned with frames
+            const now = audioCtx.currentTime + 0.05;
+            sfx.playWhoosh(now + 0.1);
+            sfx.playBeep(now + 1.2, 550);
+            sfx.playWhoosh(now + 3.8); // Scene 2 start
+            sfx.playBeep(now + 4.5, 700); // Upload
+            sfx.playBeep(now + 5.8, 850); // Resize
+            sfx.playSuccessChime(now + 6.8); // 14 KB OK chime!
+            sfx.playWhoosh(now + 7.8); // Scene 3 start
+            sfx.playSuccessChime(now + 9.5); // Final chime
+
+            const canvasStream = canvas.captureStream(fps);
+            const combinedStream = new MediaStream([
+                ...canvasStream.getVideoTracks(),
+                ...audioDest.stream.getAudioTracks()
+            ]);
+
+            let mimeType = 'video/webm;codecs=vp9,opus';
+            let fileExt = 'webm';
+            if (MediaRecorder.isTypeSupported('video/mp4;codecs=avc1,mp4a.40.2')) {
+                mimeType = 'video/mp4;codecs=avc1,mp4a.40.2';
+                fileExt = 'mp4';
+            } else if (MediaRecorder.isTypeSupported('video/mp4')) {
+                mimeType = 'video/mp4';
+                fileExt = 'mp4';
+            } else if (MediaRecorder.isTypeSupported('video/webm')) {
+                mimeType = 'video/webm';
+                fileExt = 'webm';
+            }
+
+            const recorder = new MediaRecorder(combinedStream, { mimeType, videoBitsPerSecond: 5000000 });
+            const chunks = [];
+
+            recorder.ondataavailable = e => {
+                if (e.data.size > 0) chunks.push(e.data);
+            };
+
+            recorder.onstop = () => {
+                const blob = new Blob(chunks, { type: mimeType });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `FormPhoto-Official-Promo.${fileExt}`;
+                document.body.appendChild(a);
+                a.click();
+                setTimeout(() => {
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                }, 1000);
+
+                statusText.innerHTML = '<span class="text-emerald-400">સફળતાપૂર્વક ડાઉનલોડ થયું!</span>';
+                progressBar.style.width = '100%';
+                percentText.textContent = '100%';
+                successBox.classList.remove('hidden');
+                btn.disabled = false;
+                btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                isRecording = false;
+                audioCtx.destination = originalDest;
+                lucide.createIcons();
+            };
+
+            recorder.start();
+
+            for (let f = 0; f < totalFrames; f++) {
+                drawRealisticFrame(ctx, f, totalFrames);
+                
+                const pct = Math.round((f / totalFrames) * 100);
+                progressBar.style.width = pct + '%';
+                percentText.textContent = pct + '%';
+
+                if (f % 4 === 0) {
+                    await new Promise(r => setTimeout(r, 16));
+                }
+            }
+
+            recorder.stop();
+        }
+
+        // Realistic High-End FormPhoto.in UI Drawing
+        function drawRealisticFrame(ctx, f, total) {
+            const w = 720;
+            const h = 1280;
+
+            // Clean Claymorphism light theme matching real FormPhoto.in website
+            ctx.fillStyle = '#edf2f9';
+            ctx.fillRect(0, 0, w, h);
+
+            // Subtle gradient waves
+            const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+            bgGrad.addColorStop(0, '#f8fafc');
+            bgGrad.addColorStop(0.5, '#edf2f9');
+            bgGrad.addColorStop(1, '#e2e8f0');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Website Header Bar (Exact match to FormPhoto.in)
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.roundRect(30, 45, w - 60, 90, 24);
+            ctx.fill();
+            ctx.shadowColor = 'rgba(165, 180, 205, 0.4)';
+            ctx.shadowBlur = 15;
+            ctx.shadowOffsetY = 6;
+            ctx.shadowColor = 'transparent'; // reset
+
+            // Logo Icon Bubble
+            const iconGrad = ctx.createLinearGradient(55, 65, 105, 115);
+            iconGrad.addColorStop(0, '#2563eb');
+            iconGrad.addColorStop(1, '#4f46e5');
+            ctx.fillStyle = iconGrad;
+            ctx.beginPath();
+            ctx.roundRect(55, 65, 50, 50, 16);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 26px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('📷', 80, 90);
+
+            // FormPhoto.in text
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('FormPhoto', 120, 92);
+            ctx.fillStyle = '#2563eb';
+            ctx.fillText('.in', 270, 92);
+
+            // Badge
+            ctx.fillStyle = '#eff6ff';
+            ctx.beginPath();
+            ctx.roundRect(w - 200, 68, 145, 44, 22);
+            ctx.fill();
+            ctx.fillStyle = '#1d4ed8';
+            ctx.font = 'bold 18px "Noto Sans Gujarati", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('૧૦૦% મફત', w - 128, 92);
+
+            // ================== SCENES ==================
+            // Scene 1: Problem (0 - 110 frames, ~0 - 3.7s)
+            // Scene 2: Real Tool Workflow (110 - 240 frames, ~3.7 - 8.0s)
+            // Scene 3: Clean Download & CTA (240 - 360 frames, ~8.0 - 12.0s)
+
+            if (f < 110) {
+                // SCENE 1: The Frustration & Problem
+                const t = f / 110;
+                const floatY = Math.sin(t * Math.PI * 2) * 8;
+
+                // Problem Card
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.roundRect(40, 200 + floatY, w - 80, 780, 36);
+                ctx.fill();
+
+                // Alert Badge
+                ctx.fillStyle = '#fee2e2';
+                ctx.beginPath();
+                ctx.roundRect(w/2 - 130, 260 + floatY, 260, 48, 24);
+                ctx.fill();
+                ctx.fillStyle = '#dc2626';
+                ctx.font = 'bold 20px "Noto Sans Gujarati", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('⚠️ સરકારી ફોર્મમાં મુશ્કેલી?', w/2, 290 + floatY);
+
+                // Big Headline
+                ctx.fillStyle = '#0f172a';
+                ctx.font = '900 42px "Noto Sans Gujarati", sans-serif';
+                ctx.fillText('OJAS કે SSC માં', w/2, 390 + floatY);
+                ctx.fillText('ફોટો અને સહી', w/2, 455 + floatY);
+
+                ctx.fillStyle = '#dc2626';
+                ctx.fillText('અપલોડ નથી થતી?', w/2, 530 + floatY);
+
+                // Mock Error Message Box (Looks exactly like OJAS error)
+                ctx.fillStyle = '#fff1f2';
+                ctx.strokeStyle = '#fecdd3';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(70, 620 + floatY, w - 140, 160, 20);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#e11d48';
+                ctx.font = 'bold 22px "Noto Sans Gujarati", sans-serif';
+                ctx.fillText('❌ ભૂલ: ફોટો સાઇઝ ૧૫ KB થી વધુ છે!', w/2, 675 + floatY);
+                ctx.fillStyle = '#475569';
+                ctx.font = '600 19px "Noto Sans Gujarati", sans-serif';
+                ctx.fillText('કૃપા કરીને નિયમ મુજબ 5x3.6 cm માપ બનાવો.', w/2, 735 + floatY);
+
+                // Bottom subtitle
+                ctx.fillStyle = '#2563eb';
+                ctx.font = '800 24px "Noto Sans Gujarati", sans-serif';
+                ctx.fillText('સાયબર કાફે દોડવાની કોઈ જરૂર નથી! ➔', w/2, 880 + floatY);
+
+            } else if (f < 240) {
+                // SCENE 2: The Real Live Working Tool Demo
+                const progress = Math.min(1, (f - 110) / 110);
+
+                // Main Tool Card (Exact OJAS Tool UI)
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.roundRect(40, 180, w - 80, 840, 36);
+                ctx.fill();
+
+                // Tool Header
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#0f172a';
+                ctx.font = '800 28px "Noto Sans Gujarati", sans-serif';
+                ctx.fillText('📌 OJAS Photo Resizer', 70, 240);
+
+                ctx.fillStyle = '#64748b';
+                ctx.font = '600 18px "Noto Sans Gujarati", sans-serif';
+                ctx.fillText('સત્તાવાર માપ: ૫ × ૩.૬ સેમી (મહત્તમ ૧૫ KB)', 70, 275);
+
+                // Photo Canvas Simulation Area
+                ctx.fillStyle = '#f1f5f9';
+                ctx.beginPath();
+                ctx.roundRect(70, 310, w - 140, 420, 24);
+                ctx.fill();
+
+                // Candidate Silhouette / Face
+                ctx.fillStyle = '#cbd5e1';
+                ctx.beginPath();
+                ctx.arc(w/2, 470, 75, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.ellipse(w/2, 640, 140, 90, 0, Math.PI, Math.PI * 2);
+                ctx.fill();
+
+                // Blue Target Face Guide Box
+                ctx.strokeStyle = '#2563eb';
+                ctx.lineWidth = 3;
+                ctx.setLineDash([8, 8]);
+                ctx.strokeRect(w/2 - 120, 350, 240, 340);
+                ctx.setLineDash([]); // reset
+
+                ctx.fillStyle = '#2563eb';
+                ctx.font = 'bold 16px "Plus Jakarta Sans", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('5.0 cm × 3.6 cm (Crop Guide)', w/2, 335);
+
+                // Sliders & Live Size Box
+                const kbVal = (45 - progress * 30.8).toFixed(1); // drops from 45 KB to 14.2 KB
+                
+                ctx.fillStyle = '#f8fafc';
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.roundRect(70, 750, w - 140, 120, 20);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#334155';
+                ctx.font = 'bold 20px "Noto Sans Gujarati", sans-serif';
+                ctx.fillText('સાઇઝ કમ્પ્રેસર (Auto Target):', 95, 795);
+
+                // Slider Bar
+                ctx.fillStyle = '#e2e8f0';
+                ctx.beginPath();
+                ctx.roundRect(95, 825, w - 190, 14, 7);
+                ctx.fill();
+
+                const slideW = (w - 190) * progress;
+                ctx.fillStyle = '#2563eb';
+                ctx.beginPath();
+                ctx.roundRect(95, 825, slideW, 14, 7);
+                ctx.fill();
+
+                // Slider knob
+                ctx.fillStyle = '#ffffff';
+                ctx.strokeStyle = '#2563eb';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.arc(95 + slideW, 832, 14, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                // Status Green Tag
+                ctx.fillStyle = progress > 0.8 ? '#dcfce7' : '#fef3c7';
+                ctx.beginPath();
+                ctx.roundRect(70, 890, w - 140, 65, 18);
+                ctx.fill();
+
+                ctx.fillStyle = progress > 0.8 ? '#15803d' : '#b45309';
+                ctx.font = 'bold 22px "Noto Sans Gujarati", sans-serif';
+                ctx.textAlign = 'center';
+                if (progress > 0.8) {
+                    ctx.fillText(`✅ તૈયાર! સાઇઝ: ${kbVal} KB (OJAS નિયમ મુજબ મંજૂર)`, w/2, 930);
+                } else {
+                    ctx.fillText(`⏳ પ્રોસેસિંગ... સાઇઝ: ${kbVal} KB`, w/2, 930);
+                }
+
+                // Download Button Glow
+                const btnGrad = ctx.createLinearGradient(70, 970, w - 70, 970);
+                btnGrad.addColorStop(0, '#16a34a');
+                btnGrad.addColorStop(1, '#059669');
+                ctx.fillStyle = btnGrad;
+                ctx.beginPath();
+                ctx.roundRect(70, 975, w - 140, 75, 22);
+                ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '800 24px "Noto Sans Gujarati", sans-serif';
+                ctx.fillText('📥 ફોટો ડાઉનલોડ કરો (Download)', w/2, 1020);
+
+            } else {
+                // SCENE 3: Final Call To Action & All Features
+                // Big Main White Card
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.roundRect(40, 180, w - 80, 820, 36);
+                ctx.fill();
+
+                // Green Shield Check
+                ctx.fillStyle = '#dcfce7';
+                ctx.beginPath();
+                ctx.arc(w/2, 280, 60, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#16a34a';
+                ctx.font = 'bold 50px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('🛡️', w/2, 280);
+
+                // Heading
+                ctx.fillStyle = '#0f172a';
+                ctx.font = '900 40px "Noto Sans Gujarati", sans-serif';
+                ctx.fillText('તમામ સરકારી ભરતી માટે', w/2, 385);
+
+                // 3 Features Pill
+                const features = ['✅ OJAS ગુજરાત (GPSC, તલાટી, પોલીસ)', '✅ SSC (CGL, CHSL, MTS, GD)', '✅ બેંક & IBPS (PO, ક્લાર્ક)'];
+                features.forEach((feat, idx) => {
+                    ctx.fillStyle = '#f8fafc';
+                    ctx.strokeStyle = '#e2e8f0';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.roundRect(70, 440 + idx * 75, w - 140, 60, 18);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#1e293b';
+                    ctx.font = 'bold 20px "Noto Sans Gujarati", sans-serif';
+                    ctx.textAlign = 'left';
+                    ctx.fillText(feat, 95, 477 + idx * 75);
+                });
+
+                // Domain Highlight Box (Blue Gradient)
+                const domGrad = ctx.createLinearGradient(60, 690, w - 60, 880);
+                domGrad.addColorStop(0, '#1d4ed8');
+                domGrad.addColorStop(1, '#2563eb');
+                ctx.fillStyle = domGrad;
+                ctx.beginPath();
+                ctx.roundRect(60, 690, w - 120, 180, 28);
+                ctx.fill();
+
+                ctx.fillStyle = '#bfdbfe';
+                ctx.font = 'bold 20px "Noto Sans Gujarati", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('અત્યારે જ તમારા ફોનમાં ઓપન કરો:', w/2, 740);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '900 28px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText('photoresizer-wine.vercel.app', w/2, 805);
+
+                ctx.fillStyle = '#475569';
+                ctx.font = '700 22px "Noto Sans Gujarati", sans-serif';
+                ctx.fillText('📲 તમારા તમામ મિત્રો સાથે જરૂર શેર કરો!', w/2, 940);
+            }
+
+            // Bottom Brand Footer
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, h - 130, w, 130);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 26px "Noto Sans Gujarati", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('ગુજરાત વિદ્યાર્થી સહાય ➔ FormPhoto.in', w/2, h - 60);
+        }
+    </script>
+</body>
+</html>
