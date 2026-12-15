@@ -40,6 +40,8 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="pica.min.js"></script>
     <script src="mozjpeg-encoder.js"></script>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="image-adjust.js"></script>
     <style>
         body { font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; background-color: #edf2f9; color: #1e293b; }
         .clay-surface {
@@ -173,6 +175,9 @@
                 </a>
                 <a href="custom-resizer.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
                     ⚙️ <span data-i18n="tab_custom">Custom Size</span>
+                </a>
+                <a href="image-to-pdf.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-rose-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    📄 <span>Image to PDF</span>
                 </a>
             </div>
         </div>
@@ -769,6 +774,7 @@
             currentLang = lang;
             localStorage.setItem('formphoto_lang', lang);
             applyLanguage(lang);
+            if (window.FormPhotoAdjust) FormPhotoAdjust.updateLang();
         }
 
         function applyLanguage(lang) {
@@ -821,6 +827,7 @@
                 if (typeof window.createImageBitmap === 'function') {
                     const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
                     currentImage = bmp;
+                    if (window.FormPhotoAdjust) FormPhotoAdjust.setSource(bmp);
                     originalWidth = bmp.width;
                     originalHeight = bmp.height;
                     origDimsVal.textContent = `${originalWidth} × ${originalHeight} px`;
@@ -856,6 +863,7 @@
             img.onload = function() {
                 if (isBlob) URL.revokeObjectURL(src);
                 currentImage = img;
+                if (window.FormPhotoAdjust) FormPhotoAdjust.setSource(img);
                 originalWidth = img.naturalWidth || img.width;
                 originalHeight = img.naturalHeight || img.height;
                 origDimsVal.textContent = `${originalWidth} × ${originalHeight} px`;
@@ -1298,6 +1306,30 @@
             const savedLang = localStorage.getItem('formphoto_lang') || 'gu';
             currentLang = savedLang;
             applyLanguage(savedLang);
+            if (window.FormPhotoAdjust) {
+                FormPhotoAdjust.init({
+                    anchorEl: dropZone,
+                    showToneControls: true,
+                    onChange: (img) => {
+                        const swapped = (img.width !== originalWidth || img.height !== originalHeight);
+                        currentImage = img;
+                        originalWidth = img.width;
+                        originalHeight = img.height;
+                        origDimsVal.textContent = `${originalWidth} × ${originalHeight} px`;
+                        if (swapped) {
+                            const oldW = customW.value;
+                            const oldH = customH.value;
+                            customW.placeholder = originalWidth;
+                            customH.placeholder = originalHeight;
+                            if (oldW || oldH) {
+                                customW.value = oldH || '';
+                                customH.value = oldW || '';
+                            }
+                        }
+                        queueCompression();
+                    }
+                });
+            }
             const activeNavPill = document.querySelector('header .overflow-x-auto a.text-white');
             if (activeNavPill) activeNavPill.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
             lucide.createIcons();

@@ -19,6 +19,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <style>
         body {
             font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif;
@@ -189,6 +190,9 @@
                 </a>
                 <a href="custom-resizer.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
                     ⚙️ <span data-i18n="tab_custom">Custom Size</span>
+                </a>
+                <a href="image-to-pdf.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-bold text-slate-700 hover:text-rose-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    📄 <span data-i18n="tab_pdf">Image to PDF</span>
                 </a>
             </div>
         </div>
@@ -431,6 +435,68 @@
                 </div>
             </a>
 
+            <!-- CARD 8: Image to PDF & KB Compressor -->
+            <a href="image-to-pdf.html" class="group clay-card p-5 sm:p-6 flex flex-col justify-between h-full border-2 border-red-500/20 hover:border-red-500/50">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 clay-icon-bubble bg-gradient-to-tr from-red-500 to-rose-600 text-white flex items-center justify-center text-2xl group-hover:scale-110 transition duration-300">
+                            📄
+                        </div>
+                        <span class="clay-badge bg-red-50 text-red-700 font-extrabold text-xs px-2.5 py-1" data-i18n="card8_badge">Doc to PDF</span>
+                    </div>
+
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-red-600 transition" data-i18n="card8_title">Image to PDF &amp; KB Compressor</h2>
+                    <p class="text-xs text-slate-500 mt-2 font-medium leading-relaxed" data-i18n="card8_desc">માર્કશીટ, LC, જાતિનો દાખલો કે આધાર કાર્ડના ફોટા જોડીને 100 KB, 200 KB કે 300 KB ની PDF બનાવો.</p>
+
+                    <div class="mt-4 pt-3 border-t border-slate-100/80 text-xs text-slate-600 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400 font-medium" data-i18n="lbl_input">ઇનપુટ:</span>
+                            <span class="font-bold text-slate-800" data-i18n="card8_spec1">1 થી 15 પેજ (Multi-Page)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400 font-medium" data-i18n="lbl_limit">ટાર્ગેટ PDF:</span>
+                            <span class="font-bold text-red-700 bg-red-50 px-2 py-0.5 rounded-lg" data-i18n="card8_spec2">100, 200, 300, 500 KB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-2 flex items-center justify-between text-red-600 font-bold text-xs group-hover:translate-x-1 transition">
+                    <span data-i18n="card8_btn">PDF બનાવો</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </div>
+            </a>
+
+            <!-- CARD 9: UPSC, Railway & PAN Card Presets -->
+            <a href="custom-resizer.html?preset=upsc" class="group clay-card p-5 sm:p-6 flex flex-col justify-between h-full">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 clay-icon-bubble bg-gradient-to-tr from-violet-600 to-purple-700 text-white flex items-center justify-center text-2xl group-hover:scale-110 transition duration-300">
+                            🚂
+                        </div>
+                        <span class="clay-badge bg-violet-50 text-violet-700 font-extrabold text-xs px-2.5 py-1" data-i18n="card9_badge">All-India</span>
+                    </div>
+
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-violet-700 transition" data-i18n="card9_title">UPSC, Railway &amp; PAN Presets</h2>
+                    <p class="text-xs text-slate-500 mt-2 font-medium leading-relaxed" data-i18n="card9_desc">UPSC, Railway RRB, PAN Card (NSDL), NEET/JEE અને IBPS Declaration માટે ૧-ક્લિક રેડી પ્રિસેટ્સ.</p>
+
+                    <div class="mt-4 pt-3 border-t border-slate-100/80 text-xs text-slate-600 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400 font-medium" data-i18n="lbl_dims">માપ:</span>
+                            <span class="font-bold text-slate-800" data-i18n="card9_spec1">350×350, 213×213, 800×400</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400 font-medium" data-i18n="lbl_limit">સાઇઝ:</span>
+                            <span class="font-bold text-violet-700 bg-violet-50 px-2 py-0.5 rounded-lg" data-i18n="card9_spec2">20 KB – 300 KB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-2 flex items-center justify-between text-violet-700 font-bold text-xs group-hover:translate-x-1 transition">
+                    <span data-i18n="card9_btn">પ્રિસેટ પસંદ કરો</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </div>
+            </a>
+
         </div>
 
         <!-- Official Specs Reference Section (Clay Style) -->
@@ -473,6 +539,18 @@
                             <td class="p-3.5 font-semibold text-blue-700">4.5×3.5 cm (20-50 KB)</td>
                             <td class="p-3.5 font-semibold text-blue-700">10-20 KB</td>
                             <td class="p-3.5" data-i18n="tb_rule3">સફેદ કાગળ પર કાળી શાહી.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5 font-bold text-slate-900">UPSC / Railway (RRB)</td>
+                            <td class="p-3.5 font-semibold text-blue-700">350×350 / 350×450 px (20-300 KB)</td>
+                            <td class="p-3.5 font-semibold text-blue-700">10-40 KB</td>
+                            <td class="p-3.5" data-i18n="tb_rule4">સ્પષ્ટ ચહેરો, સાદું બેકગ્રાઉન્ડ.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3.5 font-bold text-slate-900">PAN Card (NSDL/UTIITSL)</td>
+                            <td class="p-3.5 font-semibold text-blue-700">213×213 px (≤ 30 KB)</td>
+                            <td class="p-3.5 font-semibold text-blue-700">400×200 px (≤ 30 KB)</td>
+                            <td class="p-3.5" data-i18n="tb_rule5">દસ્તાવેજ PDF ≤ 300 KB.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -594,6 +672,7 @@
                 tab_ssc_sign: "SSC Sign",
                 tab_bank_photo: "Bank / IBPS",
                 tab_custom: "Custom Size",
+                tab_pdf: "Image to PDF",
                 hero_pill: "GPSC, OJAS, SSC, UPSC & IBPS સત્તાવાર નિયમો મુજબ ૧૦૦% માન્ય",
                 hero_title: "તમારે કયા ફોર્મ માટે ફોટો કે સહી બનાવવી છે?",
                 hero_sub: "નીચેથી તમારી પરીક્ષા પસંદ કરો. દરેક પેજ પર સત્તાવાર માપ અને સાઇઝ પહેલેથી સેટ કરેલી છે:",
@@ -637,6 +716,20 @@
                 card7_spec1: "JPG, PNG, WEBP, કેમેરા",
                 card7_spec2: "20, 50, 100, 200, 500 KB",
                 card7_btn: "ફોટો કમ્પ્રેસ કરો",
+                card8_badge: "Doc to PDF",
+                card8_title: "Image to PDF & KB Compressor",
+                card8_desc: "માર્કશીટ, LC, જાતિનો દાખલો કે આધાર કાર્ડના ફોટા જોડીને 100 KB, 200 KB કે 300 KB ની PDF બનાવો.",
+                card8_spec1: "1 થી 15 પેજ (Multi-Page)",
+                card8_spec2: "100, 200, 300, 500 KB",
+                card8_btn: "PDF બનાવો",
+                card9_badge: "All-India",
+                card9_title: "UPSC, Railway & PAN Presets",
+                card9_desc: "UPSC, Railway RRB, PAN Card (NSDL), NEET/JEE અને IBPS Declaration માટે ૧-ક્લિક રેડી પ્રિસેટ્સ.",
+                card9_spec1: "350×350, 213×213, 800×400",
+                card9_spec2: "20 KB – 300 KB",
+                card9_btn: "પ્રિસેટ પસંદ કરો",
+                tb_rule4: "સ્પષ્ટ ચહેરો, સાદું બેકગ્રાઉન્ડ.",
+                tb_rule5: "દસ્તાવેજ PDF ≤ 300 KB.",
                 rules_heading: "સરકારી ભરતી બોર્ડના સત્તાવાર માપદંડો (Official Specs Quick Reference)",
                 th_board: "પરીક્ષા બોર્ડ",
                 th_photo: "ફોટો માપ & સાઇઝ",
@@ -730,6 +823,20 @@
                 card7_spec1: "JPG, PNG, WEBP, कैमरा",
                 card7_spec2: "20, 50, 100, 200, 500 KB",
                 card7_btn: "फोटो कंप्रेस करें",
+                card8_badge: "Doc to PDF",
+                card8_title: "Image to PDF & KB Compressor",
+                card8_desc: "मार्कशीट, प्रमाणपत्र और आधार कार्ड को जोड़कर 100 KB, 200 KB या 300 KB में PDF बनाएं।",
+                card8_spec1: "1 से 15 पेज (Multi-Page)",
+                card8_spec2: "100, 200, 300, 500 KB",
+                card8_btn: "PDF बनाएं",
+                card9_badge: "All-India",
+                card9_title: "UPSC, Railway & PAN Presets",
+                card9_desc: "UPSC, Railway RRB, PAN Card (NSDL), NEET/JEE और IBPS Declaration के 1-क्लिक प्रीसेट।",
+                card9_spec1: "350×350, 213×213, 800×400",
+                card9_spec2: "20 KB – 300 KB",
+                card9_btn: "प्रीसेट चुनें",
+                tb_rule4: "स्पष्ट चेहरा, सादा बैकग्राउंड।",
+                tb_rule5: "दस्तावेज़ PDF ≤ 300 KB।",
                 rules_heading: "सरकारी भर्ती बोर्ड के आधिकारिक नियम (Guidelines Quick Reference)",
                 th_board: "परीक्षा बोर्ड",
                 th_photo: "फोटो माप और साइज़",
@@ -780,6 +887,7 @@
                 tab_ssc_sign: "SSC Sign",
                 tab_bank_photo: "Bank / IBPS",
                 tab_custom: "Custom Size",
+                tab_pdf: "Image to PDF",
                 hero_pill: "Compliant with GPSC, OJAS, SSC, UPSC & IBPS Official Guidelines",
                 hero_title: "Which exam form do you need a photo or signature for?",
                 hero_sub: "Choose your exam below. Exact dimensions and KB limits are already pre-configured on each dedicated page:",
@@ -823,6 +931,20 @@
                 card7_spec1: "JPG, PNG, WEBP, Camera",
                 card7_spec2: "20, 50, 100, 200, 500 KB",
                 card7_btn: "Compress Photo Now",
+                card8_badge: "Doc to PDF",
+                card8_title: "Image to PDF & KB Compressor",
+                card8_desc: "Merge marksheets, certificates, or ID scans into a single PDF under 100 KB, 200 KB, or 300 KB.",
+                card8_spec1: "1 to 15 Pages (Multi-Page)",
+                card8_spec2: "100, 200, 300, 500 KB",
+                card8_btn: "Create PDF Now",
+                card9_badge: "All-India",
+                card9_title: "UPSC, Railway & PAN Presets",
+                card9_desc: "1-click presets for UPSC, Railway RRB, PAN Card (NSDL), NEET/JEE & IBPS Declaration.",
+                card9_spec1: "350×350, 213×213, 800×400",
+                card9_spec2: "20 KB – 300 KB",
+                card9_btn: "Select Exam Preset",
+                tb_rule4: "Clear face, plain background.",
+                tb_rule5: "Document PDF ≤ 300 KB.",
                 rules_heading: "Official Examination Specifications Quick Reference",
                 th_board: "Exam Board",
                 th_photo: "Photo Specs",

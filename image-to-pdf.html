@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="gu" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-6281788125402302">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6281788125402302" crossorigin="anonymous"></script>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Image to PDF & PDF Compressor (100KB, 300KB, 500KB) | FormPhoto.in</title>
+    <meta name="description" content="Convert marksheets, certificates, Aadhaar, or multiple photos into a single PDF under exact KB size (100KB, 200KB, 300KB, 500KB). 100% free and private in browser.">
+    <link rel="canonical" href="https://photoresizer-wine.vercel.app/image-to-pdf">
+    <meta property="og:title" content="Image to PDF & PDF Compressor (KB) | FormPhoto.in">
+    <meta property="og:description" content="Convert one or multiple document images into a single PDF under exact KB size directly in your browser.">
+    <meta property="og:url" content="https://photoresizer-wine.vercel.app/image-to-pdf">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; background-color: #edf2f9; color: #1e293b; }
+        .clay-surface {
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 12px 16px 32px rgba(165, 180, 205, 0.35), -8px -8px 24px rgba(255, 255, 255, 0.95), inset 2px 2px 5px rgba(255, 255, 255, 0.9), inset -3px -3px 7px rgba(180, 195, 220, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+        }
+        .clay-pill {
+            background: #f1f5fb;
+            border-radius: 9999px;
+            box-shadow: 4px 6px 12px rgba(165, 180, 205, 0.25), -3px -3px 8px rgba(255, 255, 255, 0.9), inset 2px 2px 4px rgba(255, 255, 255, 0.9), inset -2px -2px 4px rgba(180, 195, 220, 0.2);
+        }
+        .clay-box {
+            background: #ffffff;
+            border-radius: 22px;
+            box-shadow: 6px 8px 18px rgba(165, 180, 205, 0.24), -4px -4px 12px rgba(255, 255, 255, 0.95), inset 2px 2px 4px rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(226, 232, 240, 0.85);
+        }
+        .clay-btn-active {
+            background: #ffffff;
+            border-radius: 12px;
+            color: #2563eb;
+            font-weight: 800;
+            box-shadow: 4px 5px 10px rgba(165, 180, 205, 0.35), -2px -2px 6px rgba(255, 255, 255, 0.9);
+        }
+        .clay-icon-bubble {
+            border-radius: 20px;
+            box-shadow: 6px 8px 16px rgba(165, 180, 205, 0.28), -4px -4px 10px rgba(255, 255, 255, 0.9), inset 2px 2px 4px rgba(255, 255, 255, 0.7);
+        }
+        .clay-dropzone {
+            background: #f8fafc;
+            border-radius: 24px;
+            box-shadow: inset 4px 4px 8px rgba(165, 180, 205, 0.2), inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+            border: 2px dashed #cbd5e1;
+            transition: all 0.2s ease;
+        }
+        .clay-dropzone:hover { border-color: #e11d48; background: #fff1f2; }
+        .clay-action-btn {
+            background: linear-gradient(135deg, #e11d48, #be123c);
+            border-radius: 18px;
+            color: #ffffff;
+            box-shadow: 6px 8px 20px rgba(225, 29, 72, 0.35), -3px -3px 10px rgba(255, 255, 255, 0.8);
+            transition: all 0.2s ease;
+        }
+        .clay-action-btn:hover { transform: translateY(-2px); box-shadow: 8px 12px 24px rgba(225, 29, 72, 0.45); }
+        .clay-preset-btn {
+            background: #f1f5fb;
+            border-radius: 12px;
+            box-shadow: 3px 4px 8px rgba(165, 180, 205, 0.25), -2px -2px 5px rgba(255, 255, 255, 0.9);
+            transition: all 0.15s ease;
+        }
+        .clay-preset-btn:hover, .clay-preset-btn.active {
+            background: #e11d48;
+            color: #ffffff;
+        }
+        html, body { overflow-x: hidden; max-width: 100vw; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#edf2f9] text-slate-800 antialiased selection:bg-rose-600 selection:text-white">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 px-2 sm:px-4 py-2 sm:py-3">
+        <div class="max-w-6xl mx-auto clay-surface px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+            <a href="index.html" class="flex items-center space-x-2 sm:space-x-3 group min-w-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 clay-icon-bubble bg-gradient-to-tr from-rose-600 to-pink-600 text-white flex items-center justify-center text-lg sm:text-xl flex-shrink-0 group-hover:scale-105 transition">
+                    <i data-lucide="file-text" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                </div>
+                <div class="truncate">
+                    <span class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900">FormPhoto<span class="text-blue-600">.in</span></span>
+                    <span class="hidden md:inline-block text-[10px] clay-pill px-2.5 py-0.5 font-bold ml-1.5 text-rose-700">Doc to PDF</span>
+                </div>
+            </a>
+
+            <div class="flex items-center space-x-1.5 sm:space-x-3 flex-shrink-0">
+                <div class="clay-pill p-1 sm:p-1.5 flex items-center text-[11px] sm:text-xs font-semibold">
+                    <button onclick="changeLanguage('gu')" id="lang-gu" class="px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active">ગુજરાતી</button>
+                    <button onclick="changeLanguage('hi')" id="lang-hi" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">हिन्दी</button>
+                    <button onclick="changeLanguage('en')" id="lang-en" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">English</button>
+                </div>
+                <a href="index.html" class="hidden sm:flex text-xs font-bold text-slate-700 hover:text-rose-600 clay-pill px-3.5 py-1.5 transition items-center gap-1.5">
+                    <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="nav_home">હોમ પેજ</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Clay Navigation Tabs -->
+        <div class="max-w-6xl mx-auto mt-2 px-1 sm:px-2 overflow-x-auto no-scrollbar">
+            <div class="flex space-x-2 py-1 text-xs min-w-max">
+                <a href="image-compressor.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    🗜️ <span data-i18n="tab_compressor">MB to KB</span>
+                </a>
+                <a href="ojas-photo.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    🎯 <span data-i18n="tab_ojas_photo">OJAS Photo</span>
+                </a>
+                <a href="ojas-signature.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    ✍️ <span data-i18n="tab_ojas_sign">OJAS Sign</span>
+                </a>
+                <a href="ssc-photo.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    🏛️ <span data-i18n="tab_ssc_photo">SSC Photo</span>
+                </a>
+                <a href="ssc-signature.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    ✒️ <span data-i18n="tab_ssc_sign">SSC Sign</span>
+                </a>
+                <a href="bank-photo.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    🏦 <span data-i18n="tab_bank_photo">Bank / IBPS</span>
+                </a>
+                <a href="custom-resizer.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    ⚙️ <span data-i18n="tab_custom">Custom Size</span>
+                </a>
+                <a href="image-to-pdf.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold bg-rose-600 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap">
+                    📄 <span data-i18n="tab_pdf">Image to PDF</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-3 sm:px-4 py-6 sm:py-8 flex-grow w-full space-y-8">
+
+        <!-- Hero -->
+        <div class="text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-1.5 clay-pill bg-white px-3.5 py-1 text-xs font-bold text-rose-700 mb-2">
+                <span>📄</span> <span data-i18n="hero_pill">માર્કશીટ, LC, જાતિનો દાખલો & આધાર કાર્ડ PDF બનાવો</span>
+            </div>
+            <h1 class="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-i18n="hero_title">
+                Image to PDF <span class="text-rose-600">&amp; KB Compressor</span>
+            </h1>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 font-medium" data-i18n="hero_sub">
+                એક અથવા વધુ ફોટા/ડોક્યુમેન્ટ્સને જોડીને તમારી જોઈતી KB સાઇઝ (100 KB, 200 KB, 300 KB, 500 KB) ની અંદર ચોક્કસ PDF ફાઇલ બનાવો.
+            </p>
+        </div>
+
+        <!-- Workspace -->
+        <div class="clay-surface p-4 sm:p-7">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- Left: Upload & Pages List -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                            <i data-lucide="files" class="w-4 h-4 text-rose-600"></i>
+                            <span data-i18n="lbl_pages">ડોક્યુમેન્ટ પેજીસ (Pages)</span>
+                        </span>
+                        <span id="status-pill" class="text-[11px] font-semibold clay-pill px-2.5 py-0.5 text-slate-600" data-i18n="status_pending">
+                            અપલોડ બાકી છે
+                        </span>
+                    </div>
+
+                    <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,image/*" multiple class="hidden">
+                    <input type="file" id="camera-input" accept="image/*" capture="environment" class="hidden">
+
+                    <div id="drop-zone" class="clay-dropzone min-h-[220px] flex flex-col items-center justify-center p-4 text-center space-y-3">
+                        <div class="w-12 h-12 clay-icon-bubble bg-rose-50 text-rose-600 flex items-center justify-center">
+                            <i data-lucide="file-plus" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs sm:text-sm font-bold text-slate-800" data-i18n="drop_title">માર્કશીટ અથવા ફોટા પસંદ કરો (૧ કે વધુ)</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5" data-i18n="drop_sub">JPG, PNG, WEBP — ૧૫ પેજ સુધી સપોર્ટેડ</p>
+                        </div>
+                        <div class="flex flex-wrap justify-center gap-2">
+                            <button type="button" onclick="document.getElementById('file-input').click()" class="clay-action-btn px-4 py-2 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                                <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+                                <span data-i18n="btn_choose">ગેલેરીમાંથી ઉમેરો</span>
+                            </button>
+                            <button type="button" onclick="document.getElementById('camera-input').click()" class="clay-pill bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:text-rose-600 border border-slate-200 flex items-center gap-1.5 cursor-pointer">
+                                <i data-lucide="camera" class="w-3.5 h-3.5 text-rose-600"></i>
+                                <span data-i18n="btn_camera">કેમેરાથી પાડો</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Uploaded Pages Grid -->
+                    <div id="pages-list" class="hidden space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
+                </div>
+
+                <!-- Right: Target KB & Download -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="p-4 sm:p-5 clay-box space-y-3.5">
+                        <div class="flex justify-between items-center">
+                            <label for="target-kb-input" class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+                                <i data-lucide="sliders" class="w-4 h-4 text-rose-600"></i>
+                                <span data-i18n="lbl_target_kb">મહત્તમ PDF સાઇઝ (Target KB):</span>
+                            </label>
+                            <div class="flex items-center gap-1.5">
+                                <input type="number" id="target-kb-input" value="300" min="50" max="2000" step="10" class="w-20 p-1.5 text-center text-xs font-extrabold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl outline-none">
+                                <span class="text-xs font-bold text-slate-500">KB</span>
+                            </div>
+                        </div>
+
+                        <input type="range" id="target-kb-slider" min="50" max="1500" value="300" step="10" class="w-full cursor-pointer accent-rose-600">
+
+                        <div>
+                            <span class="text-[11px] font-bold text-slate-500 block mb-2" data-i18n="lbl_presets">લોકપ્રિય સરકારી પોર્ટલ PDF સાઇઝ:</span>
+                            <div class="grid grid-cols-5 gap-1.5 text-[11px] font-bold">
+                                <button type="button" onclick="setPdfPreset(100)" class="clay-preset-btn py-2 text-center cursor-pointer" data-kb="100">100 KB</button>
+                                <button type="button" onclick="setPdfPreset(200)" class="clay-preset-btn py-2 text-center cursor-pointer" data-kb="200">200 KB</button>
+                                <button type="button" onclick="setPdfPreset(300)" class="clay-preset-btn active py-2 text-center cursor-pointer" data-kb="300">300 KB</button>
+                                <button type="button" onclick="setPdfPreset(500)" class="clay-preset-btn py-2 text-center cursor-pointer" data-kb="500">500 KB</button>
+                                <button type="button" onclick="setPdfPreset(1000)" class="clay-preset-btn py-2 text-center cursor-pointer" data-kb="1000">1 MB</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Output Stats -->
+                    <div id="pdf-stats" class="hidden p-4 clay-box bg-emerald-50/50 border-emerald-200 space-y-2">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="font-bold text-slate-700" data-i18n="lbl_pdf_result">તૈયાર PDF સાઇઝ:</span>
+                            <span id="pdf-size-badge" class="font-extrabold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">-- KB</span>
+                        </div>
+                        <p id="pdf-meta-text" class="text-[11px] text-slate-600 font-medium"></p>
+                    </div>
+
+                    <button id="download-btn" disabled onclick="downloadPdf()" class="w-full py-4 px-4 clay-action-btn disabled:opacity-50 disabled:cursor-not-allowed font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span data-i18n="btn_download">PDF ડાઉનલોડ કરો (.pdf)</span>
+                    </button>
+
+                    <a href="index.html" class="block text-center py-2 text-xs font-bold text-slate-500 hover:text-rose-600 transition" data-i18n="btn_back_home">
+                        ← મુખ્ય પોર્ટલ પર પાછા જાઓ
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Guide Section -->
+        <section class="clay-surface p-5 sm:p-8 space-y-5">
+            <div class="border-b border-slate-100 pb-3">
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900" data-i18n="guide_heading">
+                    માર્કશીટ, LC અને પ્રમાણપત્રોની PDF કેવી રીતે બનાવવી?
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1" data-i18n="guide_sub">
+                    સરકારી ભરતી, સ્કોલરશિપ (Digital Gujarat / NSP) અને પ્રવેશ ફોર્મ માટે 200 KB કે 500 KB ની અંદર સ્પષ્ટ PDF બનાવવાની રીત.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                    <h3 class="font-extrabold text-slate-900" data-i18n="guide_steps_t">૩ સરળ પગલાં</h3>
+                    <ol class="list-decimal pl-5 space-y-1.5">
+                        <li data-i18n="guide_s1">૧ અથવા વધુ દસ્તાવેજ ફોટા (જેમ કે માર્કશીટ, આધાર આગળ-પાછળ) પસંદ કરો.</li>
+                        <li data-i18n="guide_s2">જો કોઈ પેજ આડું હોય તો 'Rotate 90°' વડે સીધું કરો અને ક્રમ સેટ કરો.</li>
+                        <li data-i18n="guide_s3">પોર્ટલ મુજબ Target KB (દા.ત. 200 KB કે 300 KB) પસંદ કરીને PDF ડાઉનલોડ કરો.</li>
+                    </ol>
+                </div>
+                <div class="p-4 rounded-2xl bg-rose-50/60 border border-rose-200/80 space-y-2">
+                    <h3 class="font-extrabold text-rose-950" data-i18n="guide_tips_t">મહત્વપૂર્ણ ટિપ્સ</h3>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li data-i18n="guide_t1">બધા અક્ષરો વંચાય તે માટે ૨-૩ પેજની PDF હોય તો ઓછામાં ઓછી 200–300 KB સાઇઝ રાખવી સારી.</li>
+                        <li data-i18n="guide_t2">કોઈપણ ફાઇલ સર્વર પર અપલોડ થતી નથી — આખી PDF તમારા બ્રાઉઝરમાં જ બને છે.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQs -->
+        <section class="clay-surface p-5 sm:p-8 space-y-4">
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900" data-i18n="faq_heading">વારંવાર પૂછાતા પ્રશ્નો (FAQs)</h2>
+            <div class="space-y-3 text-xs sm:text-sm">
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
+                    <h3 class="font-extrabold text-slate-900" data-i18n="faq1_q">શું હું આધાર કાર્ડની આગળ અને પાછળની બંને બાજુ એક જ PDF માં જોડી શકું?</h3>
+                    <p class="text-slate-600" data-i18n="faq1_a">હા! તમે એકસાથે ૨ થી ૧૫ ફોટા પસંદ કરીને એક જ મલ્ટી-પેજ PDF ફાઇલ બનાવી શકો છો.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
+                    <h3 class="font-extrabold text-slate-900" data-i18n="faq2_q">શું બનેલી PDF બધા સરકારી પોર્ટલ પર ખુલશે?</h3>
+                    <p class="text-slate-600" data-i18n="faq2_a">હા, આ સ્ટાન્ડર્ડ PDF 1.4 ફોર્મેટમાં બને છે જે Chrome, Adobe Reader અને તમામ સરકારી વેબસાઇટ પર સપોર્ટ થાય છે.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-14 pb-8 text-slate-500 text-xs px-2 sm:px-4">
+        <div class="max-w-6xl mx-auto clay-surface px-4 sm:px-6 py-5 sm:py-6 flex flex-col gap-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                <span class="font-extrabold text-slate-900 text-sm">FormPhoto.in • Image to PDF</span>
+                <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 font-semibold text-slate-600 text-xs">
+                    <a href="about.html" class="hover:text-blue-600 transition" data-i18n="foot_about">About Us</a>
+                    <span>•</span>
+                    <a href="exam-photo-guides.html" class="hover:text-blue-600 transition" data-i18n="foot_guides">Exam Guides</a>
+                    <span>•</span>
+                    <a href="privacy.html" class="hover:text-blue-600 transition" data-i18n="foot_privacy">Privacy Policy</a>
+                    <span>•</span>
+                    <a href="terms.html" class="hover:text-blue-600 transition" data-i18n="foot_terms">Terms of Service</a>
+                    <span>•</span>
+                    <a href="contact.html" class="hover:text-blue-600 transition" data-i18n="foot_contact">Contact Us</a>
+                </div>
+                <span class="text-emerald-600 font-bold text-xs" data-i18n="foot_safe">🔒 ૧૦૦% સેફ & પ્રાઇવેટ</span>
+            </div>
+            <div class="pt-3 border-t border-slate-200/60 text-center">
+                <p class="text-[11px] text-slate-500" data-i18n="footer_sub">
+                    ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી. તમામ પ્રોસેસિંગ તમારા પોતાના બ્રાઉઝરમાં જ થાય છે.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const I18N = {
+            gu: {
+                nav_home: "હોમ પેજ",
+                tab_compressor: "MB to KB",
+                tab_ojas_photo: "OJAS Photo",
+                tab_ojas_sign: "OJAS Sign",
+                tab_ssc_photo: "SSC Photo",
+                tab_ssc_sign: "SSC Sign",
+                tab_bank_photo: "Bank / IBPS",
+                tab_custom: "Custom Size",
+                tab_pdf: "Image to PDF",
+                hero_pill: "માર્કશીટ, LC, જાતિનો દાખલો & આધાર કાર્ડ PDF બનાવો",
+                hero_title: "Image to PDF & KB Compressor",
+                hero_sub: "એક અથવા વધુ ફોટા/ડોક્યુમેન્ટ્સને જોડીને તમારી જોઈતી KB સાઇઝ (100 KB, 200 KB, 300 KB, 500 KB) ની અંદર ચોક્કસ PDF ફાઇલ બનાવો.",
+                lbl_pages: "ડોક્યુમેન્ટ પેજીસ (Pages)",
+                status_pending: "અપલોડ બાકી છે",
+                drop_title: "માર્કશીટ અથવા ફોટા પસંદ કરો (૧ કે વધુ)",
+                drop_sub: "JPG, PNG, WEBP — ૧૫ પેજ સુધી સપોર્ટેડ",
+                btn_choose: "ગેલેરીમાંથી ઉમેરો",
+                btn_camera: "કેમેરાથી પાડો",
+                lbl_target_kb: "મહત્તમ PDF સાઇઝ (Target KB):",
+                lbl_presets: "લોકપ્રિય સરકારી પોર્ટલ PDF સાઇઝ:",
+                lbl_pdf_result: "તૈયાર PDF સાઇઝ:",
+                btn_download: "PDF ડાઉનલોડ કરો (.pdf)",
+                btn_back_home: "← મુખ્ય પોર્ટલ પર પાછા જાઓ",
+                guide_heading: "માર્કશીટ, LC અને પ્રમાણપત્રોની PDF કેવી રીતે બનાવવી?",
+                guide_sub: "સરકારી ભરતી, સ્કોલરશિપ (Digital Gujarat / NSP) અને પ્રવેશ ફોર્મ માટે 200 KB કે 500 KB ની અંદર સ્પષ્ટ PDF બનાવવાની રીત.",
+                guide_steps_t: "૩ સરળ પગલાં",
+                guide_s1: "૧ અથવા વધુ દસ્તાવેજ ફોટા (જેમ કે માર્કશીટ, આધાર આગળ-પાછળ) પસંદ કરો.",
+                guide_s2: "જો કોઈ પેજ આડું હોય તો 'Rotate 90°' વડે સીધું કરો અને ક્રમ સેટ કરો.",
+                guide_s3: "પોર્ટલ મુજબ Target KB (દા.ત. 200 KB કે 300 KB) પસંદ કરીને PDF ડાઉનલોડ કરો.",
+                guide_tips_t: "મહત્વપૂર્ણ ટિપ્સ",
+                guide_t1: "બધા અક્ષરો વંચાય તે માટે ૨-૩ પેજની PDF હોય તો ઓછામાં ઓછી 200–300 KB સાઇઝ રાખવી સારી.",
+                guide_t2: "કોઈપણ ફાઇલ સર્વર પર અપલોડ થતી નથી — આખી PDF તમારા બ્રાઉઝરમાં જ બને છે.",
+                faq_heading: "વારંવાર પૂછાતા પ્રશ્નો (FAQs)",
+                faq1_q: "શું હું આધાર કાર્ડની આગળ અને પાછળની બંને બાજુ એક જ PDF માં જોડી શકું?",
+                faq1_a: "હા! તમે એકસાથે ૨ થી ૧૫ ફોટા પસંદ કરીને એક જ મલ્ટી-પેજ PDF ફાઇલ બનાવી શકો છો.",
+                faq2_q: "શું બનેલી PDF બધા સરકારી પોર્ટલ પર ખુલશે?",
+                faq2_a: "હા, આ સ્ટાન્ડર્ડ PDF 1.4 ફોર્મેટમાં બને છે જે Chrome, Adobe Reader અને તમામ સરકારી વેબસાઇટ પર સપોર્ટ થાય છે.",
+                foot_about: "અમારા વિશે",
+                foot_guides: "પરીક્ષા ગાઇડ્સ",
+                foot_privacy: "પ્રાઇવસી પોલિસી",
+                foot_terms: "નિયમો અને શરતો",
+                foot_contact: "સંપર્ક કરો",
+                foot_safe: "🔒 ૧૦૦% સેફ & પ્રાઇવેટ",
+                footer_sub: "ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી. તમામ પ્રોસેસિંગ તમારા પોતાના બ્રાઉઝરમાં જ થાય છે."
+            },
+            hi: {
+                nav_home: "होम पेज",
+                tab_compressor: "MB से KB",
+                tab_ojas_photo: "OJAS फोटो",
+                tab_ojas_sign: "OJAS हस्ताक्षर",
+                tab_ssc_photo: "SSC फोटो",
+                tab_ssc_sign: "SSC हस्ताक्षर",
+                tab_bank_photo: "बैंक / IBPS",
+                tab_custom: "कस्टम साइज",
+                tab_pdf: "Image to PDF",
+                hero_pill: "मार्कशीट, प्रमाणपत्र और आधार कार्ड की PDF बनाएं",
+                hero_title: "Image to PDF & KB Compressor",
+                hero_sub: "एक या अधिक दस्तावेज़ फ़ोटो को जोड़कर अपनी मनचाही KB सीमा (100, 200, 300, 500 KB) में PDF बनाएं।",
+                lbl_pages: "दस्तावेज़ पेज (Pages)",
+                status_pending: "अपलोड बाकी है",
+                drop_title: "मार्कशीट या दस्तावेज़ फोटो चुनें (1 या अधिक)",
+                drop_sub: "JPG, PNG, WEBP — 15 पेज तक समर्थित",
+                btn_choose: "गैलरी से चुनें",
+                btn_camera: "कैमरा से खींचें",
+                lbl_target_kb: "अधिकतम PDF साइज़ (Target KB):",
+                lbl_presets: "लोकप्रिय सरकारी पोर्टल PDF साइज़:",
+                lbl_pdf_result: "तैयार PDF साइज़:",
+                btn_download: "PDF डाउनलोड करें (.pdf)",
+                btn_back_home: "← मुख्य पोर्टल पर वापस जाएं",
+                guide_heading: "मार्कशीट और प्रमाणपत्र की PDF कैसे बनाएं?",
+                guide_sub: "सरकारी भर्ती, छात्रवृत्ति और प्रवेश फॉर्म के लिए 200 KB या 500 KB के भीतर स्पष्ट PDF बनाएं।",
+                guide_steps_t: "3 आसान चरण",
+                guide_s1: "1 या अधिक दस्तावेज़ फ़ोटो (जैसे आधार आगे-पीछे या मार्कशीट) चुनें।",
+                guide_s2: "यदि कोई पेज तिरछा हो तो 'Rotate 90°' से सीधा करें और क्रम सेट करें।",
+                guide_s3: "Target KB (जैसे 200 KB या 300 KB) चुनकर PDF डाउनलोड करें।",
+                guide_tips_t: "महत्वपूर्ण सुझाव",
+                guide_t1: "अक्षर साफ दिखने के लिए 2–3 पेज की PDF हेतु कम से कम 200–300 KB चुनें।",
+                guide_t2: "कोई फ़ाइल सर्वर पर अपलोड नहीं होती — पूरी PDF आपके ब्राउज़र में बनती है।",
+                faq_heading: "सामान्य प्रश्न (FAQs)",
+                faq1_q: "क्या मैं आधार कार्ड के दोनों तरफ को एक PDF में जोड़ सकता हूँ?",
+                faq1_a: "हाँ! आप एक साथ 2 से 15 फोटो जोड़कर एक मल्टी-पेज PDF बना सकते हैं।",
+                faq2_q: "क्या यह PDF सभी सरकारी पोर्टल पर काम करेगी?",
+                faq2_a: "हाँ, यह मानक PDF 1.4 फॉर्मेट में बनती है जो सभी पोर्टल और ब्राउज़र पर खुलती है।",
+                foot_about: "हमारे बारे में",
+                foot_guides: "परीक्षा गाइड",
+                foot_privacy: "प्राइवेसी पॉलिसी",
+                foot_terms: "नियम और शर्तें",
+                foot_contact: "संपर्क करें",
+                foot_safe: "🔒 100% सुरक्षित और प्राइवेट",
+                footer_sub: "अस्वीकरण: FormPhoto.in एक स्वतंत्र छात्र सहायता उपकरण है और किसी भी सरकारी भर्ती बोर्ड से संबद्ध नहीं है।"
+            },
+            en: {
+                nav_home: "Home",
+                tab_compressor: "MB to KB",
+                tab_ojas_photo: "OJAS Photo",
+                tab_ojas_sign: "OJAS Sign",
+                tab_ssc_photo: "SSC Photo",
+                tab_ssc_sign: "SSC Sign",
+                tab_bank_photo: "Bank / IBPS",
+                tab_custom: "Custom Size",
+                tab_pdf: "Image to PDF",
+                hero_pill: "Combine Marksheets, Certificates & IDs into Exact KB PDF",
+                hero_title: "Image to PDF & KB Compressor",
+                hero_sub: "Merge one or more document images into a single clean PDF strictly under your target size (100 KB, 200 KB, 300 KB, 500 KB).",
+                lbl_pages: "Document Pages",
+                status_pending: "Awaiting Upload",
+                drop_title: "Select marksheet or document images (1 or more)",
+                drop_sub: "JPG, PNG, WEBP — up to 15 pages supported",
+                btn_choose: "Add from Gallery",
+                btn_camera: "Take Photo",
+                lbl_target_kb: "Max PDF Size (Target KB):",
+                lbl_presets: "Common Portal PDF Limits:",
+                lbl_pdf_result: "Ready PDF Size:",
+                btn_download: "Download PDF (.pdf)",
+                btn_back_home: "← Back to Main Portal",
+                guide_heading: "How to Convert Marksheets & Certificates to PDF Under Target KB",
+                guide_sub: "Create readable 200 KB or 500 KB PDFs for government forms, scholarships, and college admissions.",
+                guide_steps_t: "3 Simple Steps",
+                guide_s1: "Select one or multiple document images (e.g. marksheet or ID front & back).",
+                guide_s2: "Rotate any sideways page 90° and reorder pages as needed.",
+                guide_s3: "Pick your portal's Target KB (e.g. 200 KB or 300 KB) and download the PDF.",
+                guide_tips_t: "Helpful Tips",
+                guide_t1: "For multi-page PDFs (2–3 pages), keep Target KB at least 200–300 KB so fine text stays legible.",
+                guide_t2: "Zero server uploads: PDF encoding runs 100% locally inside your browser.",
+                faq_heading: "Frequently Asked Questions (FAQs)",
+                faq1_q: "Can I merge front and back of an ID card into one PDF?",
+                faq1_a: "Yes! Select up to 15 images and combine them into a single multi-page PDF.",
+                faq2_q: "Will the generated PDF open on all government portals?",
+                faq2_a: "Yes, it uses standard PDF 1.4 structure compatible with all browsers, PDF viewers, and exam portals.",
+                foot_about: "About Us",
+                foot_guides: "Exam Guides",
+                foot_privacy: "Privacy Policy",
+                foot_terms: "Terms of Service",
+                foot_contact: "Contact Us",
+                foot_safe: "🔒 100% Secure & Private",
+                footer_sub: "Disclaimer: FormPhoto.in is an independent candidate assistance utility tool and is NOT affiliated with any government recruitment board."
+            }
+        };
+
+        let currentLang = 'gu';
+        let pages = []; // { id, img, name, rotation }
+        let generatedPdfBlobUrl = null;
+        let rebuildTimer = null;
+
+        const fileInput = document.getElementById('file-input');
+        const cameraInput = document.getElementById('camera-input');
+        const dropZone = document.getElementById('drop-zone');
+        const pagesList = document.getElementById('pages-list');
+        const targetKbInput = document.getElementById('target-kb-input');
+        const targetKbSlider = document.getElementById('target-kb-slider');
+        const statusPill = document.getElementById('status-pill');
+        const pdfStats = document.getElementById('pdf-stats');
+        const pdfSizeBadge = document.getElementById('pdf-size-badge');
+        const pdfMetaText = document.getElementById('pdf-meta-text');
+        const downloadBtn = document.getElementById('download-btn');
+
+        function setPdfPreset(kb) {
+            targetKbInput.value = kb;
+            targetKbSlider.value = Math.min(1500, kb);
+            document.querySelectorAll('.clay-preset-btn').forEach(b => {
+                b.classList.toggle('active', parseInt(b.dataset.kb, 10) === kb);
+            });
+            scheduleBuild();
+        }
+
+        targetKbInput.addEventListener('input', () => {
+            const v = Math.max(50, Math.min(2000, parseInt(targetKbInput.value, 10) || 300));
+            targetKbSlider.value = Math.min(1500, v);
+            document.querySelectorAll('.clay-preset-btn').forEach(b => {
+                b.classList.toggle('active', parseInt(b.dataset.kb, 10) === v);
+            });
+            scheduleBuild();
+        });
+
+        targetKbSlider.addEventListener('input', () => {
+            targetKbInput.value = targetKbSlider.value;
+            document.querySelectorAll('.clay-preset-btn').forEach(b => {
+                b.classList.toggle('active', parseInt(b.dataset.kb, 10) === parseInt(targetKbSlider.value, 10));
+            });
+            scheduleBuild();
+        });
+
+        fileInput.addEventListener('change', e => handleFiles(e.target.files));
+        cameraInput.addEventListener('change', e => handleFiles(e.target.files));
+
+        dropZone.addEventListener('dragover', e => { e.preventDefault(); });
+        dropZone.addEventListener('drop', e => {
+            e.preventDefault();
+            if (e.dataTransfer.files) handleFiles(e.dataTransfer.files);
+        });
+
+        async function handleFiles(fileList) {
+            const incoming = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
+            if (!incoming.length) return;
+            for (const f of incoming) {
+                if (pages.length >= 15) break;
+                const img = await loadImageFile(f);
+                if (img) {
+                    pages.push({ id: Math.random().toString(36).slice(2), img, name: f.name || `Page ${pages.length + 1}`, rotation: 0 });
+                }
+            }
+            fileInput.value = '';
+            cameraInput.value = '';
+            renderPagesList();
+            scheduleBuild();
+        }
+
+        function loadImageFile(file) {
+            return new Promise(resolve => {
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    const img = new Image();
+                    img.onload = () => resolve(img);
+                    img.onerror = () => resolve(null);
+                    img.src = ev.target.result;
+                };
+                reader.onerror = () => resolve(null);
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function rotatePage(idx) {
+            if (!pages[idx]) return;
+            pages[idx].rotation = (pages[idx].rotation + 90) % 360;
+            renderPagesList();
+            scheduleBuild();
+        }
+
+        function movePage(idx, dir) {
+            const ni = idx + dir;
+            if (ni < 0 || ni >= pages.length) return;
+            [pages[idx], pages[ni]] = [pages[ni], pages[idx]];
+            renderPagesList();
+            scheduleBuild();
+        }
+
+        function removePage(idx) {
+            pages.splice(idx, 1);
+            renderPagesList();
+            scheduleBuild();
+        }
+
+        function renderPagesList() {
+            if (!pages.length) {
+                pagesList.classList.add('hidden');
+                pdfStats.classList.add('hidden');
+                downloadBtn.disabled = true;
+                return;
+            }
+            pagesList.classList.remove('hidden');
+            pagesList.innerHTML = '';
+            pages.forEach((p, idx) => {
+                const row = document.createElement('div');
+                row.className = 'p-2.5 clay-box flex items-center justify-between gap-2 text-xs';
+                const thumbCanvas = document.createElement('canvas');
+                const rotated = getRotatedDimensions(p.img, p.rotation);
+                const s = 44 / Math.max(rotated.w, rotated.h);
+                thumbCanvas.width = Math.max(1, Math.round(rotated.w * s));
+                thumbCanvas.height = Math.max(1, Math.round(rotated.h * s));
+                drawRotatedToCanvas(p.img, p.rotation, thumbCanvas);
+                thumbCanvas.className = 'rounded-lg border border-slate-200 flex-shrink-0';
+
+                const info = document.createElement('div');
+                info.className = 'min-w-0 flex-grow';
+                info.innerHTML = `<div class="font-bold text-slate-800 truncate">Page ${idx + 1}: ${escapeHtml(p.name)}</div><div class="text-[10px] text-slate-500">${rotated.w} × ${rotated.h} px (${p.rotation}°)</div>`;
+
+                const actions = document.createElement('div');
+                actions.className = 'flex items-center gap-1 flex-shrink-0';
+                actions.innerHTML = `
+                    <button type="button" onclick="rotatePage(${idx})" title="Rotate 90°" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-700 font-bold cursor-pointer">↻ 90°</button>
+                    <button type="button" onclick="movePage(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 rounded-lg bg-slate-100 disabled:opacity-40 text-slate-700 font-bold cursor-pointer">↑</button>
+                    <button type="button" onclick="movePage(${idx}, 1)" ${idx === pages.length - 1 ? 'disabled' : ''} class="px-2 py-1 rounded-lg bg-slate-100 disabled:opacity-40 text-slate-700 font-bold cursor-pointer">↓</button>
+                    <button type="button" onclick="removePage(${idx})" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-200 text-rose-700 font-bold cursor-pointer">✕</button>
+                `;
+
+                row.appendChild(thumbCanvas);
+                row.appendChild(info);
+                row.appendChild(actions);
+                pagesList.appendChild(row);
+            });
+        }
+
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        function getRotatedDimensions(img, deg) {
+            return (deg === 90 || deg === 270) ? { w: img.height, h: img.width } : { w: img.width, h: img.height };
+        }
+
+        function drawRotatedToCanvas(img, deg, canvas) {
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.save();
+            ctx.translate(canvas.width / 2, canvas.height / 2);
+            ctx.rotate((deg * Math.PI) / 180);
+            if (deg === 90 || deg === 270) {
+                ctx.drawImage(img, -canvas.height / 2, -canvas.width / 2, canvas.height, canvas.width);
+            } else {
+                ctx.drawImage(img, -canvas.width / 2, -canvas.height / 2, canvas.width, canvas.height);
+            }
+            ctx.restore();
+        }
+
+        function scheduleBuild() {
+            clearTimeout(rebuildTimer);
+            rebuildTimer = setTimeout(buildPdf, 120);
+        }
+
+        function canvasToJpegBytes(canvas, quality) {
+            return new Promise(resolve => {
+                canvas.toBlob(async blob => {
+                    if (!blob) return resolve(new Uint8Array(0));
+                    const buf = await blob.arrayBuffer();
+                    resolve(new Uint8Array(buf));
+                }, 'image/jpeg', quality);
+            });
+        }
+
+        async function compressPageToBudget(page, maxPageBytes) {
+            const dims = getRotatedDimensions(page.img, page.rotation);
+            const scales = [1.0, 0.85, 0.7, 0.55, 0.42, 0.3, 0.22];
+            let bestBytes = null;
+            let bestW = dims.w;
+            let bestH = dims.h;
+
+            for (const s of scales) {
+                let w = Math.max(200, Math.round(dims.w * s));
+                let h = Math.max(200, Math.round(dims.h * s));
+                // Cap huge 25MP phone photos to max 1800px long side for crisp readable PDF
+                const maxSide = Math.max(w, h);
+                if (maxSide > 1800 && s === 1.0) {
+                    const f = 1800 / maxSide;
+                    w = Math.round(w * f);
+                    h = Math.round(h * f);
+                }
+                const c = document.createElement('canvas');
+                c.width = w;
+                c.height = h;
+                drawRotatedToCanvas(page.img, page.rotation, c);
+
+                let minBytes = await canvasToJpegBytes(c, 0.35);
+                if (minBytes.length > maxPageBytes) {
+                    bestBytes = minBytes;
+                    bestW = w;
+                    bestH = h;
+                    continue;
+                }
+
+                let lo = 0.35, hi = 0.92;
+                let chosen = minBytes;
+                for (let iter = 0; iter < 6; iter++) {
+                    const mid = (lo + hi) / 2;
+                    const attempt = await canvasToJpegBytes(c, mid);
+                    if (attempt.length <= maxPageBytes) {
+                        chosen = attempt;
+                        lo = mid;
+                    } else {
+                        hi = mid;
+                    }
+                }
+                return { jpeg: chosen, w, h };
+            }
+            return { jpeg: bestBytes, w: bestW, h: bestH };
+        }
+
+        function assemblePdfBytes(encodedPages) {
+            const enc = new TextEncoder();
+            const chunks = [];
+            let offset = 0;
+            const pushStr = s => { const b = enc.encode(s); chunks.push(b); offset += b.length; };
+            const pushBytes = b => { chunks.push(b); offset += b.length; };
+
+            const objOffsets = [0]; // 1-indexed later
+            const totalObjs = 2 + encodedPages.length * 3;
+            const kidsRefs = [];
+            for (let i = 0; i < encodedPages.length; i++) {
+                kidsRefs.push(`${3 + i * 3} 0 R`);
+            }
+
+            pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+
+            objOffsets[1] = offset;
+            pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+            objOffsets[2] = offset;
+            pushStr(`2 0 obj\n<< /Type /Pages /Kids [${kidsRefs.join(' ')}] /Count ${encodedPages.length} >>\nendobj\n`);
+
+            for (let i = 0; i < encodedPages.length; i++) {
+                const { jpeg, w, h } = encodedPages[i];
+                const pageId = 3 + i * 3;
+                const contentId = 4 + i * 3;
+                const imgId = 5 + i * 3;
+
+                const landscape = w > h;
+                const pageW = landscape ? 841.89 : 595.28;
+                const pageH = landscape ? 595.28 : 841.89;
+                const availW = pageW - 32;
+                const availH = pageH - 32;
+                const scale = Math.min(availW / w, availH / h);
+                const drawW = (w * scale).toFixed(2);
+                const drawH = (h * scale).toFixed(2);
+                const x = ((pageW - parseFloat(drawW)) / 2).toFixed(2);
+                const y = ((pageH - parseFloat(drawH)) / 2).toFixed(2);
+
+                const streamCmd = `q ${drawW} 0 0 ${drawH} ${x} ${y} cm /Im0 Do Q\n`;
+                const streamBytes = enc.encode(streamCmd);
+
+                objOffsets[pageId] = offset;
+                pushStr(`${pageId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${contentId} 0 R >>\nendobj\n`);
+
+                objOffsets[contentId] = offset;
+                pushStr(`${contentId} 0 obj\n<< /Length ${streamBytes.length} >>\nstream\n`);
+                pushBytes(streamBytes);
+                pushStr('endstream\nendobj\n');
+
+                objOffsets[imgId] = offset;
+                pushStr(`${imgId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`);
+                pushBytes(jpeg);
+                pushStr('\nendstream\nendobj\n');
+            }
+
+            const xrefOffset = offset;
+            pushStr(`xref\n0 ${totalObjs + 1}\n`);
+            pushStr('0000000000 65535 f \n');
+            for (let k = 1; k <= totalObjs; k++) {
+                pushStr(`${String(objOffsets[k]).padStart(10, '0')} 00000 n \n`);
+            }
+            pushStr(`trailer\n<< /Size ${totalObjs + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`);
+
+            const out = new Uint8Array(offset);
+            let pos = 0;
+            for (const c of chunks) {
+                out.set(c, pos);
+                pos += c.length;
+            }
+            return out;
+        }
+
+        async function buildPdf() {
+            if (!pages.length) return;
+            const targetKb = Math.max(50, Math.min(2000, parseInt(targetKbInput.value, 10) || 300));
+            const totalTargetBytes = targetKb * 1024;
+            const overheadBytes = 400 + pages.length * 450;
+            const perPageBudget = Math.max(8192, Math.floor((totalTargetBytes - overheadBytes) / pages.length));
+
+            const encodedPages = [];
+            for (const p of pages) {
+                encodedPages.push(await compressPageToBudget(p, perPageBudget));
+            }
+            const pdfBytes = assemblePdfBytes(encodedPages);
+            const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+            if (generatedPdfBlobUrl) URL.revokeObjectURL(generatedPdfBlobUrl);
+            generatedPdfBlobUrl = URL.createObjectURL(blob);
+
+            window.generatedPdfBytes = pdfBytes.length;
+            pdfStats.classList.remove('hidden');
+            pdfSizeBadge.textContent = `${(pdfBytes.length / 1024).toFixed(1)} KB`;
+            pdfMetaText.textContent = `${pages.length} Page(s) • Standard PDF 1.4 (${pdfBytes.length.toLocaleString()} bytes)`;
+            statusPill.className = 'text-[11px] font-bold clay-pill px-3 py-0.5 bg-emerald-50 text-emerald-700';
+            statusPill.textContent = (currentLang === 'en') ? 'PDF Ready!' : (currentLang === 'hi' ? 'PDF तैयार!' : 'PDF તૈયાર છે!');
+            downloadBtn.disabled = false;
+        }
+
+        function downloadPdf() {
+            if (!generatedPdfBlobUrl) return;
+            const a = document.createElement('a');
+            a.download = 'document-compressed.pdf';
+            a.href = generatedPdfBlobUrl;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('formphoto_lang', lang);
+            applyLanguage(lang);
+        }
+
+        function applyLanguage(lang) {
+            ['gu', 'hi', 'en'].forEach(l => {
+                const b = document.getElementById('lang-' + l);
+                if (b) {
+                    b.className = (l === lang)
+                        ? 'px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active'
+                        : 'px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900';
+                }
+            });
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (I18N[lang] && I18N[lang][k]) el.textContent = I18N[lang][k];
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('formphoto_lang') || 'gu';
+            currentLang = savedLang;
+            applyLanguage(savedLang);
+            const activeNavPill = document.querySelector('header .overflow-x-auto a.text-white');
+            if (activeNavPill) activeNavPill.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

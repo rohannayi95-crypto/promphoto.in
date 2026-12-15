@@ -17,6 +17,8 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="pica.min.js"></script>
     <script src="mozjpeg-encoder.js"></script>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="image-adjust.js"></script>
     <style>
         body { font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; background-color: #edf2f9; color: #1e293b; }
         .clay-surface {
@@ -124,6 +126,9 @@
                 </a>
                 <a href="custom-resizer.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-cyan-600 transition flex items-center gap-1.5 whitespace-nowrap">
                     ⚙️ <span data-i18n="tab_custom">Custom Size</span>
+                </a>
+                <a href="image-to-pdf.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-rose-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                    📄 <span>Image to PDF</span>
                 </a>
             </div>
         </div>
@@ -658,6 +663,7 @@
             currentLang = lang;
             localStorage.setItem('formphoto_lang', lang);
             applyLanguage(lang);
+            if (window.FormPhotoAdjust) FormPhotoAdjust.updateLang();
         }
 
         function applyLanguage(lang) {
@@ -712,7 +718,11 @@
                 const reader = new FileReader();
                 reader.onload = function(evt) {
                     const img = new Image();
-                    img.onload = () => { currentImage = img; renderAndCompress(); };
+                    img.onload = () => {
+                        currentImage = img;
+                        if (window.FormPhotoAdjust) FormPhotoAdjust.setSource(img);
+                        renderAndCompress();
+                    };
                     img.src = evt.target.result;
                 };
                 reader.readAsDataURL(file);
@@ -723,6 +733,7 @@
             img.onload = function() {
                 URL.revokeObjectURL(blobUrl);
                 currentImage = img;
+                if (window.FormPhotoAdjust) FormPhotoAdjust.setSource(img);
                 renderAndCompress();
             };
             img.onerror = function() {
@@ -1010,6 +1021,13 @@
             const savedLang = localStorage.getItem('formphoto_lang') || 'gu';
             currentLang = savedLang;
             applyLanguage(savedLang);
+            if (window.FormPhotoAdjust) {
+                FormPhotoAdjust.init({
+                    anchorEl: dropZone,
+                    showToneControls: true,
+                    onChange: (img) => { currentImage = img; renderAndCompress(); }
+                });
+            }
             const activeNavPill = document.querySelector('header .overflow-x-auto a.text-white');
             if (activeNavPill) activeNavPill.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
             lucide.createIcons();
