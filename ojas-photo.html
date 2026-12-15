@@ -136,7 +136,7 @@
     </header>
 
     <!-- Main Tool Container (Clay Surface) -->
-    <main class="max-w-5xl mx-auto px-3 sm:px-4 py-6 sm:py-8 flex-grow w-full">
+    <main class="max-w-5xl mx-auto px-3 sm:px-4 py-6 sm:py-8 flex-grow w-full space-y-8">
         <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
             <div class="inline-flex items-center gap-1.5 clay-pill bg-white px-3.5 py-1 text-xs font-bold text-blue-700 mb-2">
                 <span>🎯</span> GPSC, તલાટી, ક્લાર્ક, ફોરેસ્ટ અને પોલીસ ભરતી
@@ -331,6 +331,61 @@
 
             </div>
         </div>
+
+        <!-- OJAS Photo Step-by-Step Guide & Rules Checklist -->
+        <section class="clay-surface p-5 sm:p-8 space-y-5">
+            <div class="border-b border-slate-100 pb-3">
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900" data-i18n="guide_heading">
+                    OJAS ફોટો બનાવવાની રીત અને સત્તાવાર નિયમો (GPSC / તલાટી / પોલીસ)
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1" data-i18n="guide_sub">
+                    OJAS Gujarat પોર્ટલ પર ફોર્મ રિજેક્ટ ન થાય તે માટે નીચેની ચેકલિસ્ટ અને પગલાં અનુસરો.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                    <h3 class="font-extrabold text-slate-900" data-i18n="guide_steps_title">૩ સરળ સ્ટેપમાં OJAS ફોટો તૈયાર કરો</h3>
+                    <ol class="list-decimal pl-5 space-y-1.5">
+                        <li data-i18n="guide_step1">તમારો તાજેતરનો રંગીન પાસપોર્ટ ફોટો (JPG/PNG) અપલોડ કરો.</li>
+                        <li data-i18n="guide_step2">'Face Zoom' અને 'Move Up/Down' વડે ચહેરો બોક્સમાં બરાબર વચ્ચે સેટ કરો.</li>
+                        <li data-i18n="guide_step3">સાઇઝ 14.8 KB પર રાખી JPG ડાઉનલોડ કરો — તે સીધો OJAS પર અપલોડ થશે.</li>
+                    </ol>
+                </div>
+                <div class="p-4 rounded-2xl bg-blue-50/60 border border-blue-200/80 space-y-2">
+                    <h3 class="font-extrabold text-blue-950" data-i18n="guide_rules_title">ફોટો અસ્વીકાર (Rejection) થી બચવાના નિયમો</h3>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li data-i18n="guide_rule1">માપ 5 cm × 3.6 cm (300 × 400 px) અને ફાઇલ 15 KB થી નાની હોવી ફરજિયાત છે.</li>
+                        <li data-i18n="guide_rule2">બેકગ્રાઉન્ડ સફેદ અથવા આછું સાદું રાખવું; ગોગલ્સ કે ટોપી પહેરેલો ફોટો ન મૂકવો.</li>
+                        <li data-i18n="guide_rule3">બંને કાન સ્પષ્ટ દેખાવા જોઈએ અને ચહેરા પર મોબાઇલ ફ્લેશ કે પડછાયો ન હોવો જોઈએ.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- OJAS Photo FAQs -->
+        <section class="clay-surface p-5 sm:p-8 space-y-5">
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900" data-i18n="faq_heading">
+                OJAS ફોટો અંગે વારંવાર પૂછાતા પ્રશ્નો (FAQs)
+            </h2>
+            <div class="space-y-3 text-xs sm:text-sm">
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
+                    <h3 class="font-extrabold text-slate-900" data-i18n="faq1_q">OJAS ફોર્મમાં ફોટાની મહત્તમ સાઇઝ કેટલી હોવી જોઈએ?</h3>
+                    <p class="text-slate-600 leading-relaxed" data-i18n="faq1_a">OJAS ગુજરાત (GPSC, GSSSB, LRD/Police, Talati) ના નિયમ મુજબ ફોટાની સાઇઝ 15 KB કે તેથી ઓછી અને માપ 5 cm × 3.6 cm હોવું ફરજિયાત છે.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
+                    <h3 class="font-extrabold text-slate-900" data-i18n="faq2_q">15 KB કરતાં ઓછી સાઇઝ કરવાથી મારો ચહેરો બ્લર તો નહીં થઈ જાય ને?</h3>
+                    <p class="text-slate-600 leading-relaxed" data-i18n="faq2_a">ના. અમારું એન્જિન ફોટાને બરાબર 300 × 400 પિક્સેલ પર Pica Lanczos3 અને Unsharp Mask ફિલ્ટરથી શાર્પ કરીને 14.5–14.8 KB વચ્ચે સેટ કરે છે જેથી ચહેરો ક્રિસ્પ રહે છે.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
+                    <h3 class="font-extrabold text-slate-900" data-i18n="faq3_q">શું સેલ્ફી અથવા જૂનો ફોટો OJAS માં ચાલે?</h3>
+                    <p class="text-slate-600 leading-relaxed" data-i18n="faq3_a">સેલ્ફી કે વધુ પડતા ફિલ્ટરવાળો ફોટો ટાળવો જોઈએ. સાદા બેકગ્રાઉન્ડ સામે લીધેલો ૩-૬ મહિનાની અંદરનો સીધો પાસપોર્ટ ફોટો જ માન્ય ગણાય છે.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
+                    <h3 class="font-extrabold text-slate-900" data-i18n="faq4_q">શું મારો ફોટો કોઈ સર્વર પર સેવ થાય છે?</h3>
+                    <p class="text-slate-600 leading-relaxed" data-i18n="faq4_a">ના, તમામ પ્રોસેસિંગ તમારા પોતાના બ્રાઉઝરમાં HTML5 Canvas દ્વારા થાય છે. કોઈ ફોટો અપલોડ કે સેવ થતો નથી.</p>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
@@ -340,6 +395,10 @@
                 <span class="font-extrabold text-slate-900 text-sm">FormPhoto.in • OJAS Helper</span>
                 
                 <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 font-semibold text-slate-600 text-xs">
+                    <a href="about.html" class="hover:text-blue-600 transition" data-i18n="foot_about">About Us</a>
+                    <span>•</span>
+                    <a href="exam-photo-guides.html" class="hover:text-blue-600 transition" data-i18n="foot_guides">Exam Guides</a>
+                    <span>•</span>
                     <a href="privacy.html" class="hover:text-blue-600 transition" data-i18n="foot_privacy">Privacy Policy</a>
                     <span>•</span>
                     <a href="terms.html" class="hover:text-blue-600 transition" data-i18n="foot_terms">Terms of Service</a>
@@ -390,6 +449,27 @@
                 btn_download: "OJAS ફોટો ડાઉનલોડ કરો (JPG)",
                 btn_back_home: "← મુખ્ય પોર્ટલ પર પાછા જાઓ",
                 footer_sub: "ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી. તમામ પ્રોસેસિંગ તમારા પોતાના બ્રાઉઝરમાં જ થાય છે.",
+                guide_heading: "OJAS ફોટો બનાવવાની રીત અને સત્તાવાર નિયમો (GPSC / તલાટી / પોલીસ)",
+                guide_sub: "OJAS Gujarat પોર્ટલ પર ફોર્મ રિજેક્ટ ન થાય તે માટે નીચેની ચેકલિસ્ટ અને પગલાં અનુસરો.",
+                guide_steps_title: "૩ સરળ સ્ટેપમાં OJAS ફોટો તૈયાર કરો",
+                guide_step1: "તમારો તાજેતરનો રંગીન પાસપોર્ટ ફોટો (JPG/PNG) અપલોડ કરો.",
+                guide_step2: "'Face Zoom' અને 'Move Up/Down' વડે ચહેરો બોક્સમાં બરાબર વચ્ચે સેટ કરો.",
+                guide_step3: "સાઇઝ 14.8 KB પર રાખી JPG ડાઉનલોડ કરો — તે સીધો OJAS પર અપલોડ થશે.",
+                guide_rules_title: "ફોટો અસ્વીકાર (Rejection) થી બચવાના નિયમો",
+                guide_rule1: "માપ 5 cm × 3.6 cm (300 × 400 px) અને ફાઇલ 15 KB થી નાની હોવી ફરજિયાત છે.",
+                guide_rule2: "બેકગ્રાઉન્ડ સફેદ અથવા આછું સાદું રાખવું; ગોગલ્સ કે ટોપી પહેરેલો ફોટો ન મૂકવો.",
+                guide_rule3: "બંને કાન સ્પષ્ટ દેખાવા જોઈએ અને ચહેરા પર મોબાઇલ ફ્લેશ કે પડછાયો ન હોવો જોઈએ.",
+                faq_heading: "OJAS ફોટો અંગે વારંવાર પૂછાતા પ્રશ્નો (FAQs)",
+                faq1_q: "OJAS ફોર્મમાં ફોટાની મહત્તમ સાઇઝ કેટલી હોવી જોઈએ?",
+                faq1_a: "OJAS ગુજરાત (GPSC, GSSSB, LRD/Police, Talati) ના નિયમ મુજબ ફોટાની સાઇઝ 15 KB કે તેથી ઓછી અને માપ 5 cm × 3.6 cm હોવું ફરજિયાત છે.",
+                faq2_q: "15 KB કરતાં ઓછી સાઇઝ કરવાથી મારો ચહેરો બ્લર તો નહીં થઈ જાય ને?",
+                faq2_a: "ના. અમારું એન્જિન ફોટાને બરાબર 300 × 400 પિક્સેલ પર Pica Lanczos3 અને Unsharp Mask ફિલ્ટરથી શાર્પ કરીને 14.5–14.8 KB વચ્ચે સેટ કરે છે જેથી ચહેરો ક્રિસ્પ રહે છે.",
+                faq3_q: "શું સેલ્ફી અથવા જૂનો ફોટો OJAS માં ચાલે?",
+                faq3_a: "સેલ્ફી કે વધુ પડતા ફિલ્ટરવાળો ફોટો ટાળવો જોઈએ. સાદા બેકગ્રાઉન્ડ સામે લીધેલો ૩-૬ મહિનાની અંદરનો સીધો પાસપોર્ટ ફોટો જ માન્ય ગણાય છે.",
+                faq4_q: "શું મારો ફોટો કોઈ સર્વર પર સેવ થાય છે?",
+                faq4_a: "ના, તમામ પ્રોસેસિંગ તમારા પોતાના બ્રાઉઝરમાં HTML5 Canvas દ્વારા થાય છે. કોઈ ફોટો અપલોડ કે સેવ થતો નથી.",
+                foot_about: "અમારા વિશે",
+                foot_guides: "પરીક્ષા ગાઇડ્સ",
                 foot_safe: "🔒 ૧૦૦% સેફ & પ્રાઇવેટ",
                 foot_privacy: "પ્રાઇવસી પોલિસી",
                 foot_terms: "નિયમો અને શરતો",
@@ -426,6 +506,27 @@
                 btn_download: "OJAS फोटो डाउनलोड करें (JPG)",
                 btn_back_home: "← मुख्य पोर्टल पर वापस जाएँ",
                 footer_sub: "अस्वीकरण: FormPhoto.in एक स्वतंत्र छात्र सहायता उपकरण है और किसी भी सरकारी भर्ती बोर्ड से संबद्ध नहीं है। 100% सुरक्षित और स्थानीय ब्राउज़र प्रोसेसिंग।",
+                guide_heading: "OJAS फोटो बनाने की विधि और आधिकारिक नियम (GPSC / तलाटी / पुलिस)",
+                guide_sub: "OJAS पोर्टल पर फॉर्म अस्वीकार न हो इसके लिए नीचे दिए गए चरण और नियम देखें।",
+                guide_steps_title: "3 आसान चरणों में OJAS फोटो तैयार करें",
+                guide_step1: "अपनी नवीनतम रंगीन पासपोर्ट फोटो (JPG/PNG) अपलोड करें।",
+                guide_step2: "'Face Zoom' और 'Move Up/Down' से चेहरे को फ्रेम के बीच में सेट करें।",
+                guide_step3: "14.8 KB पर JPG डाउनलोड करें — यह सीधे OJAS पोर्टल पर अपलोड हो जाएगी।",
+                guide_rules_title: "फोटो अस्वीकृति (Rejection) से बचने के नियम",
+                guide_rule1: "आयाम 5 cm × 3.6 cm (300 × 400 px) और फ़ाइल 15 KB से कम होनी चाहिए।",
+                guide_rule2: "सफेद या हल्का सादा बैकग्राउंड रखें; चश्मा या टोपी पहनकर फोटो न लगाएं।",
+                guide_rule3: "दोनों कान साफ दिखने चाहिए और चेहरे पर छाया नहीं होनी चाहिए।",
+                faq_heading: "OJAS फोटो से जुड़े सामान्य प्रश्न (FAQs)",
+                faq1_q: "OJAS फॉर्म में फोटो का अधिकतम साइज़ कितना होना चाहिए?",
+                faq1_a: "OJAS गुजरात के नियमों के अनुसार फोटो 15 KB या उससे कम और माप 5 cm × 3.6 cm होना अनिवार्य है।",
+                faq2_q: "क्या 15 KB से कम करने पर फोटो धुंधली हो जाएगी?",
+                faq2_a: "नहीं। हमारा टूल 300 × 400 px पर विशेष शार्पनिंग और MozJPEG से 14.5–14.8 KB में स्पष्ट फोटो बनाता है।",
+                faq3_q: "क्या सेल्फी या पुरानी फोटो OJAS में मान्य है?",
+                faq3_a: "सेल्फी से बचें। सादे बैकग्राउंड के सामने ली गई 3–6 महीने के भीतर की सीधी पासपोर्ट फोटो ही उपयोग करें।",
+                faq4_q: "क्या मेरी फोटो सर्वर पर सेव होती है?",
+                faq4_a: "नहीं, सभी प्रोसेसिंग आपके अपने ब्राउज़र में होती है। कोई फोटो अपलोड नहीं होती।",
+                foot_about: "हमारे बारे में",
+                foot_guides: "परीक्षा गाइड",
                 foot_safe: "🔒 100% सुरक्षित और प्राइवेट",
                 foot_privacy: "प्राइवेसी पॉलिसी",
                 foot_terms: "नियम और शर्तें",
@@ -462,6 +563,27 @@
                 btn_download: "Download OJAS Photo (JPG)",
                 btn_back_home: "← Back to Main Portal",
                 footer_sub: "Disclaimer: FormPhoto.in is an independent candidate assistance utility tool. We are NOT associated with any government agency or recruitment board. 100% Private - all processing happens locally in your browser.",
+                guide_heading: "How to Create an OJAS Photo & Official Rules Checklist (GPSC / Talati / Police)",
+                guide_sub: "Follow these verified specifications and steps so your OJAS Gujarat application never gets rejected.",
+                guide_steps_title: "Create Your OJAS Photo in 3 Simple Steps",
+                guide_step1: "Upload your recent color passport photograph (JPG, PNG, or WEBP).",
+                guide_step2: "Adjust Face Zoom and Move Up/Down sliders to center your head and shoulders.",
+                guide_step3: "Keep target near 14.8 KB and download the JPG file ready for OJAS upload.",
+                guide_rules_title: "Checklist to Avoid Portal Rejection",
+                guide_rule1: "Exact frame 5 cm × 3.6 cm (300 × 400 px) and strictly under 15 KB.",
+                guide_rule2: "Use a plain white or light neutral background with no caps or dark glasses.",
+                guide_rule3: "Ensure both ears are visible and there are no harsh shadows on your face.",
+                faq_heading: "OJAS Photo Frequently Asked Questions (FAQs)",
+                faq1_q: "What is the maximum file size allowed for an OJAS Gujarat photo?",
+                faq1_a: "OJAS (GPSC, GSSSB, Talati, Police/LRD) strictly requires photos to be 15 KB or less in JPG/JPEG format with 5 cm × 3.6 cm dimensions.",
+                faq2_q: "Will compressing under 15 KB make my photo blurry?",
+                faq2_a: "No. Our engine resizes precisely to 300 × 400 px with Pica Lanczos3 and adaptive sharpening so facial details stay crisp around 14.5–14.8 KB.",
+                faq3_q: "Can I use a selfie or an old photo on OJAS?",
+                faq3_a: "Avoid selfies or heavy filters. Use a recent straight-facing passport portrait taken within the last 3 to 6 months against a plain background.",
+                faq4_q: "Are my photos uploaded or stored on any server?",
+                faq4_a: "Never. Everything runs locally inside your browser using HTML5 Canvas. Your photos never leave your device.",
+                foot_about: "About Us",
+                foot_guides: "Exam Guides",
                 foot_safe: "🔒 100% Secure & Private",
                 foot_privacy: "Privacy Policy",
                 foot_terms: "Terms of Service",
