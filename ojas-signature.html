@@ -605,8 +605,7 @@
                 reader.onload = function(evt) {
                     const img = new Image();
                     img.onload = () => {
-                        currentImage = img;
-                        if (window.FormPhotoAdjust) FormPhotoAdjust.setSource(img);
+                        currentImage = (window.FormPhotoAdjust ? FormPhotoAdjust.setSource(img) : img) || img;
                         renderAndCompress();
                     };
                     img.src = evt.target.result;
@@ -618,8 +617,7 @@
             const img = new Image();
             img.onload = function() {
                 URL.revokeObjectURL(blobUrl);
-                currentImage = img;
-                if (window.FormPhotoAdjust) FormPhotoAdjust.setSource(img);
+                currentImage = (window.FormPhotoAdjust ? FormPhotoAdjust.setSource(img) : img) || img;
                 renderAndCompress();
             };
             img.onerror = function() {
@@ -631,12 +629,12 @@
 
         threshSlider.addEventListener('input', () => {
             threshVal.textContent = threshSlider.value;
-            renderAndCompress();
+            scheduleRender();
         });
 
         targetKbSlider.addEventListener('input', () => {
             targetKbVal.textContent = targetKbSlider.value + " KB";
-            renderAndCompress();
+            scheduleRender();
         });
 
         // Clean single intermediate step downsampling (avoids repeated multi-halving blur)
@@ -725,23 +723,21 @@
             const imgData = ctx.getImageData(0, 0, baseW, baseH);
             let bestResult = null;
 
-            if (typeof window.encodeMozJPEG === 'function') {
+            if (window.FormPhotoAdjust && typeof FormPhotoAdjust.fastEncodeMozJPEG === 'function') {
+                try {
+                    const res = await FormPhotoAdjust.fastEncodeMozJPEG(imgData, maxAllowedBytes, 40, 98, {});
+                    if (res) bestResult = { ...res, width: baseW, height: baseH };
+                } catch(e) {}
+            } else if (typeof window.encodeMozJPEG === 'function') {
                 try {
                     let lowQ = 40, highQ = 98;
-                    for (let step = 0; step < 14; step++) {
+                    for (let step = 0; step < 8; step++) {
                         const midQ = Math.round(((lowQ + highQ) / 2) * 100) / 100;
                         const res = await window.encodeMozJPEG(imgData, {
-                            quality: midQ,
-                            baseline: true,
-                            progressive: false,
-                            trellis_multipass: true,
-                            trellis_opt_zero: true,
-                            trellis_opt_table: true,
-                            trellis_loops: 2,
-                            auto_subsample: false,
-                            chroma_subsample: 2
+                            quality: midQ, baseline: true, progressive: false,
+                            trellis_multipass: false, trellis_opt_zero: true, trellis_opt_table: true,
+                            auto_subsample: false, chroma_subsample: 2
                         });
-
                         if (res && res.sizeBytes <= maxAllowedBytes) {
                             bestResult = { ...res, quality: midQ, width: baseW, height: baseH };
                             lowQ = midQ;
@@ -816,6 +812,19 @@
             document.body.removeChild(a);
         }
 
+        const renderScheduler = window.FormPhotoAdjust
+            ? FormPhotoAdjust.createScheduler({
+                onPreview: () => drawToCanvas(400, 160),
+                onCompress: renderAndCompress,
+                delay: 140
+            })
+            : null;
+
+        function scheduleRender() {
+            if (renderScheduler) renderScheduler.schedule();
+            else renderAndCompress();
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             const savedLang = localStorage.getItem('formphoto_lang') || 'gu';
             currentLang = savedLang;
@@ -824,8 +833,9 @@
                 FormPhotoAdjust.init({
                     anchorEl: dropZone,
                     showToneControls: false,
+                    maxDim: 1400,
                     fileInputSelector: '#image-input',
-                    onChange: (img) => { currentImage = img; renderAndCompress(); }
+                    onChange: (img) => { currentImage = img; renderScheduler ? renderScheduler.runNow() : renderAndCompress(); }
                 });
             }
             const activeNavPill = document.querySelector('header .overflow-x-auto a.text-white');

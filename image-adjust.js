@@ -1,6 +1,5 @@
 /**
- * Shared Rotate, Flip, Brightness & Contrast toolbar for FormPhoto.in tools.
- * Renders an offscreen transformed canvas only when adjustments are active.
+ * Shared Rotate, Flip, Brightness, Contrast & Performance Scheduler for FormPhoto.in tools.
  */
 (function () {
     const LABELS = {
@@ -39,9 +38,30 @@
     let barEl = null;
     let showTone = true;
     let pickBtnSelector = null;
+    let maxPreviewDim = 0;
+    let toneDebounceTimer = null;
 
     function getLang() {
         return localStorage.getItem('formphoto_lang') || 'gu';
+    }
+
+    function prescaleIfNeeded(img) {
+        if (!maxPreviewDim || !img) return img;
+        const sw = img.naturalWidth || img.width;
+        const sh = img.naturalHeight || img.height;
+        const longest = Math.max(sw, sh);
+        if (longest <= maxPreviewDim) return img;
+        const scale = maxPreviewDim / longest;
+        const w = Math.max(1, Math.round(sw * scale));
+        const h = Math.max(1, Math.round(sh * scale));
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, 0, 0, w, h);
+        return c;
     }
 
     function buildTransformed() {
@@ -101,10 +121,17 @@
         if (ctSlider) ctSlider.value = contrast;
     }
 
-    function emitChange() {
+    function emitChange(immediate) {
         syncUI();
-        if (typeof onChangeCb === 'function' && rawImage) {
+        if (typeof onChangeCb !== 'function' || !rawImage) return;
+        if (immediate) {
+            clearTimeout(toneDebounceTimer);
             onChangeCb(buildTransformed());
+        } else {
+            clearTimeout(toneDebounceTimer);
+            toneDebounceTimer = setTimeout(() => {
+                if (rawImage) onChangeCb(buildTransformed());
+            }, 90);
         }
     }
 
@@ -152,18 +179,18 @@
 
         barEl.querySelector('[data-fp="rotate"]').addEventListener('click', () => {
             rotation = (rotation + 90) % 360;
-            emitChange();
+            emitChange(true);
         });
         barEl.querySelector('[data-fp="flip"]').addEventListener('click', () => {
             flipH = !flipH;
-            emitChange();
+            emitChange(true);
         });
         barEl.querySelector('[data-fp="reset"]').addEventListener('click', () => {
             rotation = 0;
             flipH = false;
             brightness = 100;
             contrast = 100;
-            emitChange();
+            emitChange(true);
         });
         if (pickBtnSelector) {
             const cb = barEl.querySelector('[data-fp="change"]');
@@ -175,14 +202,110 @@
         if (showTone) {
             barEl.querySelector('[data-fp="br-slider"]').addEventListener('input', e => {
                 brightness = parseInt(e.target.value, 10) || 100;
-                emitChange();
+                emitChange(false);
             });
             barEl.querySelector('[data-fp="ct-slider"]').addEventListener('input', e => {
                 contrast = parseInt(e.target.value, 10) || 100;
-                emitChange();
+                emitChange(false);
             });
         }
         syncUI();
+    }
+
+    /**
+     * Two-phase scheduler: 60fps instant preview + debounced serialized compression.
+     */
+    function createScheduler({ onPreview, onCompress, delay = 140 }) {
+        let timer = null;
+        let rafPending = false;
+        let running = false;
+        let rerun = false;
+
+        async function execCompress() {
+            if (running) {
+                rerun = true;
+                return;
+            }
+            running = true;
+            try {
+                await onCompress();
+            } finally {
+                running = false;
+                if (rerun) {
+                    rerun = false;
+                    setTimeout(execCompress, 0);
+                }
+            }
+        }
+
+        return {
+            schedule() {
+                if (onPreview && !rafPending) {
+                    rafPending = true;
+                    requestAnimationFrame(() => {
+                        rafPending = false;
+                        onPreview();
+                    });
+                }
+                clearTimeout(timer);
+                timer = setTimeout(execCompress, delay);
+            },
+            runNow() {
+                clearTimeout(timer);
+                return execCompress();
+            }
+        };
+    }
+
+    /**
+     * Fast 8-step MozJPEG binary search + 1 trellis polish pass (~4x faster, identical precision).
+     */
+    async function fastEncodeMozJPEG(imgData, maxAllowedBytes, lowStart, highStart, extraOpts) {
+        if (typeof window.encodeMozJPEG !== 'function') return null;
+        let lowQ = lowStart;
+        let highQ = highStart;
+        let bestResult = null;
+        const baseOpts = Object.assign({
+            baseline: true,
+            progressive: false,
+            trellis_multipass: false,
+            trellis_opt_zero: true,
+            trellis_opt_table: true,
+            trellis_loops: 1,
+            auto_subsample: false,
+            chroma_subsample: 2
+        }, extraOpts || {});
+
+        for (let step = 0; step < 8; step++) {
+            const midQ = Math.round(((lowQ + highQ) / 2) * 100) / 100;
+            const opts = Object.assign({}, baseOpts, { quality: midQ });
+            if (baseOpts.separate_chroma_quality) {
+                opts.chroma_quality = Math.max(50, Math.round(midQ - 8));
+            }
+            const res = await window.encodeMozJPEG(imgData, opts);
+            if (res && res.sizeBytes <= maxAllowedBytes) {
+                bestResult = { ...res, quality: midQ };
+                lowQ = midQ;
+            } else {
+                highQ = midQ;
+            }
+        }
+
+        if (bestResult) {
+            const polishOpts = Object.assign({}, baseOpts, {
+                quality: bestResult.quality,
+                trellis_multipass: true,
+                trellis_loops: 2
+            });
+            if (baseOpts.separate_chroma_quality) {
+                polishOpts.chroma_quality = Math.max(50, Math.round(bestResult.quality - 8));
+            }
+            const polished = await window.encodeMozJPEG(imgData, polishOpts);
+            if (polished && polished.sizeBytes <= maxAllowedBytes) {
+                return { ...polished, quality: bestResult.quality };
+            }
+        }
+        return bestResult;
     }
 
     window.FormPhotoAdjust = {
@@ -190,10 +313,11 @@
             showTone = opts.showToneControls !== false;
             onChangeCb = opts.onChange;
             pickBtnSelector = opts.fileInputSelector || null;
+            maxPreviewDim = opts.maxDim || 0;
             if (opts.anchorEl) createBar(opts.anchorEl);
         },
         setSource(img, cb) {
-            rawImage = img;
+            rawImage = prescaleIfNeeded(img);
             rotation = 0;
             flipH = false;
             brightness = 100;
@@ -201,9 +325,12 @@
             if (cb) onChangeCb = cb;
             if (barEl) barEl.classList.remove('hidden');
             syncUI();
+            return rawImage;
         },
         updateLang() {
             syncUI();
-        }
+        },
+        createScheduler,
+        fastEncodeMozJPEG
     };
 })();

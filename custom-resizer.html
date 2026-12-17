@@ -633,7 +633,7 @@
                 posYSlider.value = panY;
                 posYVal.textContent = panY;
             }
-            renderAndCompress();
+            scheduleRender();
         });
 
         canvas.addEventListener('pointerup', (e) => {
@@ -646,14 +646,14 @@
             posYSlider.addEventListener('input', () => {
                 panY = parseInt(posYSlider.value) || 0;
                 posYVal.textContent = panY;
-                renderAndCompress();
+                scheduleRender();
             });
         }
 
         if (zoomSlider) {
             zoomSlider.addEventListener('input', () => {
                 zoomVal.textContent = parseFloat(zoomSlider.value).toFixed(2) + 'x';
-                renderAndCompress();
+                scheduleRender();
             });
         }
 
@@ -739,8 +739,7 @@
                 reader.onload = function(evt) {
                     const img = new Image();
                     img.onload = () => {
-                        currentImage = img;
-                        if (window.FormPhotoAdjust) FormPhotoAdjust.setSource(img);
+                        currentImage = (window.FormPhotoAdjust ? FormPhotoAdjust.setSource(img) : img) || img;
                         renderAndCompress();
                     };
                     img.src = evt.target.result;
@@ -752,8 +751,7 @@
             const img = new Image();
             img.onload = function() {
                 URL.revokeObjectURL(blobUrl);
-                currentImage = img;
-                if (window.FormPhotoAdjust) FormPhotoAdjust.setSource(img);
+                currentImage = (window.FormPhotoAdjust ? FormPhotoAdjust.setSource(img) : img) || img;
                 renderAndCompress();
             };
             img.onerror = function() {
@@ -763,9 +761,9 @@
             img.src = blobUrl;
         }
 
-        customW.addEventListener('input', renderAndCompress);
-        customH.addEventListener('input', renderAndCompress);
-        customKb.addEventListener('input', renderAndCompress);
+        customW.addEventListener('input', scheduleRender);
+        customH.addEventListener('input', scheduleRender);
+        customKb.addEventListener('input', scheduleRender);
 
         // Clean single intermediate step downsampling (avoids repeated multi-halving blur)
         function getDownsampledCanvas(img, maxW, maxH) {
@@ -954,6 +952,44 @@
             if (currentImage) renderAndCompress();
         }
 
+        function drawFastPreview() {
+            if (!currentImage) return;
+            const targetW = Math.max(50, Math.min(2000, parseInt(customW.value) || 300));
+            const targetH = Math.max(50, Math.min(2000, parseInt(customH.value) || 400));
+            canvas.width = targetW;
+            canvas.height = targetH;
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, targetW, targetH);
+            const sw = currentImage.naturalWidth || currentImage.width;
+            const sh = currentImage.naturalHeight || currentImage.height;
+            const zoom = zoomSlider ? (parseFloat(zoomSlider.value) || 1.0) : 1.0;
+            const imgAspect = sw / sh;
+            const targetAspect = targetW / targetH;
+            let dw, dh, dx, dy;
+            if (imgAspect > targetAspect) {
+                dh = targetH * zoom; dw = dh * imgAspect;
+            } else {
+                dw = targetW * zoom; dh = dw / imgAspect;
+            }
+            const scaleFactor = targetW / 300;
+            dx = (targetW - dw) / 2 + (panX * scaleFactor);
+            dy = (targetH - dh) / 2 + (panY * scaleFactor);
+            ctx.drawImage(currentImage, dx, dy, dw, dh);
+        }
+
+        const renderScheduler = window.FormPhotoAdjust
+            ? FormPhotoAdjust.createScheduler({
+                onPreview: drawFastPreview,
+                onCompress: renderAndCompress,
+                delay: 140
+            })
+            : null;
+
+        function scheduleRender() {
+            if (renderScheduler) renderScheduler.schedule();
+            else renderAndCompress();
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             const savedLang = localStorage.getItem('formphoto_lang') || 'gu';
             currentLang = savedLang;
@@ -964,7 +1000,8 @@
                 FormPhotoAdjust.init({
                     anchorEl: dropZone,
                     showToneControls: true,
-                    onChange: (img) => { currentImage = img; renderAndCompress(); }
+                    maxDim: 1600,
+                    onChange: (img) => { currentImage = img; renderScheduler ? renderScheduler.runNow() : renderAndCompress(); }
                 });
             }
             const activeNavPill = document.querySelector('header .overflow-x-auto a.text-white');

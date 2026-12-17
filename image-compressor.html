@@ -882,19 +882,25 @@
             img.src = src;
         }
 
+        let compressDebounceTimer = null;
+        function debouncedQueueCompression() {
+            clearTimeout(compressDebounceTimer);
+            compressDebounceTimer = setTimeout(queueCompression, 140);
+        }
+
         // Target KB Sync Controls
         targetKbInput.addEventListener('input', () => {
             let val = parseInt(targetKbInput.value) || 50;
             if (val < 5) val = 5;
             targetKbSlider.value = Math.min(val, 1000);
             updateActivePresetButton(val);
-            queueCompression();
+            debouncedQueueCompression();
         });
 
         targetKbSlider.addEventListener('input', () => {
             targetKbInput.value = targetKbSlider.value;
             updateActivePresetButton(parseInt(targetKbSlider.value));
-            queueCompression();
+            debouncedQueueCompression();
         });
 
         function setTargetKb(kb) {
@@ -934,7 +940,7 @@
                     customH.value = Math.round(w * (originalHeight / originalWidth));
                 }
             }
-            queueCompression();
+            debouncedQueueCompression();
         });
 
         customH.addEventListener('input', () => {
@@ -944,7 +950,7 @@
                     customW.value = Math.round(h * (originalWidth / originalHeight));
                 }
             }
-            queueCompression();
+            debouncedQueueCompression();
         });
 
         function resetDimensions() {
@@ -953,7 +959,8 @@
             queueCompression();
         }
 
-        // Clean single intermediate step downsampling (avoids repeated multi-halving blur)
+        // Clean single intermediate step downsampling with cache (avoids repeated 25MP redraws)
+        let _dsCache = { img: null, w: 0, h: 0, canvas: null };
         function getDownsampledCanvas(img, maxW, maxH) {
             const sw = img.naturalWidth || img.width;
             const sh = img.naturalHeight || img.height;
@@ -966,6 +973,10 @@
             const interW = Math.max(Math.round(maxW * 2), Math.round(sw * 0.5));
             const interH = Math.max(Math.round(maxH * 2), Math.round(sh * 0.5));
 
+            if (_dsCache.img === img && _dsCache.w === interW && _dsCache.h === interH && _dsCache.canvas) {
+                return _dsCache.canvas;
+            }
+
             const interCanvas = document.createElement('canvas');
             interCanvas.width = interW;
             interCanvas.height = interH;
@@ -973,6 +984,7 @@
             ictx.imageSmoothingEnabled = true;
             ictx.imageSmoothingQuality = 'high';
             ictx.drawImage(img, 0, 0, interW, interH);
+            _dsCache = { img, w: interW, h: interH, canvas: interCanvas };
             return interCanvas;
         }
 
@@ -1014,12 +1026,12 @@
 
             if (!currentImage) return;
             const source = getDownsampledCanvas(currentImage, targetW, targetH);
-            ctx.filter = "contrast(105%) saturate(102%)";
+            const isSmall = targetW * targetH <= 2500000;
+            if (isSmall) ctx.filter = "contrast(105%) saturate(102%)";
             ctx.drawImage(source, 0, 0, targetW, targetH);
-            ctx.filter = "none";
-
-            // Apply needle-sharp edge sharpening directly on all canvases <= 2.5MP
-            if (targetW * targetH <= 2500000) {
+            if (isSmall) {
+                ctx.filter = "none";
+                // Apply needle-sharp edge sharpening directly on all canvases <= 2.5MP
                 applyUnsharpMask(ctx, targetW, targetH, 0.48);
             }
         }
@@ -1040,13 +1052,25 @@
             runSmartCompression();
         }
 
-        async function encodeJpeg(q) {
-            // MozJPEG WebAssembly acceleration if available and canvas <= 2.5MP
-            if (typeof encodeMozJPEG === 'function' && canvas.width * canvas.height <= 2500000) {
+        let _cachedImgData = null;
+        let _cachedImgDataDims = '';
+
+        function getCachedCanvasImageData() {
+            const key = `${canvas.width}x${canvas.height}`;
+            if (!_cachedImgData || _cachedImgDataDims !== key) {
+                _cachedImgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                _cachedImgDataDims = key;
+            }
+            return _cachedImgData;
+        }
+
+        async function encodeJpeg(q, forceMoz = false) {
+            // Fast native C++ Canvas toBlob for search steps; MozJPEG only when small/needed for deep compression
+            if (forceMoz && typeof encodeMozJPEG === 'function' && canvas.width * canvas.height <= 2500000) {
                 try {
-                    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const imgData = getCachedCanvasImageData();
                     const mozQ = Math.max(1, Math.min(100, Math.round(q * 100)));
-                    const res = await encodeMozJPEG(imgData, { quality: mozQ });
+                    const res = await encodeMozJPEG(imgData, { quality: mozQ, trellis_multipass: false, trellis_loops: 1 });
                     return { bytes: res.sizeBytes, url: res.dataUrl, blob: null };
                 } catch(e) {
                     console.warn('MozJPEG encode fallback:', e);
@@ -1066,12 +1090,13 @@
             });
         }
 
-        // Smart Compression Engine: Strictly Original Dimensions by Default + Binary Quality Search
+        // Smart Compression Engine: Strictly Original Dimensions by Default + Fast Binary Quality Search
         async function runSmartCompression() {
             if (!currentImage) return;
             isCompressing = true;
             window.isCompressing = true;
             window.currentImage = currentImage;
+            _cachedImgData = null;
 
             try {
                 const targetKb = parseFloat(targetKbInput.value) || 50;
@@ -1094,8 +1119,14 @@
                 // STEP 1: Draw strictly at target dimensions (No auto downsampling!)
                 drawImageToCanvas(reqW, reqH);
 
-                // Test minimum possible size at quality 0.01
-                const minRes = await encodeJpeg(0.01);
+                // Fast check with native toBlob first (~15ms)
+                let minRes = await encodeJpeg(0.01, false);
+                let useMoz = false;
+                // If native toBlob cannot hit target on <=2.5MP, use MozJPEG (much smaller floor!)
+                if (minRes.bytes > targetBytes && typeof encodeMozJPEG === 'function' && reqW * reqH <= 2500000) {
+                    useMoz = true;
+                    minRes = await encodeJpeg(0.01, true);
+                }
                 minPossibleBytes = minRes.bytes;
 
                 if (minPossibleBytes <= targetBytes) {
@@ -1106,12 +1137,11 @@
 
                     let low = 0.01;
                     let high = 1.00;
-                    // Dynamic steps: 5 steps for huge >4MP photos (ultra-fast), 7-8 steps for regular photos
-                    const maxSteps = (reqW * reqH > 4000000) ? 5 : 8;
+                    const maxSteps = (reqW * reqH > 4000000) ? 5 : (useMoz ? 6 : 7);
 
                     for (let step = 0; step < maxSteps; step++) {
                         const mid = Math.round(((low + high) / 2) * 100) / 100;
-                        const curRes = await encodeJpeg(mid);
+                        const curRes = await encodeJpeg(mid, useMoz);
                         if (curRes.bytes <= targetBytes) {
                             bestResult = curRes;
                             bestQuality = mid;
@@ -1288,8 +1318,6 @@
                 }
                 previewBadge.className = "absolute top-2 right-2 bg-emerald-600/90 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow";
             }
-
-            lucide.createIcons();
         }
 
         function downloadCompressed() {

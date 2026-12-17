@@ -601,8 +601,7 @@
                 reader.onload = function(evt) {
                     const img = new Image();
                     img.onload = () => {
-                        currentImage = img;
-                        if (window.FormPhotoAdjust) FormPhotoAdjust.setSource(img);
+                        currentImage = (window.FormPhotoAdjust ? FormPhotoAdjust.setSource(img) : img) || img;
                         renderAndCompress();
                     };
                     img.src = evt.target.result;
@@ -614,8 +613,7 @@
             const img = new Image();
             img.onload = function() {
                 URL.revokeObjectURL(blobUrl);
-                currentImage = img;
-                if (window.FormPhotoAdjust) FormPhotoAdjust.setSource(img);
+                currentImage = (window.FormPhotoAdjust ? FormPhotoAdjust.setSource(img) : img) || img;
                 renderAndCompress();
             };
             img.onerror = function() {
@@ -627,12 +625,12 @@
 
         threshSlider.addEventListener('input', () => {
             threshVal.textContent = threshSlider.value;
-            renderAndCompress();
+            scheduleRender();
         });
 
         targetKbSlider.addEventListener('input', () => {
             targetKbVal.textContent = targetKbSlider.value + " KB";
-            renderAndCompress();
+            scheduleRender();
         });
 
         // Clean single intermediate step downsampling (avoids repeated multi-halving blur)
@@ -781,6 +779,19 @@
             document.body.removeChild(a);
         }
 
+        const renderScheduler = window.FormPhotoAdjust
+            ? FormPhotoAdjust.createScheduler({
+                onPreview: () => drawToCanvas(400, 200),
+                onCompress: renderAndCompress,
+                delay: 140
+            })
+            : null;
+
+        function scheduleRender() {
+            if (renderScheduler) renderScheduler.schedule();
+            else renderAndCompress();
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             const savedLang = localStorage.getItem('formphoto_lang') || 'gu';
             currentLang = savedLang;
@@ -789,8 +800,9 @@
                 FormPhotoAdjust.init({
                     anchorEl: dropZone,
                     showToneControls: false,
+                    maxDim: 1400,
                     fileInputSelector: '#image-input',
-                    onChange: (img) => { currentImage = img; renderAndCompress(); }
+                    onChange: (img) => { currentImage = img; renderScheduler ? renderScheduler.runNow() : renderAndCompress(); }
                 });
             }
             const activeNavPill = document.querySelector('header .overflow-x-auto a.text-white');

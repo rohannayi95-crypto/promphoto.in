@@ -649,7 +649,7 @@
                 posYSlider.value = panY;
                 posYVal.textContent = panY;
             }
-            renderAndCompress();
+            scheduleRender();
         });
 
         canvas.addEventListener('pointerup', (e) => {
@@ -662,7 +662,7 @@
             posYSlider.addEventListener('input', () => {
                 panY = parseInt(posYSlider.value) || 0;
                 posYVal.textContent = panY;
-                renderAndCompress();
+                scheduleRender();
             });
         }
 
@@ -752,8 +752,7 @@
                 reader.onload = function(evt) {
                     const img = new Image();
                     img.onload = () => {
-                        currentImage = img;
-                        if (window.FormPhotoAdjust) FormPhotoAdjust.setSource(img);
+                        currentImage = (window.FormPhotoAdjust ? FormPhotoAdjust.setSource(img) : img) || img;
                         renderAndCompress();
                     };
                     img.src = evt.target.result;
@@ -765,8 +764,7 @@
             const img = new Image();
             img.onload = function() {
                 URL.revokeObjectURL(blobUrl);
-                currentImage = img;
-                if (window.FormPhotoAdjust) FormPhotoAdjust.setSource(img);
+                currentImage = (window.FormPhotoAdjust ? FormPhotoAdjust.setSource(img) : img) || img;
                 // Auto-framing: if vertical portrait, default to passport face framing (75% frame height)
                 if (img.height >= img.width) {
                     setFacePreset('passport');
@@ -783,12 +781,12 @@
 
         zoomSlider.addEventListener('input', () => {
             zoomVal.textContent = parseFloat(zoomSlider.value).toFixed(2) + 'x';
-            renderAndCompress();
+            scheduleRender();
         });
 
         targetKbSlider.addEventListener('input', () => {
             targetKbVal.textContent = targetKbSlider.value + " KB";
-            renderAndCompress();
+            scheduleRender();
         });
 
         // Pre-encode Chroma smoothing & subtle denoise (fixes cyan/green color fringing without softening edges)
@@ -997,37 +995,34 @@
             const imgData = ctx.getImageData(0, 0, baseW, baseH);
             let bestResult = null;
 
-            // 1. MozJPEG wasm encoder with Trellis quantization & optimized Huffman
-            if (typeof window.encodeMozJPEG === 'function') {
+            // 1. MozJPEG wasm encoder (8 fast steps + 1 trellis polish)
+            if (window.FormPhotoAdjust && typeof FormPhotoAdjust.fastEncodeMozJPEG === 'function') {
                 try {
-                    let lowQ = 20;
-                    let highQ = 98;
-                    for (let step = 0; step < 14; step++) {
-                        const midQ = Math.round(((lowQ + highQ) / 2) * 100) / 100;
-                        const res = await window.encodeMozJPEG(imgData, {
-                            quality: midQ,
-                            baseline: true,
-                            progressive: false,
-                            trellis_multipass: true,
-                            trellis_opt_zero: true,
-                            trellis_opt_table: true,
-                            trellis_loops: 2,
-                            auto_subsample: false,
-                            chroma_subsample: 2,
-                            separate_chroma_quality: true,
-                            chroma_quality: Math.max(50, Math.round(midQ - 8))
-                        });
-
-                        if (res && res.sizeBytes <= maxAllowedBytes) {
-                            bestResult = { ...res, quality: midQ };
-                            lowQ = midQ; // Try higher quality to use full budget!
-                        } else {
-                            highQ = midQ; // Fit into limit
-                        }
-                    }
+                    bestResult = await FormPhotoAdjust.fastEncodeMozJPEG(imgData, maxAllowedBytes, 20, 98, {
+                        separate_chroma_quality: true
+                    });
                 } catch(e) {
                     console.warn('MozJPEG error, falling back:', e);
                 }
+            } else if (typeof window.encodeMozJPEG === 'function') {
+                try {
+                    let lowQ = 20, highQ = 98;
+                    for (let step = 0; step < 8; step++) {
+                        const midQ = Math.round(((lowQ + highQ) / 2) * 100) / 100;
+                        const res = await window.encodeMozJPEG(imgData, {
+                            quality: midQ, baseline: true, progressive: false,
+                            trellis_multipass: false, trellis_opt_zero: true, trellis_opt_table: true,
+                            auto_subsample: false, chroma_subsample: 2,
+                            separate_chroma_quality: true, chroma_quality: Math.max(50, Math.round(midQ - 8))
+                        });
+                        if (res && res.sizeBytes <= maxAllowedBytes) {
+                            bestResult = { ...res, quality: midQ };
+                            lowQ = midQ;
+                        } else {
+                            highQ = midQ;
+                        }
+                    }
+                } catch(e) {}
             }
 
             // 2. High-speed native browser JPEG fallback if MozJPEG not available
@@ -1115,6 +1110,42 @@
             document.body.removeChild(a);
         }
 
+        function drawFastPreview(targetW, targetH) {
+            if (!currentImage) return;
+            canvas.width = targetW;
+            canvas.height = targetH;
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, targetW, targetH);
+            const sw = currentImage.naturalWidth || currentImage.width;
+            const sh = currentImage.naturalHeight || currentImage.height;
+            const zoom = parseFloat(zoomSlider.value) || 1.35;
+            const imgAspect = sw / sh;
+            const targetAspect = targetW / targetH;
+            let dw, dh, dx, dy;
+            if (imgAspect > targetAspect) {
+                dh = targetH * zoom; dw = dh * imgAspect;
+            } else {
+                dw = targetW * zoom; dh = dw / imgAspect;
+            }
+            const scaleFactor = targetW / 300;
+            dx = (targetW - dw) / 2 + (panX * scaleFactor);
+            dy = (targetH - dh) / 2 + (panY * scaleFactor);
+            ctx.drawImage(currentImage, dx, dy, dw, dh);
+        }
+
+        const renderScheduler = window.FormPhotoAdjust
+            ? FormPhotoAdjust.createScheduler({
+                onPreview: () => drawFastPreview(300, 400),
+                onCompress: renderAndCompress,
+                delay: 140
+            })
+            : null;
+
+        function scheduleRender() {
+            if (renderScheduler) renderScheduler.schedule();
+            else renderAndCompress();
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             const savedLang = localStorage.getItem('formphoto_lang') || 'gu';
             currentLang = savedLang;
@@ -1123,7 +1154,8 @@
                 FormPhotoAdjust.init({
                     anchorEl: dropZone,
                     showToneControls: true,
-                    onChange: (img) => { currentImage = img; renderAndCompress(); }
+                    maxDim: 1400,
+                    onChange: (img) => { currentImage = img; renderScheduler ? renderScheduler.runNow() : renderAndCompress(); }
                 });
             }
             const activeNavPill = document.querySelector('header .overflow-x-auto a.text-white');
