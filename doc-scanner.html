@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="gu" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-adsense-account" content="ca-pub-6281788125402302">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6281788125402302" crossorigin="anonymous"></script>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Document Scanner & 4-Corner Perspective Straightener (JPG & PDF) | FormPhoto.in</title>
+    <meta name="description" content="Straighten skewed photos of marksheets, leaving certificates, or ID documents using 4-corner perspective warp and Magic Scan / B&W filters inside your browser.">
+    <link rel="canonical" href="https://photoresizer-wine.vercel.app/doc-scanner">
+    <meta property="og:title" content="Document Scanner & Straightener | FormPhoto.in">
+    <meta property="og:description" content="Scan and straighten skewed documents into clean JPG or PDF locally without uploading.">
+    <meta property="og:url" content="https://photoresizer-wine.vercel.app/doc-scanner">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="zip-pdf-utils.js"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; background-color: #edf2f9; color: #1e293b; }
+        .clay-surface { background: #ffffff; border-radius: 28px; box-shadow: 12px 16px 32px rgba(165, 180, 205, 0.35), -8px -8px 24px rgba(255, 255, 255, 0.95); border: 1px solid rgba(255, 255, 255, 0.85); }
+        .clay-pill { background: #f1f5fb; border-radius: 9999px; box-shadow: 4px 6px 12px rgba(165, 180, 205, 0.25), -3px -3px 8px rgba(255, 255, 255, 0.9); }
+        .clay-box { background: #ffffff; border-radius: 22px; box-shadow: 6px 8px 18px rgba(165, 180, 205, 0.24), -4px -4px 12px rgba(255, 255, 255, 0.95); border: 1px solid rgba(226, 232, 240, 0.85); }
+        .clay-btn-active { background: #ffffff; border-radius: 12px; color: #2563eb; font-weight: 800; box-shadow: 4px 5px 10px rgba(165, 180, 205, 0.35); }
+        .clay-icon-bubble { border-radius: 20px; box-shadow: 6px 8px 16px rgba(165, 180, 205, 0.28); }
+        .clay-dropzone { background: #f8fafc; border-radius: 24px; border: 2px dashed #cbd5e1; transition: all 0.2s ease; }
+        .clay-action-btn { background: linear-gradient(135deg, #059669, #047857); border-radius: 18px; color: #ffffff; box-shadow: 6px 8px 20px rgba(5, 150, 105, 0.32); transition: all 0.2s ease; }
+        .clay-preset-btn { background: #f1f5fb; border-radius: 12px; box-shadow: 3px 4px 8px rgba(165, 180, 205, 0.25); }
+        .clay-preset-btn:hover, .clay-preset-btn.active { background: #059669; color: #ffffff; }
+        html, body { overflow-x: hidden; max-width: 100vw; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#edf2f9] text-slate-800 antialiased selection:bg-emerald-600 selection:text-white">
+
+    <header class="sticky top-0 z-40 px-2 sm:px-4 py-2 sm:py-3">
+        <div class="max-w-6xl mx-auto clay-surface px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+            <a href="index.html" class="flex items-center space-x-2 sm:space-x-3 group min-w-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 clay-icon-bubble bg-gradient-to-tr from-emerald-600 to-teal-600 text-white flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="scan-line" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                </div>
+                <div class="truncate">
+                    <span class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900">FormPhoto<span class="text-blue-600">.in</span></span>
+                    <span class="hidden md:inline-block text-[10px] clay-pill px-2.5 py-0.5 font-bold ml-1.5 text-emerald-700">Doc Scanner</span>
+                </div>
+            </a>
+            <div class="flex items-center space-x-1.5 sm:space-x-3 flex-shrink-0">
+                <div class="clay-pill p-1 sm:p-1.5 flex items-center text-[11px] sm:text-xs font-semibold">
+                    <button onclick="changeLanguage('gu')" id="lang-gu" class="px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active">ગુજરાતી</button>
+                    <button onclick="changeLanguage('hi')" id="lang-hi" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">हिन्दी</button>
+                    <button onclick="changeLanguage('en')" id="lang-en" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">English</button>
+                </div>
+                <a href="index.html" class="hidden sm:flex text-xs font-bold text-slate-700 hover:text-emerald-600 clay-pill px-3.5 py-1.5 transition items-center gap-1.5">
+                    <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="nav_home">હોમ પેજ</span>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-2 px-1 sm:px-2 overflow-x-auto no-scrollbar">
+            <div class="flex space-x-2 py-1 text-xs min-w-max">
+                <a href="doc-scanner.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold bg-emerald-600 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap">📸 <span data-i18n="tab_scan">Doc Scanner</span></a>
+                <a href="pdf-compressor.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🗜️ <span>PDF Compressor</span></a>
+                <a href="image-to-pdf.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">📄 <span>Image to PDF</span></a>
+                <a href="id-watermark.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🛡️ <span>ID Watermark</span></a>
+                <a href="exif-cleaner.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🧹 <span>EXIF Cleaner</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-3 sm:px-4 py-6 sm:py-8 flex-grow w-full space-y-8">
+        <div class="text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-1.5 clay-pill bg-white px-3.5 py-1 text-xs font-bold text-emerald-700 mb-2">
+                <span>📸</span> <span data-i18n="hero_pill">CamScanner જેવો 4-ખૂણા ડોક્યુમેન્ટ સ્કેનર</span>
+            </div>
+            <h1 class="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-i18n="hero_title">Document Perspective Scanner &amp; Magic Clean</h1>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 font-medium" data-i18n="hero_sub">માર્કશીટ, LC કે પ્રમાણપત્રના ત્રાસા ફોટાના ૪ ખૂણા ખેંચીને સીધા કરો અને Magic Scan / Black &amp; White ફિલ્ટર વડે સ્પષ્ટ JPG કે PDF બનાવો.</p>
+        </div>
+
+        <div class="clay-surface p-4 sm:p-7">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7 space-y-4">
+                    <input type="file" id="scan-input" accept="image/*" class="hidden">
+                    <div id="scan-drop" onclick="document.getElementById('scan-input').click()" class="clay-dropzone p-7 text-center cursor-pointer space-y-2">
+                        <div class="w-14 h-14 clay-icon-bubble bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
+                            <i data-lucide="camera" class="w-7 h-7"></i>
+                        </div>
+                        <p class="text-sm font-extrabold text-slate-800" data-i18n="drop_t">માર્કશીટ અથવા ડોક્યુમેન્ટ ફોટો પસંદ કરો</p>
+                        <p class="text-[11px] text-slate-500" data-i18n="drop_s">૧૦૦% લોકલ પ્રોસેસિંગ — તમારો ફોટો સુરક્ષિત રહેશે</p>
+                    </div>
+
+                    <div id="scan-editor-wrap" class="hidden clay-box p-3 bg-slate-50 space-y-2">
+                        <div class="flex justify-between items-center text-xs font-bold text-slate-700">
+                            <span data-i18n="lbl_drag">૧. કાગળના ૪ ખૂણા ગોઠવો (Drag Corners):</span>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="rotateSrc()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 cursor-pointer">↻ 90°</button>
+                                <button type="button" onclick="document.getElementById('scan-input').click()" class="text-emerald-700 hover:underline cursor-pointer" data-i18n="btn_chg">બીજો ફોટો</button>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900 rounded-xl p-2 flex justify-center">
+                            <canvas id="src-canvas" class="max-w-full max-h-[340px] touch-none select-none"></canvas>
+                        </div>
+                    </div>
+
+                    <div id="scan-result-wrap" class="hidden clay-box p-3 bg-slate-50 space-y-2">
+                        <div class="flex justify-between items-center text-xs font-bold text-slate-700">
+                            <span data-i18n="lbl_out">૨. તૈયાર સ્કેન પ્રિવ્યૂ (Straightened Result):</span>
+                            <span id="scan-kb-lbl" class="text-emerald-700 font-extrabold">0 KB</span>
+                        </div>
+                        <div class="bg-white rounded-xl border border-slate-200 p-2 flex justify-center">
+                            <canvas id="out-canvas" class="max-w-full max-h-[320px] rounded shadow-sm"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="clay-box p-4 space-y-3">
+                        <span class="text-xs font-extrabold text-slate-800 block" data-i18n="lbl_filter">સ્કેન ફિલ્ટર મોડ (Scan Mode):</span>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="setFilter('magic', this)" class="f-btn clay-preset-btn active py-2 text-xs font-bold cursor-pointer" data-i18n="f_magic">✨ Magic Color</button>
+                            <button type="button" onclick="setFilter('bw', this)" class="f-btn clay-preset-btn py-2 text-xs font-bold text-slate-700 cursor-pointer" data-i18n="f_bw">🖨️ Crisp B&amp;W</button>
+                            <button type="button" onclick="setFilter('gray', this)" class="f-btn clay-preset-btn py-2 text-xs font-bold text-slate-700 cursor-pointer" data-i18n="f_gray">🌑 Grayscale</button>
+                            <button type="button" onclick="setFilter('orig', this)" class="f-btn clay-preset-btn py-2 text-xs font-bold text-slate-700 cursor-pointer" data-i18n="f_orig">🖼️ Original Color</button>
+                        </div>
+
+                        <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+                            <label for="scan-kb" class="text-xs font-extrabold text-slate-800" data-i18n="lbl_kb">મહત્તમ સાઇઝ (KB):</label>
+                            <input type="number" id="scan-kb" value="250" min="30" max="3000" class="w-20 p-1 text-center border-2 border-emerald-500 rounded-xl font-black text-slate-900 bg-emerald-50/40">
+                        </div>
+                    </div>
+
+                    <button id="apply-warp-btn" disabled onclick="runWarpScan()" class="w-full py-3 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-extrabold flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer shadow">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span data-i18n="btn_warp">સીધો અને ક્લીન સ્કેન બનાવો</span>
+                    </button>
+
+                    <div class="space-y-2.5">
+                        <button id="dl-scan-jpg" disabled onclick="downloadScan('jpg')" class="w-full clay-action-btn py-3.5 px-5 text-sm font-extrabold flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span data-i18n="btn_dl_jpg">સ્કેન JPG ડાઉનલોડ કરો (.jpg)</span>
+                        </button>
+                        <button id="dl-scan-pdf" disabled onclick="downloadScan('pdf')" class="w-full py-3.5 px-5 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-extrabold flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer shadow">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                            <span data-i18n="btn_dl_pdf">PDF ડાઉનલોડ કરો (.pdf)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-14 pb-8 text-slate-500 text-xs px-2 sm:px-4">
+        <div class="max-w-6xl mx-auto clay-surface px-4 sm:px-6 py-5 sm:py-6 flex flex-col gap-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                <span class="font-extrabold text-slate-900 text-sm">FormPhoto.in • Document Scanner</span>
+                <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 font-semibold text-slate-600 text-xs">
+                    <a href="about.html" class="hover:text-blue-600 transition" data-i18n="foot_about">About Us</a><span>•</span>
+                    <a href="exam-photo-guides.html" class="hover:text-blue-600 transition" data-i18n="foot_guides">Exam Guides</a><span>•</span>
+                    <a href="privacy.html" class="hover:text-blue-600 transition" data-i18n="foot_privacy">Privacy Policy</a><span>•</span>
+                    <a href="terms.html" class="hover:text-blue-600 transition" data-i18n="foot_terms">Terms of Service</a><span>•</span>
+                    <a href="contact.html" class="hover:text-blue-600 transition" data-i18n="foot_contact">Contact Us</a>
+                </div>
+                <span class="text-emerald-600 font-bold text-xs" data-i18n="foot_safe">🔒 ૧૦૦% સેફ & પ્રાઇવેટ</span>
+            </div>
+            <div class="pt-3 border-t border-slate-200/60 text-center">
+                <p class="text-[11px] text-slate-500" data-i18n="footer_sub">ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const I18N = {
+            gu: {
+                nav_home: "હોમ પેજ", tab_scan: "Doc Scanner", hero_pill: "CamScanner જેવો 4-ખૂણા ડોક્યુમેન્ટ સ્કેનર",
+                hero_title: "Document Perspective Scanner & Magic Clean", hero_sub: "માર્કશીટ, LC કે પ્રમાણપત્રના ત્રાસા ફોટાના ૪ ખૂણા ખેંચીને સીધા કરો અને Magic Scan વડે સ્પષ્ટ JPG કે PDF બનાવો.",
+                drop_t: "માર્કશીટ અથવા ડોક્યુમેન્ટ ફોટો પસંદ કરો", drop_s: "૧૦૦% લોકલ પ્રોસેસિંગ — તમારો ફોટો સુરક્ષિત રહેશે",
+                lbl_drag: "૧. કાગળના ૪ ખૂણા ગોઠવો (Drag Corners):", btn_chg: "બીજો ફોટો", lbl_out: "૨. તૈયાર સ્કેન પ્રિવ્યૂ:",
+                lbl_filter: "સ્કેન ફિલ્ટર મોડ:", f_magic: "✨ Magic Color", f_bw: "🖨️ Crisp B&W", f_gray: "🌑 Grayscale", f_orig: "🖼️ Original Color",
+                lbl_kb: "મહત્તમ સાઇઝ (KB):", btn_warp: "સીધો અને ક્લીન સ્કેન બનાવો", btn_dl_jpg: "સ્કેન JPG ડાઉનલોડ કરો (.jpg)", btn_dl_pdf: "PDF ડાઉનલોડ કરો (.pdf)",
+                foot_about: "અમારા વિશે", foot_guides: "પરીક્ષા ગાઇડ્સ", foot_privacy: "પ્રાઇવસી પોલિસી", foot_terms: "નિયમો અને શરતો", foot_contact: "સંપર્ક કરો", foot_safe: "🔒 ૧૦૦% સેફ & પ્રાઇવેટ",
+                footer_sub: "ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી."
+            },
+            hi: {
+                nav_home: "होम पेज", tab_scan: "Doc Scanner", hero_pill: "CamScanner जैसा 4-कोने डॉक्यूमेंट स्कैनर",
+                hero_title: "Document Perspective Scanner & Magic Clean", hero_sub: "मार्कशीट, जाति प्रमाण पत्र के तिरछे फोटो के 4 कोने खींचकर सीधा करें और Magic Scan से साफ JPG या PDF बनाएं।",
+                drop_t: "मार्कशीट या डॉक्यूमेंट फोटो चुनें", drop_s: "100% लोकल प्रोसेसिंग — आपकी फोटो पूरी तरह सुरक्षित है",
+                lbl_drag: "1. कागज़ के 4 कोने सेट करें:", btn_chg: "दूसरी फोटो", lbl_out: "2. तैयार स्कैन प्रीव्यू:",
+                lbl_filter: "स्कैन फिल्टर मोड:", f_magic: "✨ Magic Color", f_bw: "🖨️ Crisp B&W", f_gray: "🌑 Grayscale", f_orig: "🖼️ Original Color",
+                lbl_kb: "अधिकतम साइज़ (KB):", btn_warp: "सीधा और साफ स्कैन बनाएं", btn_dl_jpg: "स्कैन JPG डाउनलोड करें (.jpg)", btn_dl_pdf: "PDF डाउनलोड करें (.pdf)",
+                foot_about: "हमारे बारे में", foot_guides: "परीक्षा गाइड", foot_privacy: "प्राइवेसी पॉलिसी", foot_terms: "नियम और शर्तें", foot_contact: "संपर्क करें", foot_safe: "🔒 100% सुरक्षित और प्राइवेट",
+                footer_sub: "अस्वीकरण: FormPhoto.in एक स्वतंत्र छात्र सहायता उपकरण है और किसी भी सरकारी भर्ती बोर्ड से संबद्ध नहीं है।"
+            },
+            en: {
+                nav_home: "Home", tab_scan: "Doc Scanner", hero_pill: "4-Corner Document Perspective Scanner",
+                hero_title: "Document Perspective Scanner & Magic Clean", hero_sub: "Drag the 4 corners around a skewed marksheet or certificate to flatten perspective and apply Magic Color or Crisp B&W scan filters.",
+                drop_t: "Select Marksheet or Document Photo", drop_s: "100% local processing inside your browser",
+                lbl_drag: "1. Adjust 4 Paper Corners:", btn_chg: "Change Photo", lbl_out: "2. Straightened Scan Preview:",
+                lbl_filter: "Scan Filter Mode:", f_magic: "✨ Magic Color", f_bw: "🖨️ Crisp B&W", f_gray: "🌑 Grayscale", f_orig: "🖼️ Original Color",
+                lbl_kb: "Target Max Size (KB):", btn_warp: "Straighten & Clean Scan", btn_dl_jpg: "Download Scan JPG (.jpg)", btn_dl_pdf: "Download PDF (.pdf)",
+                foot_about: "About Us", foot_guides: "Exam Guides", foot_privacy: "Privacy Policy", foot_terms: "Terms of Service", foot_contact: "Contact Us", foot_safe: "🔒 100% Secure & Private",
+                footer_sub: "Disclaimer: FormPhoto.in is an independent student assistance tool and is not affiliated with any government board."
+            }
+        };
+
+        let currentLang = localStorage.getItem('formphoto_lang') || 'gu';
+        let rawImg = null;
+        let rot = 0;
+        let workCanvas = document.createElement('canvas');
+        let corners = []; // [{x,y} TL, TR, BR, BL] in workCanvas coordinates
+        let activeHandle = -1;
+        let activeFilter = 'magic';
+        let currentBlob = null;
+        window.scanBytes = 0;
+
+        const srcCanvas = document.getElementById('src-canvas');
+        const outCanvas = document.getElementById('out-canvas');
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('formphoto_lang', lang);
+            ['gu', 'hi', 'en'].forEach(l => {
+                const b = document.getElementById('lang-' + l);
+                if (b) b.className = (l === lang) ? 'px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active' : 'px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900';
+            });
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (I18N[lang] && I18N[lang][k]) el.textContent = I18N[lang][k];
+            });
+        }
+
+        function setFilter(f, btn) {
+            activeFilter = f;
+            document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            if (rawImg) runWarpScan();
+        }
+
+        function rotateSrc() {
+            if (!rawImg) return;
+            rot = (rot + 90) % 360;
+            prepWorkCanvas();
+            runWarpScan();
+        }
+
+        function prepWorkCanvas() {
+            const maxD = 1200;
+            const sw = rawImg.naturalWidth, sh = rawImg.naturalHeight;
+            const swapped = rot === 90 || rot === 270;
+            const rw = swapped ? sh : sw, rh = swapped ? sw : sh;
+            const scale = Math.min(1, maxD / Math.max(rw, rh));
+            const w = Math.max(40, Math.round(rw * scale));
+            const h = Math.max(40, Math.round(rh * scale));
+            workCanvas.width = w;
+            workCanvas.height = h;
+            const wctx = workCanvas.getContext('2d');
+            wctx.save();
+            wctx.translate(w / 2, h / 2);
+            if (rot) wctx.rotate((rot * Math.PI) / 180);
+            wctx.drawImage(rawImg, (-sw * scale) / 2, (-sh * scale) / 2, sw * scale, sh * scale);
+            wctx.restore();
+
+            srcCanvas.width = w;
+            srcCanvas.height = h;
+            corners = [
+                { x: Math.round(w * 0.06), y: Math.round(h * 0.06) },
+                { x: Math.round(w * 0.94), y: Math.round(h * 0.06) },
+                { x: Math.round(w * 0.94), y: Math.round(h * 0.94) },
+                { x: Math.round(w * 0.06), y: Math.round(h * 0.94) }
+            ];
+            drawQuadOverlay();
+        }
+
+        function drawQuadOverlay() {
+            const sctx = srcCanvas.getContext('2d');
+            const w = srcCanvas.width, h = srcCanvas.height;
+            sctx.clearRect(0, 0, w, h);
+            sctx.drawImage(workCanvas, 0, 0);
+            sctx.strokeStyle = '#10b981';
+            sctx.lineWidth = Math.max(3, Math.round(w * 0.005));
+            sctx.beginPath();
+            corners.forEach((pt, idx) => idx === 0 ? sctx.moveTo(pt.x, pt.y) : sctx.lineTo(pt.x, pt.y));
+            sctx.closePath();
+            sctx.stroke();
+
+            const r = Math.max(12, Math.round(w * 0.022));
+            corners.forEach(pt => {
+                sctx.fillStyle = '#059669';
+                sctx.strokeStyle = '#ffffff';
+                sctx.lineWidth = 3;
+                sctx.beginPath();
+                sctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+                sctx.fill();
+                sctx.stroke();
+            });
+        }
+
+        function getCanvasPt(e) {
+            const rect = srcCanvas.getBoundingClientRect();
+            return {
+                x: Math.max(0, Math.min(srcCanvas.width, ((e.clientX - rect.left) * srcCanvas.width) / Math.max(1, rect.width))),
+                y: Math.max(0, Math.min(srcCanvas.height, ((e.clientY - rect.top) * srcCanvas.height) / Math.max(1, rect.height)))
+            };
+        }
+
+        srcCanvas.addEventListener('pointerdown', e => {
+            const pt = getCanvasPt(e);
+            const hit = Math.max(26, srcCanvas.width * 0.06);
+            activeHandle = corners.findIndex(c => Math.hypot(c.x - pt.x, c.y - pt.y) <= hit);
+            if (activeHandle >= 0 && srcCanvas.setPointerCapture) srcCanvas.setPointerCapture(e.pointerId);
+        });
+        srcCanvas.addEventListener('pointermove', e => {
+            if (activeHandle < 0) return;
+            corners[activeHandle] = getCanvasPt(e);
+            drawQuadOverlay();
+        });
+        window.addEventListener('pointerup', () => {
+            if (activeHandle >= 0) {
+                activeHandle = -1;
+                runWarpScan();
+            }
+        });
+
+        // Compute 3x3 homography mapping destination (0,0)-(W,0)-(W,H)-(0,H) -> corners[0..3]
+        function solveLinear8(A, b) {
+            const n = 8;
+            const M = A.map((row, i) => [...row, b[i]]);
+            for (let col = 0; col < n; col++) {
+                let pivot = col;
+                for (let r = col + 1; r < n; r++) {
+                    if (Math.abs(M[r][col]) > Math.abs(M[pivot][col])) pivot = r;
+                }
+                [M[col], M[pivot]] = [M[pivot], M[col]];
+                const div = M[col][col] || 1e-9;
+                for (let j = col; j <= n; j++) M[col][j] /= div;
+                for (let r = 0; r < n; r++) {
+                    if (r === col) continue;
+                    const factor = M[r][col];
+                    for (let j = col; j <= n; j++) M[r][j] -= factor * M[col][j];
+                }
+            }
+            return M.map(row => row[n]);
+        }
+
+        function computeInvHomography(dstW, dstH, srcQuad) {
+            const dstQuad = [[0, 0], [dstW, 0], [dstW, dstH], [0, dstH]];
+            const A = [], b = [];
+            for (let i = 0; i < 4; i++) {
+                const [dx, dy] = dstQuad[i];
+                const { x: sx, y: sy } = srcQuad[i];
+                A.push([dx, dy, 1, 0, 0, 0, -sx * dx, -sx * dy]);
+                b.push(sx);
+                A.push([0, 0, 0, dx, dy, 1, -sy * dx, -sy * dy]);
+                b.push(sy);
+            }
+            return solveLinear8(A, b);
+        }
+
+        async function runWarpScan() {
+            if (!rawImg || corners.length < 4) return;
+            const [tl, tr, br, bl] = corners;
+            const topW = Math.hypot(tr.x - tl.x, tr.y - tl.y);
+            const botW = Math.hypot(br.x - bl.x, br.y - bl.y);
+            const leftH = Math.hypot(bl.x - tl.x, bl.y - tl.y);
+            const rightH = Math.hypot(br.x - tr.x, br.y - tr.y);
+            let dstW = Math.max(80, Math.round((topW + botW) / 2));
+            let dstH = Math.max(80, Math.round((leftH + rightH) / 2));
+            const maxOut = 1200;
+            if (Math.max(dstW, dstH) > maxOut) {
+                const sc = maxOut / Math.max(dstW, dstH);
+                dstW = Math.round(dstW * sc);
+                dstH = Math.round(dstH * sc);
+            }
+
+            const H = computeInvHomography(dstW, dstH, corners);
+            const sw = workCanvas.width, sh = workCanvas.height;
+            const srcData = workCanvas.getContext('2d').getImageData(0, 0, sw, sh).data;
+            outCanvas.width = dstW;
+            outCanvas.height = dstH;
+            const octx = outCanvas.getContext('2d');
+            const outImg = octx.createImageData(dstW, dstH);
+            const dst = outImg.data;
+
+            for (let y = 0; y < dstH; y++) {
+                for (let x = 0; x < dstW; x++) {
+                    const denom = H[6] * x + H[7] * y + 1;
+                    const sx = Math.round((H[0] * x + H[1] * y + H[2]) / denom);
+                    const sy = Math.round((H[3] * x + H[4] * y + H[5]) / denom);
+                    const di = (y * dstW + x) * 4;
+                    if (sx >= 0 && sx < sw && sy >= 0 && sy < sh) {
+                        const si = (sy * sw + sx) * 4;
+                        let r = srcData[si], g = srcData[si + 1], b = srcData[si + 2];
+                        if (activeFilter === 'magic') {
+                            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                            if (lum > 185) { r = g = b = 255; }
+                            else {
+                                r = Math.min(255, Math.max(0, Math.round((r - 12) * 1.25)));
+                                g = Math.min(255, Math.max(0, Math.round((g - 12) * 1.25)));
+                                b = Math.min(255, Math.max(0, Math.round((b - 12) * 1.25)));
+                            }
+                        } else if (activeFilter === 'gray') {
+                            const l = Math.round(0.299 * r + 0.587 * g + 0.114 * b);
+                            r = g = b = l;
+                        } else if (activeFilter === 'bw') {
+                            const l = 0.299 * r + 0.587 * g + 0.114 * b;
+                            const v = l > 142 ? 255 : 22;
+                            r = g = b = v;
+                        }
+                        dst[di] = r; dst[di + 1] = g; dst[di + 2] = b; dst[di + 3] = 255;
+                    } else {
+                        dst[di] = dst[di + 1] = dst[di + 2] = 255; dst[di + 3] = 255;
+                    }
+                }
+            }
+            octx.putImageData(outImg, 0, 0);
+
+            const maxBytes = (parseInt(document.getElementById('scan-kb').value, 10) || 250) * 1024;
+            let best = null, low = 0.08, high = 0.96;
+            for (let s = 0; s < 6; s++) {
+                const mid = (low + high) / 2;
+                const blb = await new Promise(r => outCanvas.toBlob(r, 'image/jpeg', mid));
+                if (blb && blb.size <= maxBytes) { best = blb; low = mid; }
+                else { high = mid; }
+            }
+            if (!best) best = await new Promise(r => outCanvas.toBlob(r, 'image/jpeg', 0.08));
+            if (best) {
+                currentBlob = best;
+                window.scanBytes = best.size;
+                document.getElementById('scan-result-wrap').classList.remove('hidden');
+                document.getElementById('scan-kb-lbl').textContent = `${(best.size / 1024).toFixed(1)} KB (${dstW}×${dstH})`;
+                document.getElementById('dl-scan-jpg').disabled = false;
+                document.getElementById('dl-scan-pdf').disabled = false;
+            }
+        }
+        window.runWarpScan = runWarpScan;
+
+        document.getElementById('scan-input').addEventListener('change', e => {
+            const f = e.target.files[0];
+            if (!f) return;
+            const u = URL.createObjectURL(f);
+            const img = new Image();
+            img.onload = () => {
+                URL.revokeObjectURL(u);
+                rawImg = img;
+                rot = 0;
+                document.getElementById('scan-drop').classList.add('hidden');
+                document.getElementById('scan-editor-wrap').classList.remove('hidden');
+                document.getElementById('apply-warp-btn').disabled = false;
+                prepWorkCanvas();
+                runWarpScan();
+            };
+            img.src = u;
+        });
+
+        document.getElementById('scan-kb').addEventListener('change', () => { if (rawImg) runWarpScan(); });
+
+        async function downloadScan(type) {
+            if (!currentBlob || !window.FormPhotoUtils) return;
+            let outBlob = currentBlob;
+            let filename = 'scanned-document.jpg';
+            if (type === 'pdf') {
+                const raw = new Uint8Array(await currentBlob.arrayBuffer());
+                outBlob = FormPhotoUtils.assemblePdfFromJpegs([{ jpeg: raw, w: outCanvas.width, h: outCanvas.height }]);
+                filename = 'scanned-document.pdf';
+            }
+            const u = URL.createObjectURL(outBlob);
+            const a = document.createElement('a');
+            a.href = u;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(u), 2000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            changeLanguage(currentLang);
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

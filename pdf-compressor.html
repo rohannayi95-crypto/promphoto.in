@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="gu" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-adsense-account" content="ca-pub-6281788125402302">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6281788125402302" crossorigin="anonymous"></script>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>PDF Compressor (MB to 100KB, 200KB, 300KB, 500KB) | FormPhoto.in</title>
+    <meta name="description" content="Reduce existing PDF file size from MB to exact target KB (100KB, 200KB, 300KB, 500KB) locally in your browser. 100% private, no server upload.">
+    <link rel="canonical" href="https://photoresizer-wine.vercel.app/pdf-compressor">
+    <meta property="og:title" content="PDF Compressor (MB to KB) | FormPhoto.in">
+    <meta property="og:description" content="Compress any existing PDF document under 100KB, 200KB, 300KB, or 500KB locally inside your browser.">
+    <meta property="og:url" content="https://photoresizer-wine.vercel.app/pdf-compressor">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="zip-pdf-utils.js"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; background-color: #edf2f9; color: #1e293b; }
+        .clay-surface { background: #ffffff; border-radius: 28px; box-shadow: 12px 16px 32px rgba(165, 180, 205, 0.35), -8px -8px 24px rgba(255, 255, 255, 0.95); border: 1px solid rgba(255, 255, 255, 0.85); }
+        .clay-pill { background: #f1f5fb; border-radius: 9999px; box-shadow: 4px 6px 12px rgba(165, 180, 205, 0.25), -3px -3px 8px rgba(255, 255, 255, 0.9); }
+        .clay-box { background: #ffffff; border-radius: 22px; box-shadow: 6px 8px 18px rgba(165, 180, 205, 0.24), -4px -4px 12px rgba(255, 255, 255, 0.95); border: 1px solid rgba(226, 232, 240, 0.85); }
+        .clay-btn-active { background: #ffffff; border-radius: 12px; color: #2563eb; font-weight: 800; box-shadow: 4px 5px 10px rgba(165, 180, 205, 0.35); }
+        .clay-icon-bubble { border-radius: 20px; box-shadow: 6px 8px 16px rgba(165, 180, 205, 0.28); }
+        .clay-dropzone { background: #f8fafc; border-radius: 24px; border: 2px dashed #cbd5e1; transition: all 0.2s ease; }
+        .clay-dropzone:hover { border-color: #dc2626; background: #fef2f2; }
+        .clay-action-btn { background: linear-gradient(135deg, #dc2626, #b91c1c); border-radius: 18px; color: #ffffff; box-shadow: 6px 8px 20px rgba(220, 38, 38, 0.32); transition: all 0.2s ease; }
+        .clay-preset-btn { background: #f1f5fb; border-radius: 12px; box-shadow: 3px 4px 8px rgba(165, 180, 205, 0.25); }
+        .clay-preset-btn:hover, .clay-preset-btn.active { background: #dc2626; color: #ffffff; }
+        html, body { overflow-x: hidden; max-width: 100vw; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#edf2f9] text-slate-800 antialiased selection:bg-red-600 selection:text-white">
+
+    <header class="sticky top-0 z-40 px-2 sm:px-4 py-2 sm:py-3">
+        <div class="max-w-6xl mx-auto clay-surface px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+            <a href="index.html" class="flex items-center space-x-2 sm:space-x-3 group min-w-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 clay-icon-bubble bg-gradient-to-tr from-red-600 to-rose-600 text-white flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="file-down" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                </div>
+                <div class="truncate">
+                    <span class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900">FormPhoto<span class="text-blue-600">.in</span></span>
+                    <span class="hidden md:inline-block text-[10px] clay-pill px-2.5 py-0.5 font-bold ml-1.5 text-red-700">PDF Compressor</span>
+                </div>
+            </a>
+            <div class="flex items-center space-x-1.5 sm:space-x-3 flex-shrink-0">
+                <div class="clay-pill p-1 sm:p-1.5 flex items-center text-[11px] sm:text-xs font-semibold">
+                    <button onclick="changeLanguage('gu')" id="lang-gu" class="px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active">ગુજરાતી</button>
+                    <button onclick="changeLanguage('hi')" id="lang-hi" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">हिन्दी</button>
+                    <button onclick="changeLanguage('en')" id="lang-en" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">English</button>
+                </div>
+                <a href="index.html" class="hidden sm:flex text-xs font-bold text-slate-700 hover:text-red-600 clay-pill px-3.5 py-1.5 transition items-center gap-1.5">
+                    <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="nav_home">હોમ પેજ</span>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-2 px-1 sm:px-2 overflow-x-auto no-scrollbar">
+            <div class="flex space-x-2 py-1 text-xs min-w-max">
+                <a href="pdf-compressor.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold bg-red-600 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap">🗜️ <span data-i18n="tab_pdf_comp">PDF Compressor</span></a>
+                <a href="image-to-pdf.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">📄 <span>Image to PDF</span></a>
+                <a href="pdf-tools.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">📑 <span>PDF Merge/Split</span></a>
+                <a href="doc-scanner.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">📸 <span>Doc Scanner</span></a>
+                <a href="id-watermark.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🛡️ <span>ID Watermark</span></a>
+                <a href="image-compressor.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🖼️ <span>MB to KB</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-3 sm:px-4 py-6 sm:py-8 flex-grow w-full space-y-8">
+        <div class="text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-1.5 clay-pill bg-white px-3.5 py-1 text-xs font-bold text-red-700 mb-2">
+                <span>🗜️</span> <span data-i18n="hero_pill">તૈયાર PDF ફાઇલની સાઇઝ ઘટાડો (MB થી KB)</span>
+            </div>
+            <h1 class="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-i18n="hero_title">PDF Size Compressor (MB to Exact KB)</h1>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 font-medium" data-i18n="hero_sub">DigiLocker, માર્કશીટ, જાતિનો દાખલો કે આધાર કાર્ડની પહેલેથી બનેલી મોટી PDF ફાઇલને ૧૦૦% પ્રાઇવેટ રીતે 100 KB, 200 KB કે 300 KB ની અંદર લાવો.</p>
+        </div>
+
+        <div class="clay-surface p-4 sm:p-7">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-6 space-y-4">
+                    <input type="file" id="pdf-input" accept="application/pdf,.pdf" class="hidden">
+                    <div id="pdf-drop" onclick="document.getElementById('pdf-input').click()" class="clay-dropzone p-7 text-center cursor-pointer space-y-2.5">
+                        <div class="w-14 h-14 clay-icon-bubble bg-red-50 text-red-600 flex items-center justify-center mx-auto">
+                            <i data-lucide="file-up" class="w-7 h-7"></i>
+                        </div>
+                        <p class="text-sm font-extrabold text-slate-800" data-i18n="drop_t">તમારી PDF ફાઇલ પસંદ કરો</p>
+                        <p class="text-[11px] text-slate-500" data-i18n="drop_s">કોઈ ફાઇલ સર્વર પર જતી નથી — ૧૦૦% બ્રાઉઝર પ્રોસેસિંગ</p>
+                    </div>
+
+                    <div id="pdf-info-box" class="hidden clay-box p-4 space-y-3 bg-slate-50/70">
+                        <div class="flex items-center justify-between gap-2 text-xs">
+                            <span id="pdf-name" class="font-extrabold text-slate-900 truncate">document.pdf</span>
+                            <button type="button" onclick="document.getElementById('pdf-input').click()" class="text-red-600 font-bold hover:underline flex-shrink-0 cursor-pointer" data-i18n="btn_chg">બીજી PDF</button>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                            <div class="bg-white p-2 rounded-xl border border-slate-200">
+                                <span class="text-[10px] text-slate-400 block" data-i18n="lbl_pages">પેજ (Pages)</span>
+                                <span id="pdf-pages-val" class="font-extrabold text-slate-800">0</span>
+                            </div>
+                            <div class="bg-white p-2 rounded-xl border border-slate-200">
+                                <span class="text-[10px] text-slate-400 block" data-i18n="lbl_orig">મૂળ સાઇઝ</span>
+                                <span id="pdf-orig-val" class="font-extrabold text-slate-800">0 KB</span>
+                            </div>
+                            <div class="bg-white p-2 rounded-xl border border-slate-200">
+                                <span class="text-[10px] text-slate-400 block" data-i18n="lbl_new">નવી સાઇઝ</span>
+                                <span id="pdf-new-val" class="font-extrabold text-emerald-700">--</span>
+                            </div>
+                        </div>
+                        <div id="pdf-prog-wrap" class="hidden space-y-1">
+                            <div class="flex justify-between text-[11px] font-bold text-slate-600">
+                                <span id="pdf-prog-lbl">Compressing...</span>
+                                <span id="pdf-prog-pct">0%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                                <div id="pdf-prog-bar" class="h-full bg-red-600 transition-all" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-center bg-white rounded-xl border border-slate-200 p-2">
+                            <canvas id="pdf-preview-canvas" class="max-w-full max-h-[240px] rounded shadow-sm"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="clay-box p-4 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <label for="target-kb" class="text-xs font-extrabold text-slate-800" data-i18n="lbl_kb">મહત્તમ PDF સાઇઝ (Target KB):</label>
+                            <div class="flex items-center gap-1">
+                                <input type="number" id="target-kb" value="200" min="30" max="5000" class="w-20 p-1.5 text-center border-2 border-red-500 rounded-xl font-black text-slate-900 text-sm bg-red-50/40">
+                                <span class="text-xs font-bold text-slate-600">KB</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-4 gap-1.5">
+                            <button type="button" onclick="setPdfKb(100)" class="clay-preset-btn py-1.5 text-xs font-bold text-slate-700 cursor-pointer">100 KB</button>
+                            <button type="button" onclick="setPdfKb(200)" class="clay-preset-btn active py-1.5 text-xs font-bold cursor-pointer">200 KB</button>
+                            <button type="button" onclick="setPdfKb(300)" class="clay-preset-btn py-1.5 text-xs font-bold text-slate-700 cursor-pointer">300 KB</button>
+                            <button type="button" onclick="setPdfKb(500)" class="clay-preset-btn py-1.5 text-xs font-bold text-slate-700 cursor-pointer">500 KB</button>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1" data-i18n="lbl_dpi">પેજ સ્પષ્ટતા (Readability Resolution):</label>
+                            <select id="pdf-scale" class="w-full p-2 border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-800 text-xs">
+                                <option value="1.5">Balanced (Fast & Readable)</option>
+                                <option value="2.0">HighSharp (Best for Marksheets)</option>
+                                <option value="1.15">Compact (Small KB Targets)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button id="compress-run-btn" disabled onclick="compressPdf()" class="w-full py-3 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-extrabold flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer shadow">
+                        <i data-lucide="zap" class="w-4 h-4"></i>
+                        <span data-i18n="btn_run">PDF કમ્પ્રેસ કરો (Compress Now)</span>
+                    </button>
+
+                    <button id="dl-btn" disabled onclick="downloadPdf()" class="w-full clay-action-btn py-3.5 px-6 text-sm font-extrabold flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer">
+                        <i data-lucide="download" class="w-5 h-5"></i>
+                        <span data-i18n="btn_dl">કમ્પ્રેસ PDF ડાઉનલોડ કરો (.pdf)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-14 pb-8 text-slate-500 text-xs px-2 sm:px-4">
+        <div class="max-w-6xl mx-auto clay-surface px-4 sm:px-6 py-5 sm:py-6 flex flex-col gap-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                <span class="font-extrabold text-slate-900 text-sm">FormPhoto.in • PDF Compressor</span>
+                <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 font-semibold text-slate-600 text-xs">
+                    <a href="about.html" class="hover:text-blue-600 transition" data-i18n="foot_about">About Us</a><span>•</span>
+                    <a href="exam-photo-guides.html" class="hover:text-blue-600 transition" data-i18n="foot_guides">Exam Guides</a><span>•</span>
+                    <a href="privacy.html" class="hover:text-blue-600 transition" data-i18n="foot_privacy">Privacy Policy</a><span>•</span>
+                    <a href="terms.html" class="hover:text-blue-600 transition" data-i18n="foot_terms">Terms of Service</a><span>•</span>
+                    <a href="contact.html" class="hover:text-blue-600 transition" data-i18n="foot_contact">Contact Us</a>
+                </div>
+                <span class="text-emerald-600 font-bold text-xs" data-i18n="foot_safe">🔒 ૧૦૦% સેફ & પ્રાઇવેટ</span>
+            </div>
+            <div class="pt-3 border-t border-slate-200/60 text-center">
+                <p class="text-[11px] text-slate-500" data-i18n="footer_sub">ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+
+        const I18N = {
+            gu: {
+                nav_home: "હોમ પેજ", tab_pdf_comp: "PDF Compressor", hero_pill: "તૈયાર PDF ફાઇલની સાઇઝ ઘટાડો (MB થી KB)",
+                hero_title: "PDF Size Compressor (MB to Exact KB)", hero_sub: "DigiLocker કે સ્કેનરની પહેલેથી બનેલી મોટી PDF ફાઇલને બ્રાઉઝરમાં જ 100 KB, 200 KB કે 300 KB ની અંદર લાવો.",
+                drop_t: "તમારી PDF ફાઇલ પસંદ કરો", drop_s: "કોઈ ફાઇલ સર્વર પર જતી નથી — ૧૦૦% બ્રાઉઝર પ્રોસેસિંગ", btn_chg: "બીજી PDF",
+                lbl_pages: "પેજ (Pages)", lbl_orig: "મૂળ સાઇઝ", lbl_new: "નવી સાઇઝ", lbl_kb: "મહત્તમ PDF સાઇઝ (Target KB):",
+                lbl_dpi: "પેજ સ્પષ્ટતા (Readability):", btn_run: "PDF કમ્પ્રેસ કરો (Compress Now)", btn_dl: "કમ્પ્રેસ PDF ડાઉનલોડ કરો (.pdf)",
+                foot_about: "અમારા વિશે", foot_guides: "પરીક્ષા ગાઇડ્સ", foot_privacy: "પ્રાઇવસી પોલિસી", foot_terms: "નિયમો અને શરતો", foot_contact: "સંપર્ક કરો", foot_safe: "🔒 ૧૦૦% સેફ & પ્રાઇવેટ",
+                footer_sub: "ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી."
+            },
+            hi: {
+                nav_home: "होम पेज", tab_pdf_comp: "PDF Compressor", hero_pill: "मौजूदा PDF का साइज़ घटाएँ (MB से KB)",
+                hero_title: "PDF Size Compressor (MB to Exact KB)", hero_sub: "DigiLocker या स्कैन की हुई बड़ी PDF फ़ाइल को ब्राउज़र में ही 100 KB, 200 KB या 300 KB के भीतर कंप्रेस करें।",
+                drop_t: "अपनी PDF फ़ाइल चुनें", drop_s: "कोई फ़ाइल सर्वर पर नहीं जाती — 100% प्राइवेट", btn_chg: "दूसरी PDF",
+                lbl_pages: "पेज (Pages)", lbl_orig: "मूल साइज़", lbl_new: "नया साइज़", lbl_kb: "अधिकतम PDF साइज़ (Target KB):",
+                lbl_dpi: "पेज स्पष्टता (Readability):", btn_run: "PDF कंप्रेस करें", btn_dl: "कंप्रेस PDF डाउनलोड करें (.pdf)",
+                foot_about: "हमारे बारे में", foot_guides: "परीक्षा गाइड", foot_privacy: "प्राइवेसी पॉलिसी", foot_terms: "नियम और शर्तें", foot_contact: "संपर्क करें", foot_safe: "🔒 100% सुरक्षित और प्राइवेट",
+                footer_sub: "अस्वीकरण: FormPhoto.in एक स्वतंत्र छात्र सहायता उपकरण है और किसी भी सरकारी भर्ती बोर्ड से संबद्ध नहीं है।"
+            },
+            en: {
+                nav_home: "Home", tab_pdf_comp: "PDF Compressor", hero_pill: "Compress Existing PDF Files (MB to Exact KB)",
+                hero_title: "PDF Size Compressor (MB to Exact KB)", hero_sub: "Shrink large existing PDFs (DigiLocker, marksheets, IDs) under 100 KB, 200 KB, or 300 KB cleanly inside your browser.",
+                drop_t: "Select Your PDF File", drop_s: "Zero server upload — 100% local browser compression", btn_chg: "Change PDF",
+                lbl_pages: "Pages", lbl_orig: "Original", lbl_new: "Compressed", lbl_kb: "Target Max Size (KB):",
+                lbl_dpi: "Page Readability:", btn_run: "Compress PDF Now", btn_dl: "Download Compressed PDF (.pdf)",
+                foot_about: "About Us", foot_guides: "Exam Guides", foot_privacy: "Privacy Policy", foot_terms: "Terms of Service", foot_contact: "Contact Us", foot_safe: "🔒 100% Secure & Private",
+                footer_sub: "Disclaimer: FormPhoto.in is an independent student assistance tool and is not affiliated with any government board."
+            }
+        };
+
+        let currentLang = localStorage.getItem('formphoto_lang') || 'gu';
+        let rawPdfBytes = null;
+        let pdfDocProxy = null;
+        let finalPdfBlob = null;
+        window.lastCompressedPdfBytes = 0;
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('formphoto_lang', lang);
+            ['gu', 'hi', 'en'].forEach(l => {
+                const b = document.getElementById('lang-' + l);
+                if (b) b.className = (l === lang) ? 'px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active' : 'px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900';
+            });
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (I18N[lang] && I18N[lang][k]) el.textContent = I18N[lang][k];
+            });
+        }
+
+        function setPdfKb(kb) {
+            document.getElementById('target-kb').value = kb;
+            if (pdfDocProxy) compressPdf();
+        }
+
+        document.getElementById('pdf-input').addEventListener('change', async e => {
+            const f = e.target.files[0];
+            if (!f || !window.pdfjsLib) return;
+            rawPdfBytes = new Uint8Array(await f.arrayBuffer());
+            document.getElementById('pdf-name').textContent = f.name;
+            document.getElementById('pdf-orig-val').textContent = `${(f.size / 1024).toFixed(1)} KB`;
+
+            pdfDocProxy = await pdfjsLib.getDocument({ data: rawPdfBytes.slice() }).promise;
+            document.getElementById('pdf-pages-val').textContent = pdfDocProxy.numPages;
+            document.getElementById('pdf-drop').classList.add('hidden');
+            document.getElementById('pdf-info-box').classList.remove('hidden');
+            document.getElementById('compress-run-btn').disabled = false;
+
+            const p1 = await pdfDocProxy.getPage(1);
+            const vp = p1.getViewport({ scale: 0.75 });
+            const prevCanvas = document.getElementById('pdf-preview-canvas');
+            prevCanvas.width = vp.width;
+            prevCanvas.height = vp.height;
+            await p1.render({ canvasContext: prevCanvas.getContext('2d'), viewport: vp }).promise;
+
+            await compressPdf();
+        });
+
+        async function compressPdf() {
+            if (!pdfDocProxy || !window.FormPhotoUtils) return null;
+            const targetKb = Math.max(20, parseInt(document.getElementById('target-kb').value, 10) || 200);
+            const targetBytes = targetKb * 1024;
+            const baseScale = parseFloat(document.getElementById('pdf-scale').value) || 1.5;
+            const numPages = pdfDocProxy.numPages;
+
+            document.getElementById('pdf-prog-wrap').classList.remove('hidden');
+            const bar = document.getElementById('pdf-prog-bar');
+            const pct = document.getElementById('pdf-prog-pct');
+            const lbl = document.getElementById('pdf-prog-lbl');
+            document.getElementById('dl-btn').disabled = true;
+
+            const pageCanvases = [];
+            for (let i = 1; i <= numPages; i++) {
+                lbl.textContent = `Rendering page ${i} / ${numPages}...`;
+                const p = Math.round((i / (numPages + 2)) * 100);
+                bar.style.width = `${p}%`;
+                pct.textContent = `${p}%`;
+
+                const page = await pdfDocProxy.getPage(i);
+                const vp = page.getViewport({ scale: baseScale });
+                const c = document.createElement('canvas');
+                c.width = Math.max(100, Math.round(vp.width));
+                c.height = Math.max(100, Math.round(vp.height));
+                const cctx = c.getContext('2d');
+                cctx.fillStyle = '#ffffff';
+                cctx.fillRect(0, 0, c.width, c.height);
+                await page.render({ canvasContext: cctx, viewport: vp }).promise;
+                pageCanvases.push(c);
+                await new Promise(r => setTimeout(r, 8));
+            }
+
+            async function buildAt(q, downscale) {
+                const encoded = [];
+                for (const src of pageCanvases) {
+                    let c = src;
+                    if (downscale < 0.99) {
+                        c = document.createElement('canvas');
+                        c.width = Math.max(120, Math.round(src.width * downscale));
+                        c.height = Math.max(120, Math.round(src.height * downscale));
+                        const ctx2 = c.getContext('2d');
+                        ctx2.imageSmoothingEnabled = true;
+                        ctx2.imageSmoothingQuality = 'high';
+                        ctx2.drawImage(src, 0, 0, c.width, c.height);
+                    }
+                    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', q));
+                    const ab = new Uint8Array(await blob.arrayBuffer());
+                    encoded.push({ jpeg: ab, w: c.width, h: c.height });
+                }
+                return FormPhotoUtils.assemblePdfFromJpegs(encoded);
+            }
+
+            lbl.textContent = 'Optimizing PDF size...';
+            let bestBlob = await buildAt(0.18, 1.0);
+            if (bestBlob.size <= targetBytes) {
+                let low = 0.18, high = 0.92;
+                for (let step = 0; step < 5; step++) {
+                    const mid = (low + high) / 2;
+                    const candidate = await buildAt(mid, 1.0);
+                    if (candidate.size <= targetBytes) {
+                        bestBlob = candidate;
+                        low = mid;
+                    } else {
+                        high = mid;
+                    }
+                }
+            } else {
+                for (const ds of [0.8, 0.65, 0.5, 0.35]) {
+                    const cand = await buildAt(0.15, ds);
+                    bestBlob = cand;
+                    if (cand.size <= targetBytes) {
+                        let low = 0.15, high = 0.78;
+                        for (let s = 0; s < 4; s++) {
+                            const mid = (low + high) / 2;
+                            const c2 = await buildAt(mid, ds);
+                            if (c2.size <= targetBytes) { bestBlob = c2; low = mid; }
+                            else { high = mid; }
+                        }
+                        break;
+                    }
+                }
+            }
+
+            finalPdfBlob = bestBlob;
+            window.lastCompressedPdfBytes = bestBlob.size;
+            bar.style.width = '100%';
+            pct.textContent = '100%';
+            lbl.textContent = 'Ready!';
+            document.getElementById('pdf-new-val').textContent = `${(bestBlob.size / 1024).toFixed(1)} KB`;
+            document.getElementById('dl-btn').disabled = false;
+            return bestBlob;
+        }
+        window.compressPdf = compressPdf;
+
+        function downloadPdf() {
+            if (!finalPdfBlob) return;
+            const u = URL.createObjectURL(finalPdfBlob);
+            const a = document.createElement('a');
+            a.href = u;
+            a.download = 'compressed-document.pdf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(u), 2000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            changeLanguage(currentLang);
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
