@@ -6,29 +6,69 @@
         gu: {
             rotate: '↻ 90° ફેરવો',
             flip: '⇄ ફ્લિપ',
+            crop: '✂️ ક્રોપ',
             brightness: '☀️ અજવાળું (Brightness)',
             contrast: '🌗 કોન્ટ્રાસ્ટ (Contrast)',
             reset: 'રીસેટ',
-            change: 'બીજો ફોટો પસંદ કરો'
+            change: 'બીજો ફોટો પસંદ કરો',
+            cropTitle: 'ફોટો ક્રોપ કરો (ખૂણા ખેંચો)',
+            cropApply: '✓ ક્રોપ લાગુ કરો',
+            cropCancel: 'રદ કરો',
+            cropFree: 'ફ્રી (Free)',
+            cropPass: 'પાસપોર્ટ',
+            cropSq: '1:1 ચોરસ',
+            cropSign: 'સહી',
+            chkOk: '✓ ક્વોલિટી પરફેક્ટ: અજવાળું અને સ્પષ્ટતા યોગ્ય છે',
+            chkDark: '⚠️ ફોટો અંધારો છે — નીચેથી Brightness વધારો',
+            chkBright: '⚠️ ફોટો વધુ તેજ છે — Brightness થોડું ઘટાડો',
+            chkBlur: '⚠️ ફોટો થોડો બ્લર/ઝાંખો લાગે છે — સ્પષ્ટ ફોટો વાપરો',
+            chkLowRes: '⚠️ રિઝોલ્યુશન નાનું છે — સ્પષ્ટ HD ફોટો અપલોડ કરો'
         },
         hi: {
             rotate: '↻ 90° घुमाएँ',
             flip: '⇄ फ्लिप',
+            crop: '✂️ क्रॉप',
             brightness: '☀️ चमक (Brightness)',
             contrast: '🌗 कंट्रास्ट (Contrast)',
             reset: 'रीसेट',
-            change: 'दूसरी फोटो चुनें'
+            change: 'दूसरी फोटो चुनें',
+            cropTitle: 'फोटो क्रॉप करें (कोने खींचें)',
+            cropApply: '✓ क्रॉप लागू करें',
+            cropCancel: 'रद्द करें',
+            cropFree: 'फ्री (Free)',
+            cropPass: 'पासपोर्ट',
+            cropSq: '1:1 वर्ग',
+            cropSign: 'हस्ताक्षर',
+            chkOk: '✓ क्वालिटी परफेक्ट: रोशनी और स्पष्टता सही है',
+            chkDark: '⚠️ फोटो अंधेरा है — नीचे से Brightness बढ़ाएँ',
+            chkBright: '⚠️ फोटो बहुत चमकीला है — Brightness कम करें',
+            chkBlur: '⚠️ फोटो थोड़ा धुंधला (Blur) लगता है — स्पष्ट फोटो चुनें',
+            chkLowRes: '⚠️ रेजोल्यूशन कम है — स्पष्ट HD फोटो अपलोड करें'
         },
         en: {
             rotate: '↻ Rotate 90°',
             flip: '⇄ Flip',
+            crop: '✂️ Crop',
             brightness: '☀️ Brightness',
             contrast: '🌗 Contrast',
             reset: 'Reset',
-            change: 'Change Photo'
+            change: 'Change Photo',
+            cropTitle: 'Crop Image (Drag Corners)',
+            cropApply: '✓ Apply Crop',
+            cropCancel: 'Cancel',
+            cropFree: 'Free',
+            cropPass: 'Passport',
+            cropSq: '1:1 Square',
+            cropSign: 'Signature',
+            chkOk: '✓ Quality OK: Good lighting & sharpness',
+            chkDark: '⚠️ Photo looks dark — increase Brightness below',
+            chkBright: '⚠️ Photo is overexposed — reduce Brightness slightly',
+            chkBlur: '⚠️ Photo looks slightly blurry — try a sharper photo',
+            chkLowRes: '⚠️ Low resolution — upload a clearer HD image'
         }
     };
 
+    let baseRawImage = null;
     let rawImage = null;
     let rotation = 0;
     let flipH = false;
@@ -40,6 +80,7 @@
     let pickBtnSelector = null;
     let maxPreviewDim = 0;
     let toneDebounceTimer = null;
+    let precheckEl = null;
 
     function getLang() {
         return localStorage.getItem('formphoto_lang') || 'gu';
@@ -100,6 +141,7 @@
         const t = LABELS[getLang()] || LABELS.gu;
         const rotBtn = barEl.querySelector('[data-fp="rotate"]');
         const flipBtn = barEl.querySelector('[data-fp="flip"]');
+        const cropBtn = barEl.querySelector('[data-fp="crop"]');
         const rstBtn = barEl.querySelector('[data-fp="reset"]');
         const chgBtn = barEl.querySelector('[data-fp="change"]');
         const brLbl = barEl.querySelector('[data-fp="br-lbl"]');
@@ -111,6 +153,7 @@
 
         if (rotBtn) rotBtn.textContent = t.rotate + (rotation ? ` (${rotation}°)` : '');
         if (flipBtn) flipBtn.textContent = t.flip;
+        if (cropBtn) cropBtn.textContent = t.crop;
         if (rstBtn) rstBtn.textContent = t.reset;
         if (chgBtn) chgBtn.textContent = t.change;
         if (brLbl) brLbl.textContent = t.brightness;
@@ -119,6 +162,7 @@
         if (ctVal) ctVal.textContent = `${contrast}%`;
         if (brSlider) brSlider.value = brightness;
         if (ctSlider) ctSlider.value = contrast;
+        if (rawImage) runPreCheck();
     }
 
     function emitChange(immediate) {
@@ -126,11 +170,17 @@
         if (typeof onChangeCb !== 'function' || !rawImage) return;
         if (immediate) {
             clearTimeout(toneDebounceTimer);
-            onChangeCb(buildTransformed());
+            const transformed = buildTransformed();
+            onChangeCb(transformed);
+            runPreCheck(transformed);
         } else {
             clearTimeout(toneDebounceTimer);
             toneDebounceTimer = setTimeout(() => {
-                if (rawImage) onChangeCb(buildTransformed());
+                if (rawImage) {
+                    const transformed = buildTransformed();
+                    onChangeCb(transformed);
+                    runPreCheck(transformed);
+                }
             }, 90);
         }
     }
@@ -168,14 +218,17 @@
                 <div class="flex flex-wrap items-center gap-1.5">
                     <button type="button" data-fp="rotate" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-800 text-[11px] font-bold cursor-pointer transition"></button>
                     <button type="button" data-fp="flip" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-800 text-[11px] font-bold cursor-pointer transition"></button>
+                    <button type="button" data-fp="crop" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold cursor-pointer transition"></button>
                     ${changeHtml}
                 </div>
                 <button type="button" data-fp="reset" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-600 text-[11px] font-bold cursor-pointer transition"></button>
             </div>
             ${toneHtml}
+            <div id="fp-precheck-pill" data-fp="precheck" class="hidden text-[11px] font-bold px-3 py-1.5 rounded-xl border"></div>
         `;
 
         anchorEl.insertAdjacentElement('afterend', barEl);
+        precheckEl = barEl.querySelector('[data-fp="precheck"]');
 
         barEl.querySelector('[data-fp="rotate"]').addEventListener('click', () => {
             rotation = (rotation + 90) % 360;
@@ -185,7 +238,11 @@
             flipH = !flipH;
             emitChange(true);
         });
+        barEl.querySelector('[data-fp="crop"]').addEventListener('click', () => {
+            openCropModal();
+        });
         barEl.querySelector('[data-fp="reset"]').addEventListener('click', () => {
+            if (baseRawImage) rawImage = baseRawImage;
             rotation = 0;
             flipH = false;
             brightness = 100;
@@ -308,6 +365,294 @@
         return bestResult;
     }
 
+    function runPreCheck(sourceOverride) {
+        if (!precheckEl) return;
+        const src = sourceOverride || buildTransformed();
+        if (!src) {
+            precheckEl.classList.add('hidden');
+            return;
+        }
+        const t = LABELS[getLang()] || LABELS.gu;
+        const sw = src.naturalWidth || src.width;
+        const sh = src.naturalHeight || src.height;
+        const maxD = 96;
+        const scale = Math.min(1, maxD / Math.max(sw, sh));
+        const w = Math.max(8, Math.round(sw * scale));
+        const h = Math.max(8, Math.round(sh * scale));
+
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(src, 0, 0, w, h);
+        const data = ctx.getImageData(0, 0, w, h).data;
+
+        const gray = new Float32Array(w * h);
+        let lumSum = 0;
+        for (let i = 0, p = 0; i < data.length; i += 4, p++) {
+            const g = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+            gray[p] = g;
+            lumSum += g;
+        }
+        const avgLum = lumSum / (w * h);
+
+        let lapSum = 0;
+        let lapCount = 0;
+        const x0 = Math.max(1, Math.floor(w * 0.15));
+        const x1 = Math.min(w - 2, Math.ceil(w * 0.85));
+        const y0 = Math.max(1, Math.floor(h * 0.15));
+        const y1 = Math.min(h - 2, Math.ceil(h * 0.85));
+        for (let y = y0; y <= y1; y++) {
+            for (let x = x0; x <= x1; x++) {
+                const idx = y * w + x;
+                const lap = Math.abs(4 * gray[idx] - gray[idx - 1] - gray[idx + 1] - gray[idx - w] - gray[idx + w]);
+                lapSum += lap;
+                lapCount++;
+            }
+        }
+        const sharpness = lapCount ? lapSum / lapCount : 10;
+
+        const warnings = [];
+        if (Math.min(sw, sh) < 120) warnings.push(t.chkLowRes);
+        if (avgLum < 72) warnings.push(t.chkDark);
+        else if (avgLum > 235 && sharpness < 18) warnings.push(t.chkBright);
+        if (sharpness < 5.5) warnings.push(t.chkBlur);
+
+        precheckEl.classList.remove('hidden');
+        if (warnings.length === 0) {
+            precheckEl.className = 'text-[11px] font-bold px-3 py-1.5 rounded-xl border bg-emerald-50 text-emerald-800 border-emerald-200';
+            precheckEl.textContent = t.chkOk;
+        } else {
+            precheckEl.className = 'text-[11px] font-bold px-3 py-1.5 rounded-xl border bg-amber-50 text-amber-900 border-amber-200 space-y-0.5';
+            precheckEl.innerHTML = warnings.map(msg => `<div>${msg}</div>`).join('');
+        }
+    }
+
+    function openCropModal() {
+        if (!rawImage) return;
+        const t = LABELS[getLang()] || LABELS.gu;
+        const srcW = rawImage.naturalWidth || rawImage.width;
+        const srcH = rawImage.naturalHeight || rawImage.height;
+        const swapped = rotation === 90 || rotation === 270;
+        const workW = swapped ? srcH : srcW;
+        const workH = swapped ? srcW : srcH;
+
+        const workCanvas = document.createElement('canvas');
+        workCanvas.width = workW;
+        workCanvas.height = workH;
+        const wCtx = workCanvas.getContext('2d');
+        wCtx.fillStyle = '#ffffff';
+        wCtx.fillRect(0, 0, workW, workH);
+        wCtx.save();
+        wCtx.translate(workW / 2, workH / 2);
+        if (rotation) wCtx.rotate((rotation * Math.PI) / 180);
+        if (flipH) wCtx.scale(-1, 1);
+        wCtx.drawImage(rawImage, -srcW / 2, -srcH / 2, srcW, srcH);
+        wCtx.restore();
+
+        const old = document.getElementById('fp-crop-modal');
+        if (old) old.remove();
+
+        const modal = document.createElement('div');
+        modal.id = 'fp-crop-modal';
+        modal.className = 'fixed inset-0 z-[9999] bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6';
+        modal.innerHTML = `
+            <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl p-4 sm:p-5 space-y-3 border border-slate-200">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${t.cropTitle}</h3>
+                    <span id="fp-crop-dims" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">${workW} × ${workH} px</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-ratio="0" class="fp-ratio-btn px-2.5 py-1 rounded-xl text-[11px] font-bold bg-blue-600 text-white cursor-pointer">${t.cropFree}</button>
+                    <button type="button" data-ratio="0.7778" class="fp-ratio-btn px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-700 cursor-pointer">${t.cropPass}</button>
+                    <button type="button" data-ratio="1" class="fp-ratio-btn px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-700 cursor-pointer">${t.cropSq}</button>
+                    <button type="button" data-ratio="2.8" class="fp-ratio-btn px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-700 cursor-pointer">${t.cropSign}</button>
+                </div>
+                <div class="bg-slate-950 rounded-2xl p-2 flex items-center justify-center overflow-hidden">
+                    <canvas id="fp-crop-canvas" class="max-w-full max-h-[55vh] touch-none select-none cursor-crosshair"></canvas>
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" id="fp-crop-cancel" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">${t.cropCancel}</button>
+                    <button type="button" id="fp-crop-apply" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold cursor-pointer shadow">${t.cropApply}</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+
+        const c = modal.querySelector('#fp-crop-canvas');
+        const dimsEl = modal.querySelector('#fp-crop-dims');
+        const maxDisp = 680;
+        const scale = Math.min(1, maxDisp / Math.max(workW, workH));
+        const cw = Math.max(60, Math.round(workW * scale));
+        const ch = Math.max(60, Math.round(workH * scale));
+        c.width = cw;
+        c.height = ch;
+        const cctx = c.getContext('2d');
+
+        let box = { x: Math.round(cw * 0.08), y: Math.round(ch * 0.08), w: Math.round(cw * 0.84), h: Math.round(ch * 0.84) };
+        let lockRatio = 0;
+        let dragMode = null;
+        let startPt = null;
+        let startBox = null;
+        const minSize = 24;
+
+        function clampBox(b) {
+            b.w = Math.max(minSize, Math.min(cw, b.w));
+            b.h = Math.max(minSize, Math.min(ch, b.h));
+            if (lockRatio > 0) {
+                b.h = Math.round(b.w / lockRatio);
+                if (b.y + b.h > ch) {
+                    b.h = ch - b.y;
+                    b.w = Math.round(b.h * lockRatio);
+                }
+                if (b.x + b.w > cw) {
+                    b.w = cw - b.x;
+                    b.h = Math.round(b.w / lockRatio);
+                }
+            }
+            b.x = Math.max(0, Math.min(cw - b.w, b.x));
+            b.y = Math.max(0, Math.min(ch - b.h, b.y));
+            return b;
+        }
+
+        function renderCrop() {
+            cctx.clearRect(0, 0, cw, ch);
+            cctx.drawImage(workCanvas, 0, 0, cw, ch);
+            cctx.fillStyle = 'rgba(15, 23, 42, 0.58)';
+            cctx.fillRect(0, 0, cw, box.y);
+            cctx.fillRect(0, box.y + box.h, cw, ch - (box.y + box.h));
+            cctx.fillRect(0, box.y, box.x, box.h);
+            cctx.fillRect(box.x + box.w, box.y, cw - (box.x + box.w), box.h);
+
+            cctx.strokeStyle = '#ffffff';
+            cctx.lineWidth = 2;
+            cctx.strokeRect(box.x, box.y, box.w, box.h);
+
+            cctx.strokeStyle = 'rgba(255,255,255,0.35)';
+            cctx.lineWidth = 1;
+            for (let i = 1; i <= 2; i++) {
+                const gx = box.x + (box.w * i) / 3;
+                const gy = box.y + (box.h * i) / 3;
+                cctx.beginPath(); cctx.moveTo(gx, box.y); cctx.lineTo(gx, box.y + box.h); cctx.stroke();
+                cctx.beginPath(); cctx.moveTo(box.x, gy); cctx.lineTo(box.x + box.w, gy); cctx.stroke();
+            }
+
+            const corners = [[box.x, box.y], [box.x + box.w, box.y], [box.x, box.y + box.h], [box.x + box.w, box.y + box.h]];
+            corners.forEach(([hx, hy]) => {
+                cctx.fillStyle = '#2563eb';
+                cctx.strokeStyle = '#ffffff';
+                cctx.lineWidth = 2;
+                cctx.beginPath();
+                cctx.arc(hx, hy, 7, 0, Math.PI * 2);
+                cctx.fill();
+                cctx.stroke();
+            });
+
+            const outW = Math.max(10, Math.round(box.w / scale));
+            const outH = Math.max(10, Math.round(box.h / scale));
+            dimsEl.textContent = `${outW} × ${outH} px`;
+        }
+
+        function getPt(e) {
+            const rect = c.getBoundingClientRect();
+            return {
+                x: ((e.clientX - rect.left) * cw) / Math.max(1, rect.width),
+                y: ((e.clientY - rect.top) * ch) / Math.max(1, rect.height)
+            };
+        }
+
+        c.addEventListener('pointerdown', (e) => {
+            const p = getPt(e);
+            const hit = 20;
+            const handles = [
+                ['nw', box.x, box.y],
+                ['ne', box.x + box.w, box.y],
+                ['sw', box.x, box.y + box.h],
+                ['se', box.x + box.w, box.y + box.h]
+            ];
+            dragMode = null;
+            for (const [m, hx, hy] of handles) {
+                if (Math.hypot(p.x - hx, p.y - hy) <= hit) { dragMode = m; break; }
+            }
+            if (!dragMode && p.x >= box.x && p.x <= box.x + box.w && p.y >= box.y && p.y <= box.y + box.h) {
+                dragMode = 'move';
+            }
+            if (dragMode) {
+                startPt = p;
+                startBox = { ...box };
+                if (c.setPointerCapture) c.setPointerCapture(e.pointerId);
+            }
+        });
+
+        c.addEventListener('pointermove', (e) => {
+            if (!dragMode || !startPt) return;
+            const p = getPt(e);
+            const dx = p.x - startPt.x;
+            const dy = p.y - startPt.y;
+            const nb = { ...startBox };
+            if (dragMode === 'move') {
+                nb.x = Math.max(0, Math.min(cw - startBox.w, startBox.x + dx));
+                nb.y = Math.max(0, Math.min(ch - startBox.h, startBox.y + dy));
+            } else {
+                if (dragMode.includes('w')) {
+                    const maxX = startBox.x + startBox.w - minSize;
+                    nb.x = Math.max(0, Math.min(maxX, startBox.x + dx));
+                    nb.w = startBox.x + startBox.w - nb.x;
+                }
+                if (dragMode.includes('e')) {
+                    nb.w = Math.max(minSize, Math.min(cw - startBox.x, startBox.w + dx));
+                }
+                if (dragMode.includes('n')) {
+                    const maxY = startBox.y + startBox.h - minSize;
+                    nb.y = Math.max(0, Math.min(maxY, startBox.y + dy));
+                    nb.h = startBox.y + startBox.h - nb.y;
+                }
+                if (dragMode.includes('s')) {
+                    nb.h = Math.max(minSize, Math.min(ch - startBox.y, startBox.h + dy));
+                }
+                if (lockRatio > 0) clampBox(nb);
+            }
+            box = nb;
+            renderCrop();
+        });
+
+        c.addEventListener('pointerup', () => { dragMode = null; });
+
+        modal.querySelectorAll('.fp-ratio-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                lockRatio = parseFloat(btn.getAttribute('data-ratio')) || 0;
+                modal.querySelectorAll('.fp-ratio-btn').forEach(b => {
+                    b.className = b === btn
+                        ? 'fp-ratio-btn px-2.5 py-1 rounded-xl text-[11px] font-bold bg-blue-600 text-white cursor-pointer'
+                        : 'fp-ratio-btn px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-700 cursor-pointer';
+                });
+                if (lockRatio > 0) {
+                    box = clampBox({ ...box });
+                    renderCrop();
+                }
+            });
+        });
+
+        modal.querySelector('#fp-crop-cancel').addEventListener('click', () => modal.remove());
+        modal.querySelector('#fp-crop-apply').addEventListener('click', () => {
+            const sx = Math.max(0, Math.round(box.x / scale));
+            const sy = Math.max(0, Math.round(box.y / scale));
+            const sw = Math.max(10, Math.min(workW - sx, Math.round(box.w / scale)));
+            const sh = Math.max(10, Math.min(workH - sy, Math.round(box.h / scale)));
+            const out = document.createElement('canvas');
+            out.width = sw;
+            out.height = sh;
+            out.getContext('2d').drawImage(workCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
+            rawImage = out;
+            rotation = 0;
+            flipH = false;
+            modal.remove();
+            emitChange(true);
+        });
+
+        renderCrop();
+    }
+
     window.FormPhotoAdjust = {
         init(opts) {
             showTone = opts.showToneControls !== false;
@@ -317,7 +662,8 @@
             if (opts.anchorEl) createBar(opts.anchorEl);
         },
         setSource(img, cb) {
-            rawImage = prescaleIfNeeded(img);
+            baseRawImage = prescaleIfNeeded(img);
+            rawImage = baseRawImage;
             rotation = 0;
             flipH = false;
             brightness = 100;
@@ -330,6 +676,8 @@
         updateLang() {
             syncUI();
         },
+        openCrop: openCropModal,
+        runPreCheck,
         createScheduler,
         fastEncodeMozJPEG
     };

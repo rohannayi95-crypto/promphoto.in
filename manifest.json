@@ -1,0 +1,17 @@
+{
+  "name": "FormPhoto.in - Govt Exam Photo, Signature & PDF Tools",
+  "short_name": "FormPhoto",
+  "description": "Free client-side photo resizer, signature cleaner, PDF tools, ID merger, and passport photo sheet maker for OJAS, SSC, Bank, UPSC, and Railway forms.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#edf2f9",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="gu" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-adsense-account" content="ca-pub-6281788125402302">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6281788125402302" crossorigin="anonymous"></script>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Photo + Signature Joiner Maker Online (Free) | FormPhoto.in</title>
+    <meta name="description" content="Merge candidate photo and signature into one single JPG image vertically or horizontally under exact KB size for government exam forms. 100% private in browser.">
+    <link rel="canonical" href="https://photoresizer-wine.vercel.app/photo-sign-joiner">
+    <meta property="og:title" content="Photo + Signature Joiner Maker | FormPhoto.in">
+    <meta property="og:description" content="Combine passport photo and signature into a single JPG file under 50KB/100KB cleanly in your browser.">
+    <meta property="og:url" content="https://photoresizer-wine.vercel.app/photo-sign-joiner">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="mozjpeg-encoder.js"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; background-color: #edf2f9; color: #1e293b; }
+        .clay-surface { background: #ffffff; border-radius: 28px; box-shadow: 12px 16px 32px rgba(165, 180, 205, 0.35), -8px -8px 24px rgba(255, 255, 255, 0.95), inset 2px 2px 5px rgba(255, 255, 255, 0.9), inset -3px -3px 7px rgba(180, 195, 220, 0.2); border: 1px solid rgba(255, 255, 255, 0.85); }
+        .clay-pill { background: #f1f5fb; border-radius: 9999px; box-shadow: 4px 6px 12px rgba(165, 180, 205, 0.25), -3px -3px 8px rgba(255, 255, 255, 0.9), inset 2px 2px 4px rgba(255, 255, 255, 0.9), inset -2px -2px 4px rgba(180, 195, 220, 0.2); }
+        .clay-box { background: #ffffff; border-radius: 22px; box-shadow: 6px 8px 18px rgba(165, 180, 205, 0.24), -4px -4px 12px rgba(255, 255, 255, 0.95), inset 2px 2px 4px rgba(255, 255, 255, 0.9); border: 1px solid rgba(226, 232, 240, 0.85); }
+        .clay-btn-active { background: #ffffff; border-radius: 12px; color: #2563eb; font-weight: 800; box-shadow: 4px 5px 10px rgba(165, 180, 205, 0.35), -2px -2px 6px rgba(255, 255, 255, 0.9); }
+        .clay-icon-bubble { border-radius: 20px; box-shadow: 6px 8px 16px rgba(165, 180, 205, 0.28), -4px -4px 10px rgba(255, 255, 255, 0.9); }
+        .clay-dropzone { background: #f8fafc; border-radius: 20px; border: 2px dashed #cbd5e1; transition: all 0.2s ease; }
+        .clay-dropzone:hover { border-color: #2563eb; background: #eff6ff; }
+        .clay-action-btn { background: linear-gradient(135deg, #2563eb, #1d4ed8); border-radius: 18px; color: #ffffff; box-shadow: 6px 8px 20px rgba(37, 99, 235, 0.35), -3px -3px 10px rgba(255, 255, 255, 0.8); transition: all 0.2s ease; }
+        .clay-action-btn:hover { transform: translateY(-2px); box-shadow: 8px 12px 24px rgba(37, 99, 235, 0.45); }
+        .clay-preset-btn { background: #f1f5fb; border-radius: 12px; box-shadow: 3px 4px 8px rgba(165, 180, 205, 0.25), -2px -2px 5px rgba(255, 255, 255, 0.9); transition: all 0.15s ease; }
+        .clay-preset-btn:hover, .clay-preset-btn.active { background: #2563eb; color: #ffffff; }
+        html, body { overflow-x: hidden; max-width: 100vw; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#edf2f9] text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+
+    <header class="sticky top-0 z-40 px-2 sm:px-4 py-2 sm:py-3">
+        <div class="max-w-6xl mx-auto clay-surface px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+            <a href="index.html" class="flex items-center space-x-2 sm:space-x-3 group min-w-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 clay-icon-bubble bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition">
+                    <i data-lucide="combine" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                </div>
+                <div class="truncate">
+                    <span class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900">FormPhoto<span class="text-blue-600">.in</span></span>
+                    <span class="hidden md:inline-block text-[10px] clay-pill px-2.5 py-0.5 font-bold ml-1.5 text-blue-700">Photo + Sign Joiner</span>
+                </div>
+            </a>
+            <div class="flex items-center space-x-1.5 sm:space-x-3 flex-shrink-0">
+                <div class="clay-pill p-1 sm:p-1.5 flex items-center text-[11px] sm:text-xs font-semibold">
+                    <button onclick="changeLanguage('gu')" id="lang-gu" class="px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active">ગુજરાતી</button>
+                    <button onclick="changeLanguage('hi')" id="lang-hi" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">हिन्दी</button>
+                    <button onclick="changeLanguage('en')" id="lang-en" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">English</button>
+                </div>
+                <a href="index.html" class="hidden sm:flex text-xs font-bold text-slate-700 hover:text-blue-600 clay-pill px-3.5 py-1.5 transition items-center gap-1.5">
+                    <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="nav_home">હોમ પેજ</span>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-2 px-1 sm:px-2 overflow-x-auto no-scrollbar">
+            <div class="flex space-x-2 py-1 text-xs min-w-max">
+                <a href="image-compressor.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🗜️ <span data-i18n="tab_compressor">MB to KB</span></a>
+                <a href="photo-sign-joiner.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold bg-blue-600 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap">🪪 <span data-i18n="tab_joiner">Photo + Sign Joiner</span></a>
+                <a href="passport-bg-cleaner.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">✨ <span data-i18n="tab_bg">BG Cleaner</span></a>
+                <a href="passport-sheet.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🖨️ <span data-i18n="tab_sheet">Print Sheet</span></a>
+                <a href="id-card-merger.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🪪 <span data-i18n="tab_id">ID Card Merger</span></a>
+                <a href="batch-compressor.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">📦 <span data-i18n="tab_batch">Batch ZIP</span></a>
+                <a href="ojas-photo.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🎯 <span>OJAS Photo</span></a>
+                <a href="image-to-pdf.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">📄 <span>Image to PDF</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-3 sm:px-4 py-6 sm:py-8 flex-grow w-full space-y-8">
+        <div class="text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-1.5 clay-pill bg-white px-3.5 py-1 text-xs font-bold text-blue-700 mb-2">
+                <span>🪪</span> <span data-i18n="hero_pill">ફોટો અને સહી એક જ ઈમેજમાં જોડો</span>
+            </div>
+            <h1 class="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-i18n="hero_title">Photo + Signature Joint Maker</h1>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 font-medium" data-i18n="hero_sub">પાસપોર્ટ ફોટો અને સહી (Signature) ને એક જ JPG ફાઇલમાં ઉપર-નીચે કે બાજુ-બાજુમાં જોડીને exact KB સાઇઝમાં ડાઉનલોડ કરો.</p>
+        </div>
+
+        <div class="clay-surface p-4 sm:p-7">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left Inputs & Preview -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="clay-dropzone p-3.5 text-center space-y-2">
+                            <input type="file" id="photo-input" accept="image/*" class="hidden">
+                            <span class="text-xs font-extrabold text-slate-800 block" data-i18n="lbl_step1">1. પાસપોર્ટ ફોટો (Photo)</span>
+                            <div id="photo-thumb-box" class="h-24 bg-white rounded-xl border border-slate-200 flex items-center justify-center overflow-hidden">
+                                <span class="text-[11px] text-slate-400 font-semibold" data-i18n="lbl_none">પસંદ કરેલ નથી</span>
+                            </div>
+                            <div class="flex justify-center gap-1.5">
+                                <button type="button" onclick="document.getElementById('photo-input').click()" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-[11px] font-bold cursor-pointer" data-i18n="btn_upload_p">ફોટો પસંદ કરો</button>
+                                <button type="button" onclick="rotateItem('photo')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold cursor-pointer">↻ 90°</button>
+                            </div>
+                        </div>
+
+                        <div class="clay-dropzone p-3.5 text-center space-y-2">
+                            <input type="file" id="sign-input" accept="image/*" class="hidden">
+                            <span class="text-xs font-extrabold text-slate-800 block" data-i18n="lbl_step2">2. સહી (Signature)</span>
+                            <div id="sign-thumb-box" class="h-24 bg-white rounded-xl border border-slate-200 flex items-center justify-center overflow-hidden">
+                                <span class="text-[11px] text-slate-400 font-semibold" data-i18n="lbl_none">પસંદ કરેલ નથી</span>
+                            </div>
+                            <div class="flex justify-center gap-1.5">
+                                <button type="button" onclick="document.getElementById('sign-input').click()" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-[11px] font-bold cursor-pointer" data-i18n="btn_upload_s">સહી પસંદ કરો</button>
+                                <button type="button" onclick="rotateItem('sign')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold cursor-pointer">↻ 90°</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="clay-box p-3.5 bg-slate-50/70 space-y-2">
+                        <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+                            <span data-i18n="lbl_preview">લાઇવ જોઈન્ટ પ્રિવ્યૂ (Live Preview)</span>
+                            <span id="out-status" class="clay-pill px-2.5 py-0.5 text-[11px] text-slate-600">Ready</span>
+                        </div>
+                        <div class="bg-white rounded-xl border border-slate-200 p-3 flex items-center justify-center min-h-[210px]">
+                            <canvas id="join-canvas" class="max-w-full max-h-[260px] rounded shadow-sm border border-slate-200"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Controls -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="clay-box p-4 space-y-3">
+                        <span class="text-xs font-extrabold text-slate-800 block" data-i18n="lbl_layout">ગોઠવણી (Layout Direction):</span>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="layout-vertical" onclick="setLayout('vertical')" class="clay-preset-btn active py-2 text-xs font-bold cursor-pointer text-center" data-i18n="opt_vert">⬇️ ઉપર-નીચે (Vertical)</button>
+                            <button type="button" id="layout-horizontal" onclick="setLayout('horizontal')" class="clay-preset-btn py-2 text-xs font-bold text-slate-700 cursor-pointer text-center" data-i18n="opt_horiz">➡️ બાજુ-બાજુ (Horizontal)</button>
+                        </div>
+                    </div>
+
+                    <div class="clay-box p-4 space-y-3">
+                        <span class="text-xs font-extrabold text-slate-800 block" data-i18n="lbl_dims">ચોક્કસ સાઇઝ (Dimensions in px):</span>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button type="button" onclick="applyDims(350, 550)" class="clay-preset-btn active py-1.5 text-[11px] font-bold cursor-pointer">350 × 550 px</button>
+                            <button type="button" onclick="applyDims(400, 600)" class="clay-preset-btn py-1.5 text-[11px] font-bold text-slate-700 cursor-pointer">400 × 600 px</button>
+                            <button type="button" onclick="applyDims(600, 260)" class="clay-preset-btn py-1.5 text-[11px] font-bold text-slate-700 cursor-pointer">600 × 260 px</button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5 text-xs">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Width (px)</label>
+                                <input type="number" id="out-w" value="350" min="100" max="2000" class="w-full p-2 border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-800">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Height (px)</label>
+                                <input type="number" id="out-h" value="550" min="100" max="2000" class="w-full p-2 border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-800">
+                            </div>
+                        </div>
+                        <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                            <input type="checkbox" id="border-toggle" checked class="w-4 h-4 accent-blue-600 cursor-pointer">
+                            <span data-i18n="lbl_border">ફોટો અને સહી વચ્ચે પાતળી લાઈન/બોર્ડર રાખો</span>
+                        </label>
+                    </div>
+
+                    <div class="clay-box p-4 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <label for="target-kb" class="text-xs font-extrabold text-slate-800" data-i18n="lbl_kb">મહત્તમ સાઇઝ (Target Max KB):</label>
+                            <div class="flex items-center gap-1">
+                                <input type="number" id="target-kb" value="50" min="10" max="500" class="w-20 p-1.5 text-center border-2 border-blue-500 rounded-xl font-black text-slate-900 text-sm bg-blue-50/50">
+                                <span class="text-xs font-bold text-slate-600">KB</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-4 gap-1.5">
+                            <button type="button" onclick="setKb(30)" class="clay-preset-btn py-1.5 text-xs font-bold text-slate-700 cursor-pointer">30 KB</button>
+                            <button type="button" onclick="setKb(50)" class="clay-preset-btn active py-1.5 text-xs font-bold cursor-pointer">50 KB</button>
+                            <button type="button" onclick="setKb(100)" class="clay-preset-btn py-1.5 text-xs font-bold text-slate-700 cursor-pointer">100 KB</button>
+                            <button type="button" onclick="setKb(200)" class="clay-preset-btn py-1.5 text-xs font-bold text-slate-700 cursor-pointer">200 KB</button>
+                        </div>
+                        <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl border border-slate-200 text-xs">
+                            <span class="font-bold text-slate-600" data-i18n="lbl_ready_size">તૈયાર ફાઇલ સાઇઝ:</span>
+                            <span id="final-kb-label" class="font-extrabold text-blue-700">0 KB</span>
+                        </div>
+                    </div>
+
+                    <button id="download-btn" disabled onclick="downloadJoined()" class="w-full clay-action-btn py-3.5 px-6 text-sm sm:text-base font-extrabold flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
+                        <i data-lucide="download" class="w-5 h-5"></i>
+                        <span data-i18n="btn_download">ફોટો + સહી ડાઉનલોડ કરો (JPG)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <section class="clay-surface p-5 sm:p-8 space-y-5">
+            <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900" data-i18n="guide_t">ફોટો અને સહી કેવી રીતે જોડવી?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-600">
+                <div class="clay-box p-4 space-y-2">
+                    <h3 class="font-extrabold text-slate-900" data-i18n="g1_t">ઉપયોગ કરવાની સરળ રીત</h3>
+                    <p data-i18n="g1_p">ઘણા સરકારી ફોર્મ, સ્કોલરશિપ અને રજિસ્ટ્રેશન પોર્ટલમાં ઉમેદવારનો ફોટો અને તેની નીચે સહી એક જ JPG માં અપલોડ કરવાનું કહેવામાં આવે છે. અહીં બંને અલગ અપલોડ કરતા જ 1 સેકન્ડમાં પરફેક્ટ જોઈન્ટ ઈમેજ બની જશે.</p>
+                </div>
+                <div class="clay-box p-4 space-y-2">
+                    <h3 class="font-extrabold text-slate-900" data-i18n="g2_t">સુરક્ષા અને ક્વોલિટી</h3>
+                    <p data-i18n="g2_p">તમારો ફોટો કે સહી કોઈ સર્વર પર અપલોડ થતા નથી — બધું જ તમારા બ્રાઉઝરમાં લોકલ બને છે અને MozJPEG એન્જિન સહીના અક્ષરો બિલકુલ બ્લર થવા દેતું નથી.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mt-14 pb-8 text-slate-500 text-xs px-2 sm:px-4">
+        <div class="max-w-6xl mx-auto clay-surface px-4 sm:px-6 py-5 sm:py-6 flex flex-col gap-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                <span class="font-extrabold text-slate-900 text-sm">FormPhoto.in • Photo + Sign Joiner</span>
+                <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 font-semibold text-slate-600 text-xs">
+                    <a href="about.html" class="hover:text-blue-600 transition" data-i18n="foot_about">About Us</a>
+                    <span>•</span>
+                    <a href="exam-photo-guides.html" class="hover:text-blue-600 transition" data-i18n="foot_guides">Exam Guides</a>
+                    <span>•</span>
+                    <a href="privacy.html" class="hover:text-blue-600 transition" data-i18n="foot_privacy">Privacy Policy</a>
+                    <span>•</span>
+                    <a href="terms.html" class="hover:text-blue-600 transition" data-i18n="foot_terms">Terms of Service</a>
+                    <span>•</span>
+                    <a href="contact.html" class="hover:text-blue-600 transition" data-i18n="foot_contact">Contact Us</a>
+                </div>
+                <span class="text-emerald-600 font-bold text-xs" data-i18n="foot_safe">🔒 ૧૦૦% સેફ & પ્રાઇવેટ</span>
+            </div>
+            <div class="pt-3 border-t border-slate-200/60 text-center">
+                <p class="text-[11px] text-slate-500" data-i18n="footer_sub">ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const I18N = {
+            gu: {
+                nav_home: "હોમ પેજ", tab_compressor: "MB to KB", tab_joiner: "Photo + Sign Joiner", tab_bg: "BG Cleaner", tab_sheet: "Print Sheet", tab_id: "ID Card Merger", tab_batch: "Batch ZIP",
+                hero_pill: "ફોટો અને સહી એક જ ઈમેજમાં જોડો", hero_title: "Photo + Signature Joint Maker", hero_sub: "પાસપોર્ટ ફોટો અને સહી (Signature) ને એક જ JPG ફાઇલમાં ઉપર-નીચે કે બાજુ-બાજુમાં જોડીને exact KB સાઇઝમાં ડાઉનલોડ કરો.",
+                lbl_step1: "1. પાસપોર્ટ ફોટો (Photo)", lbl_step2: "2. સહી (Signature)", lbl_none: "પસંદ કરેલ નથી", btn_upload_p: "ફોટો પસંદ કરો", btn_upload_s: "સહી પસંદ કરો",
+                lbl_preview: "લાઇવ જોઈન્ટ પ્રિવ્યૂ (Live Preview)", lbl_layout: "ગોઠવણી (Layout Direction):", opt_vert: "⬇️ ઉપર-નીચે (Vertical)", opt_horiz: "➡️ બાજુ-બાજુ (Horizontal)",
+                lbl_dims: "ચોક્કસ સાઇઝ (Dimensions in px):", lbl_border: "ફોટો અને સહી વચ્ચે પાતળી લાઈન/બોર્ડર રાખો", lbl_kb: "મહત્તમ સાઇઝ (Target Max KB):", lbl_ready_size: "તૈયાર ફાઇલ સાઇઝ:",
+                btn_download: "ફોટો + સહી ડાઉનલોડ કરો (JPG)", guide_t: "ફોટો અને સહી કેવી રીતે જોડવી?", g1_t: "ઉપયોગ કરવાની સરળ રીત",
+                g1_p: "ઘણા સરકારી ફોર્મ અને રજિસ્ટ્રેશન પોર્ટલમાં ઉમેદવારનો ફોટો અને તેની નીચે સહી એક જ JPG માં અપલોડ કરવાનું કહેવામાં આવે છે. બંને પસંદ કરતા જ ૧ સેકન્ડમાં જોઈન્ટ ઈમેજ બની જશે.",
+                g2_t: "સુરક્ષા અને ક્વોલિટી", g2_p: "તમારો ફોટો કે સહી કોઈ સર્વર પર અપલોડ થતા નથી — બધું જ તમારા બ્રાઉઝરમાં જ બને છે.",
+                foot_about: "અમારા વિશે", foot_guides: "પરીક્ષા ગાઇડ્સ", foot_privacy: "પ્રાઇવસી પોલિસી", foot_terms: "નિયમો અને શરતો", foot_contact: "સંપર્ક કરો", foot_safe: "🔒 ૧૦૦% સેફ & પ્રાઇવેટ",
+                footer_sub: "ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી."
+            },
+            hi: {
+                nav_home: "होम पेज", tab_compressor: "MB से KB", tab_joiner: "Photo + Sign Joiner", tab_bg: "BG Cleaner", tab_sheet: "Print Sheet", tab_id: "ID Card Merger", tab_batch: "Batch ZIP",
+                hero_pill: "फोटो और हस्ताक्षर एक साथ जोड़ें", hero_title: "Photo + Signature Joint Maker", hero_sub: "पासपोर्ट फोटो और हस्ताक्षर को एक ही JPG में ऊपर-नीचे या अगल-बगल जोड़कर सटीक KB साइज़ में डाउनलोड करें।",
+                lbl_step1: "1. पासपोर्ट फोटो (Photo)", lbl_step2: "2. हस्ताक्षर (Signature)", lbl_none: "चयन नहीं हुआ", btn_upload_p: "फोटो चुनें", btn_upload_s: "हस्ताक्षर चुनें",
+                lbl_preview: "लाइव जॉइंट प्रीव्यू", lbl_layout: "लेआउट दिशा (Layout):", opt_vert: "⬇️ ऊपर-नीचे (Vertical)", opt_horiz: "➡️ अगल-बगल (Horizontal)",
+                lbl_dims: "पिक्सेल साइज़ (Dimensions in px):", lbl_border: "फोटो और हस्ताक्षर के बीच बॉर्डर लाइन रखें", lbl_kb: "अधिकतम साइज़ (Target Max KB):", lbl_ready_size: "तैयार फ़ाइल साइज़:",
+                btn_download: "फोटो + हस्ताक्षर डाउनलोड करें (JPG)", guide_t: "फोटो और हस्ताक्षर कैसे जोड़ें?", g1_t: "सरल तरीका",
+                g1_p: "कई परीक्षा और रजिस्ट्रेशन पोर्टल पर फोटो व हस्ताक्षर एक ही JPG में अपलोड करने होते हैं। दोनों चुनते ही 1 सेकंड में संयुक्त इमेज तैयार हो जाती है।",
+                g2_t: "सुरक्षा और क्वालिटी", g2_p: "आपकी फोटो या हस्ताक्षर किसी सर्वर पर नहीं भेजे जाते — सब कुछ आपके ब्राउज़र में ही बनता है।",
+                foot_about: "हमारे बारे में", foot_guides: "परीक्षा गाइड", foot_privacy: "प्राइवेसी पॉलिसी", foot_terms: "नियम और शर्तें", foot_contact: "संपर्क करें", foot_safe: "🔒 100% सुरक्षित और प्राइवेट",
+                footer_sub: "अस्वीकरण: FormPhoto.in एक स्वतंत्र छात्र सहायता उपकरण है और किसी भी सरकारी भर्ती बोर्ड से संबद्ध नहीं है।"
+            },
+            en: {
+                nav_home: "Home", tab_compressor: "MB to KB", tab_joiner: "Photo + Sign Joiner", tab_bg: "BG Cleaner", tab_sheet: "Print Sheet", tab_id: "ID Card Merger", tab_batch: "Batch ZIP",
+                hero_pill: "Merge Photo & Signature in One Image", hero_title: "Photo + Signature Joint Maker", hero_sub: "Combine candidate passport photo and signature vertically or side-by-side into one single JPG under exact KB limits.",
+                lbl_step1: "1. Passport Photo", lbl_step2: "2. Signature", lbl_none: "Not selected", btn_upload_p: "Choose Photo", btn_upload_s: "Choose Sign",
+                lbl_preview: "Live Joint Preview", lbl_layout: "Layout Direction:", opt_vert: "⬇️ Vertical (Top & Bottom)", opt_horiz: "➡️ Horizontal (Side-by-Side)",
+                lbl_dims: "Exact Dimensions (px):", lbl_border: "Add crisp divider border line", lbl_kb: "Target Max Size (KB):", lbl_ready_size: "Ready File Size:",
+                btn_download: "Download Joint Image (JPG)", guide_t: "How to Merge Photo and Signature?", g1_t: "Simple 1-Click Process",
+                g1_p: "Many registration and recruitment portals require candidate photo with signature attached below in one single JPG. Upload both to auto-fit and compress instantly.",
+                g2_t: "100% Local Privacy", g2_p: "Neither your photo nor your signature ever leaves your device. Processing happens inside your browser.",
+                foot_about: "About Us", foot_guides: "Exam Guides", foot_privacy: "Privacy Policy", foot_terms: "Terms of Service", foot_contact: "Contact Us", foot_safe: "🔒 100% Secure & Private",
+                footer_sub: "Disclaimer: FormPhoto.in is an independent student assistance tool and is not affiliated with any government board."
+            }
+        };
+
+        let currentLang = localStorage.getItem('formphoto_lang') || 'gu';
+        let photoState = { img: null, rot: 0 };
+        let signState = { img: null, rot: 0 };
+        let layout = 'vertical';
+        let finalBlobUrl = null;
+        window.finalBytes = 0;
+
+        const joinCanvas = document.getElementById('join-canvas');
+        const ctx = joinCanvas.getContext('2d');
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('formphoto_lang', lang);
+            ['gu', 'hi', 'en'].forEach(l => {
+                const b = document.getElementById('lang-' + l);
+                if (b) b.className = (l === lang) ? 'px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active' : 'px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900';
+            });
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (I18N[lang] && I18N[lang][k]) el.textContent = I18N[lang][k];
+            });
+        }
+
+        function loadImg(file, target, thumbId) {
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => {
+                target.img = img;
+                target.rot = 0;
+                const box = document.getElementById(thumbId);
+                box.innerHTML = '';
+                const th = document.createElement('img');
+                th.className = 'max-h-full max-w-full object-contain';
+                th.onload = () => URL.revokeObjectURL(url);
+                th.src = url;
+                box.appendChild(th);
+                renderJoined();
+            };
+            img.src = url;
+        }
+
+        document.getElementById('photo-input').addEventListener('change', e => loadImg(e.target.files[0], photoState, 'photo-thumb-box'));
+        document.getElementById('sign-input').addEventListener('change', e => loadImg(e.target.files[0], signState, 'sign-thumb-box'));
+
+        function rotateItem(which) {
+            const st = which === 'photo' ? photoState : signState;
+            if (!st.img) return;
+            st.rot = (st.rot + 90) % 360;
+            renderJoined();
+        }
+
+        function setLayout(l) {
+            layout = l;
+            document.getElementById('layout-vertical').className = l === 'vertical' ? 'clay-preset-btn active py-2 text-xs font-bold cursor-pointer text-center' : 'clay-preset-btn py-2 text-xs font-bold text-slate-700 cursor-pointer text-center';
+            document.getElementById('layout-horizontal').className = l === 'horizontal' ? 'clay-preset-btn active py-2 text-xs font-bold cursor-pointer text-center' : 'clay-preset-btn py-2 text-xs font-bold text-slate-700 cursor-pointer text-center';
+            if (l === 'horizontal' && parseInt(document.getElementById('out-w').value, 10) < parseInt(document.getElementById('out-h').value, 10)) {
+                applyDims(600, 260);
+            } else if (l === 'vertical' && parseInt(document.getElementById('out-w').value, 10) > parseInt(document.getElementById('out-h').value, 10)) {
+                applyDims(350, 550);
+            } else {
+                renderJoined();
+            }
+        }
+
+        function applyDims(w, h) {
+            document.getElementById('out-w').value = w;
+            document.getElementById('out-h').value = h;
+            renderJoined();
+        }
+
+        function setKb(kb) {
+            document.getElementById('target-kb').value = kb;
+            renderJoined();
+        }
+
+        ['out-w', 'out-h', 'target-kb', 'border-toggle'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => renderJoined());
+        });
+
+        function drawRotatedContain(targetCtx, item, rx, ry, rw, rh) {
+            if (!item.img) return;
+            const sw = item.img.naturalWidth || item.img.width;
+            const sh = item.img.naturalHeight || item.img.height;
+            const swapped = item.rot === 90 || item.rot === 270;
+            const dw = swapped ? sh : sw;
+            const dh = swapped ? sw : sh;
+            const pad = 6;
+            const availW = Math.max(10, rw - pad * 2);
+            const availH = Math.max(10, rh - pad * 2);
+            const scale = Math.min(availW / dw, availH / dh);
+
+            targetCtx.save();
+            targetCtx.translate(rx + rw / 2, ry + rh / 2);
+            if (item.rot) targetCtx.rotate((item.rot * Math.PI) / 180);
+            targetCtx.drawImage(item.img, (-sw * scale) / 2, (-sh * scale) / 2, sw * scale, sh * scale);
+            targetCtx.restore();
+        }
+
+        async function renderJoined() {
+            const w = Math.max(100, Math.min(2000, parseInt(document.getElementById('out-w').value, 10) || 350));
+            const h = Math.max(100, Math.min(2000, parseInt(document.getElementById('out-h').value, 10) || 550));
+            const borderOn = document.getElementById('border-toggle').checked;
+            joinCanvas.width = w;
+            joinCanvas.height = h;
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+
+            if (layout === 'vertical') {
+                const pH = Math.round(h * 0.72);
+                const sH = h - pH;
+                drawRotatedContain(ctx, photoState, 0, 0, w, pH);
+                drawRotatedContain(ctx, signState, 0, pH, w, sH);
+                if (borderOn) {
+                    ctx.strokeStyle = '#94a3b8';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(0, pH); ctx.lineTo(w, pH); ctx.stroke();
+                }
+            } else {
+                const pW = Math.round(w * 0.50);
+                const sW = w - pW;
+                drawRotatedContain(ctx, photoState, 0, 0, pW, h);
+                drawRotatedContain(ctx, signState, pW, 0, sW, h);
+                if (borderOn) {
+                    ctx.strokeStyle = '#94a3b8';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(pW, 0); ctx.lineTo(pW, h); ctx.stroke();
+                }
+            }
+
+            if (borderOn) {
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(1, 1, w - 2, h - 2);
+            }
+
+            if (!photoState.img && !signState.img) return;
+            const maxBytes = (parseInt(document.getElementById('target-kb').value, 10) || 50) * 1024;
+            let bestBlob = null;
+            let low = 0.05, high = 0.98;
+            for (let i = 0; i < 7; i++) {
+                const mid = (low + high) / 2;
+                const b = await new Promise(res => joinCanvas.toBlob(res, 'image/jpeg', mid));
+                if (b && b.size <= maxBytes) {
+                    bestBlob = b;
+                    low = mid;
+                } else {
+                    high = mid;
+                }
+            }
+            if (!bestBlob) {
+                bestBlob = await new Promise(res => joinCanvas.toBlob(res, 'image/jpeg', 0.05));
+            }
+            if (bestBlob) {
+                if (finalBlobUrl) URL.revokeObjectURL(finalBlobUrl);
+                finalBlobUrl = URL.createObjectURL(bestBlob);
+                window.finalBytes = bestBlob.size;
+                document.getElementById('final-kb-label').textContent = `${(bestBlob.size / 1024).toFixed(1)} KB (${w}×${h})`;
+                document.getElementById('out-status').textContent = 'Ready!';
+                document.getElementById('download-btn').disabled = false;
+            }
+        }
+
+        function downloadJoined() {
+            if (!finalBlobUrl) return;
+            const a = document.createElement('a');
+            a.href = finalBlobUrl;
+            a.download = 'photo-signature-joint.jpg';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            changeLanguage(currentLang);
+            renderJoined();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

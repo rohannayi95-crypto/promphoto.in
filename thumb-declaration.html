@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="gu" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-adsense-account" content="ca-pub-6281788125402302">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6281788125402302" crossorigin="anonymous"></script>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Left Thumb Impression & IBPS Handwritten Declaration Resizer | FormPhoto.in</title>
+    <meta name="description" content="Resize Left Thumb Impression (240x240 px, 20-50 KB) and IBPS/SBI Handwritten Declaration (800x400 px, 50-100 KB) with crisp ink cleaner and declaration text copy.">
+    <link rel="canonical" href="https://photoresizer-wine.vercel.app/thumb-declaration">
+    <meta property="og:title" content="Thumb Impression & Handwritten Declaration Tool | FormPhoto.in">
+    <meta property="og:description" content="Exact IBPS / SBI Left Thumb Impression & Handwritten Declaration resizer and ink cleaner.">
+    <meta property="og:url" content="https://photoresizer-wine.vercel.app/thumb-declaration">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="image-adjust.js"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; background-color: #edf2f9; color: #1e293b; }
+        .clay-surface { background: #ffffff; border-radius: 28px; box-shadow: 12px 16px 32px rgba(165, 180, 205, 0.35), -8px -8px 24px rgba(255, 255, 255, 0.95); border: 1px solid rgba(255, 255, 255, 0.85); }
+        .clay-pill { background: #f1f5fb; border-radius: 9999px; box-shadow: 4px 6px 12px rgba(165, 180, 205, 0.25), -3px -3px 8px rgba(255, 255, 255, 0.9); }
+        .clay-box { background: #ffffff; border-radius: 22px; box-shadow: 6px 8px 18px rgba(165, 180, 205, 0.24), -4px -4px 12px rgba(255, 255, 255, 0.95); border: 1px solid rgba(226, 232, 240, 0.85); }
+        .clay-btn-active { background: #ffffff; border-radius: 12px; color: #2563eb; font-weight: 800; box-shadow: 4px 5px 10px rgba(165, 180, 205, 0.35); }
+        .clay-icon-bubble { border-radius: 20px; box-shadow: 6px 8px 16px rgba(165, 180, 205, 0.28); }
+        .clay-dropzone { background: #f8fafc; border-radius: 24px; border: 2px dashed #cbd5e1; transition: all 0.2s ease; }
+        .clay-action-btn { background: linear-gradient(135deg, #0d9488, #0f766e); border-radius: 18px; color: #ffffff; box-shadow: 6px 8px 20px rgba(13, 148, 136, 0.32); transition: all 0.2s ease; }
+        .clay-preset-btn { background: #f1f5fb; border-radius: 12px; box-shadow: 3px 4px 8px rgba(165, 180, 205, 0.25); }
+        .clay-preset-btn:hover, .clay-preset-btn.active { background: #0d9488; color: #ffffff; }
+        html, body { overflow-x: hidden; max-width: 100vw; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#edf2f9] text-slate-800 antialiased selection:bg-teal-600 selection:text-white">
+
+    <header class="sticky top-0 z-40 px-2 sm:px-4 py-2 sm:py-3">
+        <div class="max-w-6xl mx-auto clay-surface px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+            <a href="index.html" class="flex items-center space-x-2 sm:space-x-3 group min-w-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 clay-icon-bubble bg-gradient-to-tr from-teal-600 to-emerald-600 text-white flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="fingerprint" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                </div>
+                <div class="truncate">
+                    <span class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900">FormPhoto<span class="text-blue-600">.in</span></span>
+                    <span class="hidden md:inline-block text-[10px] clay-pill px-2.5 py-0.5 font-bold ml-1.5 text-teal-700">Thumb & IBPS Declaration</span>
+                </div>
+            </a>
+            <div class="flex items-center space-x-1.5 sm:space-x-3 flex-shrink-0">
+                <div class="clay-pill p-1 sm:p-1.5 flex items-center text-[11px] sm:text-xs font-semibold">
+                    <button onclick="changeLanguage('gu')" id="lang-gu" class="px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active">ગુજરાતી</button>
+                    <button onclick="changeLanguage('hi')" id="lang-hi" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">हिन्दी</button>
+                    <button onclick="changeLanguage('en')" id="lang-en" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">English</button>
+                </div>
+                <a href="index.html" class="hidden sm:flex text-xs font-bold text-slate-700 hover:text-teal-600 clay-pill px-3.5 py-1.5 transition items-center gap-1.5">
+                    <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="nav_home">હોમ પેજ</span>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-2 px-1 sm:px-2 overflow-x-auto no-scrollbar">
+            <div class="flex space-x-2 py-1 text-xs min-w-max">
+                <a href="image-compressor.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🗜️ <span>MB to KB</span></a>
+                <a href="thumb-declaration.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold bg-teal-600 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap">👍 <span data-i18n="tab_thumb">Thumb & Declaration</span></a>
+                <a href="bank-photo.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🏦 <span>Bank / IBPS</span></a>
+                <a href="photo-sign-joiner.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🪪 <span>Photo + Sign</span></a>
+                <a href="ssc-signature.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">✒️ <span>SSC Sign</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-3 sm:px-4 py-6 sm:py-8 flex-grow w-full space-y-8">
+        <div class="text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-1.5 clay-pill bg-white px-3.5 py-1 text-xs font-bold text-teal-700 mb-2">
+                <span>👍</span> <span data-i18n="hero_pill">IBPS / SBI ડાબા હાથનો અંગૂઠો & હસ્તલિખિત ડિક્લેરેશન</span>
+            </div>
+            <h1 class="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-i18n="hero_title">Thumb Impression & Handwritten Declaration Tool</h1>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 font-medium" data-i18n="hero_sub">બેંક (IBPS, SBI, RRB) અને સરકારી ફોર્મ માટે Left Thumb (240×240 px, 20–50 KB) અને Handwritten Declaration (800×400 px, 50–100 KB) તૈયાર કરો.</p>
+        </div>
+
+        <div class="clay-surface p-4 sm:p-7 space-y-6">
+            <div class="grid grid-cols-2 gap-2 max-w-md mx-auto">
+                <button type="button" id="mode-thumb" onclick="setMode('thumb')" class="clay-preset-btn active py-2.5 px-3 text-xs sm:text-sm font-extrabold cursor-pointer" data-i18n="m_thumb">👍 Thumb (240×240 px)</button>
+                <button type="button" id="mode-decl" onclick="setMode('decl')" class="clay-preset-btn py-2.5 px-3 text-xs sm:text-sm font-extrabold text-slate-700 cursor-pointer" data-i18n="m_decl">📝 Declaration (800×400 px)</button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-6 space-y-4">
+                    <input type="file" id="td-input" accept="image/*" class="hidden">
+                    <div id="td-drop" onclick="document.getElementById('td-input').click()" class="clay-dropzone p-6 text-center cursor-pointer space-y-2">
+                        <div class="w-12 h-12 clay-icon-bubble bg-teal-50 text-teal-600 flex items-center justify-center mx-auto">
+                            <i data-lucide="upload" class="w-6 h-6"></i>
+                        </div>
+                        <p class="text-sm font-extrabold text-slate-800" data-i18n="drop_t">અંગૂઠાની છાપ કે લખેલ ડિક્લેરેશન પસંદ કરો</p>
+                        <p class="text-[11px] text-slate-500" data-i18n="drop_s">સફેદ કોરા કાગળ પર ભૂરી/કાળી શાહી વાપરો</p>
+                    </div>
+
+                    <div id="td-preview-box" class="hidden clay-box p-3 bg-slate-50 space-y-2">
+                        <div class="flex justify-between text-xs font-bold text-slate-700">
+                            <span id="td-spec-badge" class="text-teal-700">240 × 240 px</span>
+                            <span id="td-kb-badge" class="font-extrabold text-slate-900">0 KB</span>
+                        </div>
+                        <div class="bg-white rounded-xl border border-slate-200 p-3 flex justify-center">
+                            <canvas id="td-canvas" class="max-w-full max-h-[260px] border border-slate-200 rounded"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="clay-box p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-xs font-extrabold text-slate-800 block" data-i18n="lbl_clean">સફેદ પેપર & શાહી ક્લીનર (Crisp Ink Boost)</span>
+                                <span class="text-[11px] text-slate-500" data-i18n="lbl_clean_s">પેપરનો ઝાંખો પડછાયો દૂર કરી શાહી ઘાટ્ટી બનાવશે</span>
+                            </div>
+                            <input type="checkbox" id="ink-clean-toggle" checked class="w-5 h-5 accent-teal-600 cursor-pointer">
+                        </div>
+                        <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+                            <label for="td-kb" class="text-xs font-extrabold text-slate-800" data-i18n="lbl_kb">મહત્તમ સાઇઝ (Max KB):</label>
+                            <input type="number" id="td-kb" value="40" min="10" max="200" class="w-20 p-1 text-center border-2 border-teal-500 rounded-xl font-black text-slate-900 bg-teal-50/40">
+                        </div>
+                    </div>
+
+                    <div id="decl-template-box" class="clay-box p-4 space-y-2 bg-teal-50/40">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-extrabold text-teal-900" data-i18n="lbl_tmpl">IBPS / SBI સત્તાવાર લખાણ (વાંચીને સફેદ કાગળ પર લખો):</span>
+                            <button type="button" onclick="copyDeclText()" id="copy-decl-btn" class="px-2.5 py-1 rounded-lg bg-teal-600 text-white text-[11px] font-bold cursor-pointer">Copy</button>
+                        </div>
+                        <p id="decl-text" class="text-xs font-semibold text-slate-700 bg-white p-2.5 rounded-xl border border-teal-100 leading-relaxed">
+                            "I, _______ (Name of the candidate), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required."
+                        </p>
+                    </div>
+
+                    <button id="td-dl-btn" disabled onclick="downloadTd()" class="w-full clay-action-btn py-3.5 px-6 text-sm font-extrabold flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer">
+                        <i data-lucide="download" class="w-5 h-5"></i>
+                        <span data-i18n="btn_dl">તૈયાર JPG ડાઉનલોડ કરો</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-14 pb-8 text-slate-500 text-xs px-2 sm:px-4">
+        <div class="max-w-6xl mx-auto clay-surface px-4 sm:px-6 py-5 sm:py-6 flex flex-col gap-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                <span class="font-extrabold text-slate-900 text-sm">FormPhoto.in • Thumb & IBPS Declaration</span>
+                <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 font-semibold text-slate-600 text-xs">
+                    <a href="about.html" class="hover:text-blue-600 transition" data-i18n="foot_about">About Us</a><span>•</span>
+                    <a href="exam-photo-guides.html" class="hover:text-blue-600 transition" data-i18n="foot_guides">Exam Guides</a><span>•</span>
+                    <a href="privacy.html" class="hover:text-blue-600 transition" data-i18n="foot_privacy">Privacy Policy</a><span>•</span>
+                    <a href="terms.html" class="hover:text-blue-600 transition" data-i18n="foot_terms">Terms of Service</a><span>•</span>
+                    <a href="contact.html" class="hover:text-blue-600 transition" data-i18n="foot_contact">Contact Us</a>
+                </div>
+                <span class="text-emerald-600 font-bold text-xs" data-i18n="foot_safe">🔒 ૧૦૦% સેફ & પ્રાઇવેટ</span>
+            </div>
+            <div class="pt-3 border-t border-slate-200/60 text-center">
+                <p class="text-[11px] text-slate-500" data-i18n="footer_sub">ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const I18N = {
+            gu: {
+                nav_home: "હોમ પેજ", tab_thumb: "Thumb & Declaration", hero_pill: "IBPS / SBI ડાબા હાથનો અંગૂઠો & હસ્તલિખિત ડિક્લેરેશન",
+                hero_title: "Thumb Impression & Handwritten Declaration Tool", hero_sub: "બેંક (IBPS, SBI, RRB) ફોર્મ માટે Left Thumb (240×240 px, 20–50 KB) અને Handwritten Declaration (800×400 px, 50–100 KB) બનાવો.",
+                m_thumb: "👍 Thumb (240×240 px)", m_decl: "📝 Declaration (800×400 px)", drop_t: "અંગૂઠાની છાપ કે લખેલ ડિક્લેરેશન પસંદ કરો",
+                drop_s: "સફેદ કોરા કાગળ પર ભૂરી/કાળી શાહી વાપરો", lbl_clean: "સફેદ પેપર & શાહી ક્લીનર (Crisp Ink Boost)",
+                lbl_clean_s: "પેપરનો ઝાંખો પડછાયો દૂર કરી શાહી ઘાટ્ટી બનાવશે", lbl_kb: "મહત્તમ સાઇઝ (Max KB):",
+                lbl_tmpl: "IBPS / SBI સત્તાવાર લખાણ (સફેદ કાગળ પર લખો):", btn_dl: "તૈયાર JPG ડાઉનલોડ કરો",
+                foot_about: "અમારા વિશે", foot_guides: "પરીક્ષા ગાઇડ્સ", foot_privacy: "પ્રાઇવસી પોલિસી", foot_terms: "નિયમો અને શરતો", foot_contact: "સંપર્ક કરો", foot_safe: "🔒 ૧૦૦% સેફ & પ્રાઇવેટ",
+                footer_sub: "ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી."
+            },
+            hi: {
+                nav_home: "होम पेज", tab_thumb: "Thumb & Declaration", hero_pill: "IBPS / SBI अंगूठे का निशान व हस्तलिखित घोषणा",
+                hero_title: "Thumb Impression & Handwritten Declaration Tool", hero_sub: "बैंक (IBPS, SBI) फॉर्म हेतु बाएं अंगूठे का निशान (240×240 px, 20–50 KB) व घोषणा पत्र (800×400 px, 50–100 KB) तैयार करें।",
+                m_thumb: "👍 Thumb (240×240 px)", m_decl: "📝 Declaration (800×400 px)", drop_t: "अंगूठे का निशान या घोषणा पत्र चुनें",
+                drop_s: "सादे सफ़ेद कागज़ पर काली/नीली स्याही का प्रयोग करें", lbl_clean: "सफ़ेद पेपर और स्याही क्लीनर",
+                lbl_clean_s: "कागज की परछाई हटाकर लिखावट साफ़ करता है", lbl_kb: "अधिकतम साइज़ (Max KB):",
+                lbl_tmpl: "IBPS / SBI आधिकारिक वाक्य (सादे कागज़ पर लिखें):", btn_dl: "तैयार JPG डाउनलोड करें",
+                foot_about: "हमारे बारे में", foot_guides: "परीक्षा गाइड", foot_privacy: "प्राइवेसी पॉलिसी", foot_terms: "नियम और शर्तें", foot_contact: "संपर्क करें", foot_safe: "🔒 100% सुरक्षित और प्राइवेट",
+                footer_sub: "अस्वीकरण: FormPhoto.in एक स्वतंत्र छात्र सहायता उपकरण है और किसी भी सरकारी भर्ती बोर्ड से संबद्ध नहीं है।"
+            },
+            en: {
+                nav_home: "Home", tab_thumb: "Thumb & Declaration", hero_pill: "IBPS / SBI Left Thumb & Handwritten Declaration",
+                hero_title: "Thumb Impression & Handwritten Declaration Tool", hero_sub: "Resize Left Thumb Impression (240×240 px, 20–50 KB) and IBPS Handwritten Declaration (800×400 px, 50–100 KB) cleanly.",
+                m_thumb: "👍 Thumb (240×240 px)", m_decl: "📝 Declaration (800×400 px)", drop_t: "Select Thumb Print or Declaration Photo",
+                drop_s: "Write/stamp on clean white paper with blue or black ink", lbl_clean: "White Paper & Ink Enhancer",
+                lbl_clean_s: "Whitens paper shadow while keeping ink crisp", lbl_kb: "Target Max Size (KB):",
+                lbl_tmpl: "Official IBPS / SBI Text to Handwrite on White Paper:", btn_dl: "Download Ready JPG",
+                foot_about: "About Us", foot_guides: "Exam Guides", foot_privacy: "Privacy Policy", foot_terms: "Terms of Service", foot_contact: "Contact Us", foot_safe: "🔒 100% Secure & Private",
+                footer_sub: "Disclaimer: FormPhoto.in is an independent student assistance tool and is not affiliated with any government board."
+            }
+        };
+
+        let currentLang = localStorage.getItem('formphoto_lang') || 'gu';
+        let mode = 'thumb';
+        let currentImg = null;
+        let finalBlobUrl = null;
+        window.finalBytes = 0;
+
+        const tdCanvas = document.getElementById('td-canvas');
+        const tdCtx = tdCanvas.getContext('2d', { willReadFrequently: true });
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('formphoto_lang', lang);
+            ['gu', 'hi', 'en'].forEach(l => {
+                const b = document.getElementById('lang-' + l);
+                if (b) b.className = (l === lang) ? 'px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active' : 'px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900';
+            });
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (I18N[lang] && I18N[lang][k]) el.textContent = I18N[lang][k];
+            });
+            if (window.FormPhotoAdjust) FormPhotoAdjust.updateLang();
+        }
+
+        function setMode(m) {
+            mode = m;
+            document.getElementById('mode-thumb').className = m === 'thumb' ? 'clay-preset-btn active py-2.5 px-3 text-xs sm:text-sm font-extrabold cursor-pointer' : 'clay-preset-btn py-2.5 px-3 text-xs sm:text-sm font-extrabold text-slate-700 cursor-pointer';
+            document.getElementById('mode-decl').className = m === 'decl' ? 'clay-preset-btn active py-2.5 px-3 text-xs sm:text-sm font-extrabold cursor-pointer' : 'clay-preset-btn py-2.5 px-3 text-xs sm:text-sm font-extrabold text-slate-700 cursor-pointer';
+            document.getElementById('td-kb').value = m === 'thumb' ? 40 : 85;
+            document.getElementById('td-spec-badge').textContent = m === 'thumb' ? '240 × 240 px' : '800 × 400 px';
+            if (currentImg) renderTd();
+        }
+
+        function copyDeclText() {
+            const txt = document.getElementById('decl-text').textContent.trim();
+            if (navigator.clipboard) navigator.clipboard.writeText(txt);
+            const btn = document.getElementById('copy-decl-btn');
+            btn.textContent = 'Copied ✓';
+            setTimeout(() => btn.textContent = 'Copy', 1500);
+        }
+
+        document.getElementById('td-input').addEventListener('change', e => {
+            const f = e.target.files[0];
+            if (!f) return;
+            const u = URL.createObjectURL(f);
+            const img = new Image();
+            img.onload = () => {
+                URL.revokeObjectURL(u);
+                currentImg = window.FormPhotoAdjust ? FormPhotoAdjust.setSource(img, (t) => { currentImg = t; renderTd(); }) : img;
+                document.getElementById('td-drop').classList.add('hidden');
+                document.getElementById('td-preview-box').classList.remove('hidden');
+                renderTd();
+            };
+            img.src = u;
+        });
+
+        ['ink-clean-toggle', 'td-kb'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => { if (currentImg) renderTd(); });
+        });
+
+        async function renderTd() {
+            if (!currentImg) return;
+            const w = mode === 'thumb' ? 240 : 800;
+            const h = mode === 'thumb' ? 240 : 400;
+            tdCanvas.width = w;
+            tdCanvas.height = h;
+            tdCtx.fillStyle = '#ffffff';
+            tdCtx.fillRect(0, 0, w, h);
+
+            const sw = currentImg.naturalWidth || currentImg.width;
+            const sh = currentImg.naturalHeight || currentImg.height;
+            const scale = Math.min(w / sw, h / sh);
+            const dw = sw * scale, dh = sh * scale;
+            tdCtx.drawImage(currentImg, (w - dw) / 2, (h - dh) / 2, dw, dh);
+
+            if (document.getElementById('ink-clean-toggle').checked) {
+                const imgData = tdCtx.getImageData(0, 0, w, h);
+                const d = imgData.data;
+                for (let i = 0; i < d.length; i += 4) {
+                    const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+                    if (lum > 180) {
+                        d[i] = 255; d[i + 1] = 255; d[i + 2] = 255;
+                    } else {
+                        d[i] = Math.max(0, Math.round(d[i] * 0.85));
+                        d[i + 1] = Math.max(0, Math.round(d[i + 1] * 0.85));
+                        d[i + 2] = Math.max(0, Math.round(d[i + 2] * 0.88));
+                    }
+                }
+                tdCtx.putImageData(imgData, 0, 0);
+            }
+
+            const maxBytes = (parseInt(document.getElementById('td-kb').value, 10) || 40) * 1024;
+            let best = null, low = 0.08, high = 0.98;
+            for (let s = 0; s < 6; s++) {
+                const mid = (low + high) / 2;
+                const b = await new Promise(r => tdCanvas.toBlob(r, 'image/jpeg', mid));
+                if (b && b.size <= maxBytes) { best = b; low = mid; }
+                else { high = mid; }
+            }
+            if (!best) best = await new Promise(r => tdCanvas.toBlob(r, 'image/jpeg', 0.08));
+            if (best) {
+                if (finalBlobUrl) URL.revokeObjectURL(finalBlobUrl);
+                finalBlobUrl = URL.createObjectURL(best);
+                window.finalBytes = best.size;
+                document.getElementById('td-kb-badge').textContent = `${(best.size / 1024).toFixed(1)} KB`;
+                document.getElementById('td-dl-btn').disabled = false;
+            }
+        }
+
+        function downloadTd() {
+            if (!finalBlobUrl) return;
+            const a = document.createElement('a');
+            a.href = finalBlobUrl;
+            a.download = mode === 'thumb' ? 'left-thumb-240x240.jpg' : 'ibps-declaration-800x400.jpg';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            changeLanguage(currentLang);
+            if (window.FormPhotoAdjust) {
+                FormPhotoAdjust.init({
+                    anchorEl: document.getElementById('td-drop'),
+                    showToneControls: true,
+                    fileInputSelector: '#td-input',
+                    onChange: (t) => { currentImg = t; renderTd(); }
+                });
+            }
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

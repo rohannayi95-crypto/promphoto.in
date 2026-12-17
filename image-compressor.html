@@ -40,6 +40,8 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="pica.min.js"></script>
     <script src="mozjpeg-encoder.js"></script>
+    <script src="zip-pdf-utils.js"></script>
+    <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <script src="image-adjust.js"></script>
     <style>
@@ -406,6 +408,34 @@
                             </div>
                         </div>
 
+                        <!-- Format Converter & DPI Metadata Card -->
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+                                    <i data-lucide="file-type" class="w-4 h-4 text-blue-600"></i>
+                                    <span data-i18n="lbl_format_title">ફોર્મેટ અને DPI (Format & Print DPI):</span>
+                                </span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div>
+                                    <span class="block text-[11px] font-bold text-slate-600 mb-1" data-i18n="lbl_out_fmt">આઉટપુટ ફોર્મેટ (Output Format):</span>
+                                    <div class="grid grid-cols-3 gap-1.5">
+                                        <button type="button" id="fmt-jpeg" onclick="setOutputFormat('jpeg')" class="clay-preset-btn active text-xs font-bold py-1.5 text-center cursor-pointer">JPG</button>
+                                        <button type="button" id="fmt-png" onclick="setOutputFormat('png')" class="clay-preset-btn text-xs font-bold py-1.5 text-slate-700 text-center cursor-pointer">PNG</button>
+                                        <button type="button" id="fmt-webp" onclick="setOutputFormat('webp')" class="clay-preset-btn text-xs font-bold py-1.5 text-slate-700 text-center cursor-pointer">WEBP</button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="dpi-select" class="block text-[11px] font-bold text-slate-600 mb-1" data-i18n="lbl_dpi">પ્રિન્ટ DPI (JPG Metadata):</label>
+                                    <select id="dpi-select" class="w-full p-1.5 border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-800 text-xs focus:outline-blue-600 cursor-pointer">
+                                        <option value="0">Default (Standard)</option>
+                                        <option value="200">200 DPI (Govt Portal)</option>
+                                        <option value="300">300 DPI (Print / Passport)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
                         <!-- Anti-Blur Sharpness Notice -->
                         <div class="p-3.5 rounded-2xl bg-blue-50/80 border border-blue-200/80 flex items-center gap-2.5 text-xs">
                             <i data-lucide="sparkles" class="w-4 h-4 text-blue-600 flex-shrink-0"></i>
@@ -571,6 +601,9 @@
                 lbl_height: "ઊંચાઈ (Height px):",
                 lbl_aspect_ratio: "એસ્પેક્ટ રેશિયો જાળવી રાખો (Lock Aspect Ratio)",
                 btn_reset_dims: "મૂળ માપ રાખો",
+                lbl_format_title: "ફોર્મેટ અને DPI (Format & Print DPI):",
+                lbl_out_fmt: "આઉટપુટ ફોર્મેટ (Output Format):",
+                lbl_dpi: "પ્રિન્ટ DPI (JPG Metadata):",
                 badge_dims_unchanged: "✓ રિઝોલ્યુશન યથાવત (100% Original Dimensions)",
                 lbl_sharp_title: "Studio-Grade શાર્પનિંગ ફિલ્ટર સક્રિય છે",
                 lbl_sharp_desc: "MB માંથી KB કરતી વખતે આંખો, ચહેરો અને ઝીણી ડિટેઇલ્સ બિલકુલ બ્લર નહીં થાય.",
@@ -629,6 +662,9 @@
                 lbl_height: "ऊँचाई (Height px):",
                 lbl_aspect_ratio: "पहलू अनुपात बनाए रखें (Lock Aspect Ratio)",
                 btn_reset_dims: "मूल माप रखें",
+                lbl_format_title: "फॉर्मेट और DPI (Format & Print DPI):",
+                lbl_out_fmt: "आउटपुट फॉर्मेट (Output Format):",
+                lbl_dpi: "प्रिंट DPI (JPG Metadata):",
                 badge_dims_unchanged: "✓ रेजोल्यूशन अपरिवर्तित (100% Original Dimensions)",
                 lbl_sharp_title: "Studio-Grade शार्पनिंग फिल्टर सक्रिय है",
                 lbl_sharp_desc: "MB से KB करते समय आँखें, चेहरा और बारीक विवरण बिल्कुल धुंधले नहीं होंगे।",
@@ -687,6 +723,9 @@
                 lbl_height: "Height (px):",
                 lbl_aspect_ratio: "Lock Aspect Ratio",
                 btn_reset_dims: "Reset to Original",
+                lbl_format_title: "Format Converter & Print DPI:",
+                lbl_out_fmt: "Output Format:",
+                lbl_dpi: "Print DPI (JPG Metadata):",
                 badge_dims_unchanged: "✓ Dimensions Unchanged (100% Original)",
                 lbl_sharp_title: "Studio-Grade Sharpening Filter Active",
                 lbl_sharp_desc: "Keeps eyes, facial details, and edges sharp even when drastically reducing MB to KB.",
@@ -715,6 +754,8 @@
         };
 
         let currentLang = 'gu';
+        let outputFormat = 'jpeg';
+        let targetDpi = 0;
         let currentImage = null;
         let originalFile = null;
         let originalWidth = 0;
@@ -754,6 +795,7 @@
         const customH = document.getElementById('custom-h');
         const aspectRatioToggle = document.getElementById('aspect-ratio-toggle');
         const allowResizeToggle = document.getElementById('allow-resize-toggle');
+        const dpiSelect = document.getElementById('dpi-select');
         const dimsBadgeContainer = document.getElementById('dims-badge-container');
         const dimsBadgePill = document.getElementById('dims-badge-pill');
         const dimsBadgeIcon = document.getElementById('dims-badge-icon');
@@ -768,6 +810,37 @@
                 queueCompression();
             });
         }
+        if (dpiSelect) {
+            dpiSelect.addEventListener('change', () => {
+                targetDpi = parseInt(dpiSelect.value, 10) || 0;
+                queueCompression();
+            });
+        }
+        window.setOutputFormat = function (fmt) {
+            outputFormat = (fmt === 'png' || fmt === 'webp') ? fmt : 'jpeg';
+            ['jpeg', 'png', 'webp'].forEach(f => {
+                const btn = document.getElementById('fmt-' + f);
+                if (!btn) return;
+                btn.className = (f === outputFormat)
+                    ? 'clay-preset-btn active text-xs font-bold py-1.5 text-center cursor-pointer'
+                    : 'clay-preset-btn text-xs font-bold py-1.5 text-slate-700 text-center cursor-pointer';
+            });
+            if (dpiSelect) {
+                dpiSelect.disabled = (outputFormat !== 'jpeg');
+                dpiSelect.classList.toggle('opacity-50', outputFormat !== 'jpeg');
+            }
+            const dlSpan = downloadBtn ? downloadBtn.querySelector('[data-i18n="btn_download"]') : null;
+            if (dlSpan && I18N[currentLang]) {
+                const extLabel = outputFormat === 'jpeg' ? 'JPG' : outputFormat.toUpperCase();
+                dlSpan.textContent = I18N[currentLang].btn_download.replace('(JPG)', `(${extLabel})`);
+            }
+            if (currentImage) queueCompression();
+        };
+        window.setTargetDpi = function (dpi) {
+            targetDpi = parseInt(dpi, 10) || 0;
+            if (dpiSelect) dpiSelect.value = String(targetDpi);
+            if (currentImage) queueCompression();
+        };
 
         // Language Handling
         function changeLanguage(lang) {
@@ -912,6 +985,7 @@
 
         function updateActivePresetButton(kb) {
             document.querySelectorAll('.clay-preset-btn').forEach(btn => {
+                if (btn.id && btn.id.startsWith('fmt-')) return;
                 if (parseInt(btn.textContent) === kb) {
                     btn.classList.add('active');
                 } else {
@@ -1016,7 +1090,17 @@
             } catch(e) {}
         }
 
+        let _lastDrawnSrc = null;
+        let _lastDrawnDims = '';
+
         function drawImageToCanvas(targetW, targetH) {
+            const key = `${targetW}x${targetH}`;
+            if (_lastDrawnSrc === currentImage && _lastDrawnDims === key && canvas.width === targetW && canvas.height === targetH) {
+                return;
+            }
+            _lastDrawnSrc = currentImage;
+            _lastDrawnDims = key;
+
             canvas.width = targetW;
             canvas.height = targetH;
             ctx.imageSmoothingEnabled = true;
@@ -1065,8 +1149,9 @@
         }
 
         async function encodeJpeg(q, forceMoz = false) {
-            // Fast native C++ Canvas toBlob for search steps; MozJPEG only when small/needed for deep compression
-            if (forceMoz && typeof encodeMozJPEG === 'function' && canvas.width * canvas.height <= 2500000) {
+            const mime = (outputFormat === 'png') ? 'image/png' : (outputFormat === 'webp' ? 'image/webp' : 'image/jpeg');
+            // Fast native C++ Canvas toBlob for search steps; MozJPEG only for JPEG when small/needed
+            if (mime === 'image/jpeg' && forceMoz && typeof encodeMozJPEG === 'function' && canvas.width * canvas.height <= 2500000) {
                 try {
                     const imgData = getCachedCanvasImageData();
                     const mozQ = Math.max(1, Math.min(100, Math.round(q * 100)));
@@ -1077,16 +1162,18 @@
                 }
             }
 
-            // Native browser C++ Canvas toBlob (handles 10-25 MB ultra-fast without freeze)
+            // Native browser C++ Canvas toBlob (handles JPEG, WEBP, PNG ultra-fast without freeze)
             return new Promise(resolve => {
-                canvas.toBlob(blob => {
+                const cb = blob => {
                     if (!blob) {
-                        const u = canvas.toDataURL('image/jpeg', q);
+                        const u = canvas.toDataURL(mime, mime === 'image/png' ? undefined : q);
                         resolve({ bytes: getExactBytes(u), url: u, blob: null });
                         return;
                     }
                     resolve({ bytes: blob.size, url: null, blob: blob });
-                }, 'image/jpeg', q);
+                };
+                if (mime === 'image/png') canvas.toBlob(cb, mime);
+                else canvas.toBlob(cb, mime, q);
             });
         }
 
@@ -1123,13 +1210,34 @@
                 let minRes = await encodeJpeg(0.01, false);
                 let useMoz = false;
                 // If native toBlob cannot hit target on <=2.5MP, use MozJPEG (much smaller floor!)
-                if (minRes.bytes > targetBytes && typeof encodeMozJPEG === 'function' && reqW * reqH <= 2500000) {
+                if (outputFormat === 'jpeg' && minRes.bytes > targetBytes && typeof encodeMozJPEG === 'function' && reqW * reqH <= 2500000) {
                     useMoz = true;
                     minRes = await encodeJpeg(0.01, true);
                 }
                 minPossibleBytes = minRes.bytes;
 
-                if (minPossibleBytes <= targetBytes) {
+                if (outputFormat === 'png') {
+                    // PNG is lossless; only downscale if allowResize is ON and exceeds target
+                    bestResult = minRes;
+                    bestQuality = 1.0;
+                    targetReached = minRes.bytes <= targetBytes;
+                    if (!targetReached && allowResize) {
+                        const scaleCandidates = [0.90, 0.80, 0.70, 0.60, 0.50, 0.40, 0.30, 0.20, 0.15];
+                        for (let s of scaleCandidates) {
+                            const curW = Math.max(30, Math.round(reqW * s));
+                            const curH = Math.max(30, Math.round(reqH * s));
+                            drawImageToCanvas(curW, curH);
+                            const pRes = await encodeJpeg(1.0, false);
+                            if (pRes.bytes <= targetBytes) {
+                                finalW = curW;
+                                finalH = curH;
+                                targetReached = true;
+                                bestResult = pRes;
+                                break;
+                            }
+                        }
+                    }
+                } else if (minPossibleBytes <= targetBytes) {
                     // Target IS reachable at these dimensions!
                     targetReached = true;
                     bestResult = minRes;
@@ -1137,7 +1245,7 @@
 
                     let low = 0.01;
                     let high = 1.00;
-                    const maxSteps = (reqW * reqH > 4000000) ? 5 : (useMoz ? 6 : 7);
+                    const maxSteps = (reqW * reqH > 16000000) ? 4 : ((reqW * reqH > 4000000) ? 5 : (useMoz ? 6 : 7));
 
                     for (let step = 0; step < maxSteps; step++) {
                         const mid = Math.round(((low + high) / 2) * 100) / 100;
@@ -1202,10 +1310,17 @@
                     }
                 }
 
+                if (outputFormat === 'jpeg' && targetDpi > 0 && window.FormPhotoUtils) {
+                    bestResult = await FormPhotoUtils.applyDpiToResult(bestResult, targetDpi);
+                }
+
+                if (finalBlobUrl) {
+                    URL.revokeObjectURL(finalBlobUrl);
+                    finalBlobUrl = null;
+                }
                 if (bestResult.url) {
                     finalDataUrl = bestResult.url;
                 } else if (bestResult.blob) {
-                    if (finalBlobUrl) URL.revokeObjectURL(finalBlobUrl);
                     finalBlobUrl = URL.createObjectURL(bestResult.blob);
                     finalDataUrl = finalBlobUrl;
                 }
@@ -1322,8 +1437,9 @@
 
         function downloadCompressed() {
             if (!finalBlobUrl && !finalDataUrl) return;
+            const ext = outputFormat === 'png' ? 'png' : (outputFormat === 'webp' ? 'webp' : 'jpg');
             const a = document.createElement('a');
-            a.download = "compressed-photo.jpg";
+            a.download = `compressed-photo.${ext}`;
             a.href = finalBlobUrl || finalDataUrl;
             document.body.appendChild(a);
             a.click();

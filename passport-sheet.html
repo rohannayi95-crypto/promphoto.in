@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="gu" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-adsense-account" content="ca-pub-6281788125402302">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6281788125402302" crossorigin="anonymous"></script>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>A4 & 4x6 Passport Photo Print Sheet Maker (300 DPI JPG & PDF) | FormPhoto.in</title>
+    <meta name="description" content="Arrange 6, 8, 12, or 16 passport size photos on an A4 or 4x6 printable photo paper sheet at 300 DPI JPG or PDF cleanly in your browser.">
+    <link rel="canonical" href="https://photoresizer-wine.vercel.app/passport-sheet">
+    <meta property="og:title" content="A4 & 4x6 Passport Photo Sheet Maker | FormPhoto.in">
+    <meta property="og:description" content="Create ready-to-print A4 or 4x6 passport photo sheets with cut lines locally in browser.">
+    <meta property="og:url" content="https://photoresizer-wine.vercel.app/passport-sheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="zip-pdf-utils.js"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; background-color: #edf2f9; color: #1e293b; }
+        .clay-surface { background: #ffffff; border-radius: 28px; box-shadow: 12px 16px 32px rgba(165, 180, 205, 0.35), -8px -8px 24px rgba(255, 255, 255, 0.95); border: 1px solid rgba(255, 255, 255, 0.85); }
+        .clay-pill { background: #f1f5fb; border-radius: 9999px; box-shadow: 4px 6px 12px rgba(165, 180, 205, 0.25), -3px -3px 8px rgba(255, 255, 255, 0.9); }
+        .clay-box { background: #ffffff; border-radius: 22px; box-shadow: 6px 8px 18px rgba(165, 180, 205, 0.24), -4px -4px 12px rgba(255, 255, 255, 0.95); border: 1px solid rgba(226, 232, 240, 0.85); }
+        .clay-btn-active { background: #ffffff; border-radius: 12px; color: #2563eb; font-weight: 800; box-shadow: 4px 5px 10px rgba(165, 180, 205, 0.35); }
+        .clay-icon-bubble { border-radius: 20px; box-shadow: 6px 8px 16px rgba(165, 180, 205, 0.28); }
+        .clay-dropzone { background: #f8fafc; border-radius: 24px; border: 2px dashed #cbd5e1; transition: all 0.2s ease; }
+        .clay-action-btn { background: linear-gradient(135deg, #0284c7, #0369a1); border-radius: 18px; color: #ffffff; box-shadow: 6px 8px 20px rgba(2, 132, 199, 0.32); transition: all 0.2s ease; }
+        .clay-preset-btn { background: #f1f5fb; border-radius: 12px; box-shadow: 3px 4px 8px rgba(165, 180, 205, 0.25); }
+        .clay-preset-btn:hover, .clay-preset-btn.active { background: #0284c7; color: #ffffff; }
+        html, body { overflow-x: hidden; max-width: 100vw; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#edf2f9] text-slate-800 antialiased selection:bg-sky-600 selection:text-white">
+
+    <header class="sticky top-0 z-40 px-2 sm:px-4 py-2 sm:py-3">
+        <div class="max-w-6xl mx-auto clay-surface px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+            <a href="index.html" class="flex items-center space-x-2 sm:space-x-3 group min-w-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 clay-icon-bubble bg-gradient-to-tr from-sky-600 to-cyan-600 text-white flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="printer" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                </div>
+                <div class="truncate">
+                    <span class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900">FormPhoto<span class="text-blue-600">.in</span></span>
+                    <span class="hidden md:inline-block text-[10px] clay-pill px-2.5 py-0.5 font-bold ml-1.5 text-sky-700">Print Sheet</span>
+                </div>
+            </a>
+            <div class="flex items-center space-x-1.5 sm:space-x-3 flex-shrink-0">
+                <div class="clay-pill p-1 sm:p-1.5 flex items-center text-[11px] sm:text-xs font-semibold">
+                    <button onclick="changeLanguage('gu')" id="lang-gu" class="px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active">ગુજરાતી</button>
+                    <button onclick="changeLanguage('hi')" id="lang-hi" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">हिन्दी</button>
+                    <button onclick="changeLanguage('en')" id="lang-en" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">English</button>
+                </div>
+                <a href="index.html" class="hidden sm:flex text-xs font-bold text-slate-700 hover:text-sky-600 clay-pill px-3.5 py-1.5 transition items-center gap-1.5">
+                    <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="nav_home">હોમ પેજ</span>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-2 px-1 sm:px-2 overflow-x-auto no-scrollbar">
+            <div class="flex space-x-2 py-1 text-xs min-w-max">
+                <a href="image-compressor.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🗜️ <span>MB to KB</span></a>
+                <a href="passport-sheet.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold bg-sky-600 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap">🖨️ <span data-i18n="tab_sheet">Print Sheet</span></a>
+                <a href="passport-bg-cleaner.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">✨ <span>BG Cleaner</span></a>
+                <a href="photo-sign-joiner.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🪪 <span>Photo + Sign</span></a>
+                <a href="id-card-merger.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🪪 <span>ID Merger</span></a>
+                <a href="pdf-tools.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">📑 <span>PDF Merge/Split</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-3 sm:px-4 py-6 sm:py-8 flex-grow w-full space-y-8">
+        <div class="text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-1.5 clay-pill bg-white px-3.5 py-1 text-xs font-bold text-sky-700 mb-2">
+                <span>🖨️</span> <span data-i18n="hero_pill">A4 અથવા 4×6 પ્રિન્ટ શીટ બનાવો</span>
+            </div>
+            <h1 class="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-i18n="hero_title">Passport Photo Printable Sheet Maker</h1>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 font-medium" data-i18n="hero_sub">એક પાસપોર્ટ ફોટો અપલોડ કરીને 6, 8, 12 કે 16 કોપીવાળી A4 / 4×6 (300 DPI) શીટ બનાવો — સીધી ઝેરોક્ષ કે સ્ટુડિયો પર પ્રિન્ટ કરાવી શકો છો.</p>
+        </div>
+
+        <div class="clay-surface p-4 sm:p-7">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7 space-y-4">
+                    <input type="file" id="sheet-input" accept="image/*" class="hidden">
+                    <div id="sheet-drop" onclick="document.getElementById('sheet-input').click()" class="clay-dropzone p-6 text-center cursor-pointer space-y-2">
+                        <div class="w-12 h-12 clay-icon-bubble bg-sky-50 text-sky-600 flex items-center justify-center mx-auto">
+                            <i data-lucide="image-plus" class="w-6 h-6"></i>
+                        </div>
+                        <p class="text-sm font-extrabold text-slate-800" data-i18n="drop_t">તમારો પાસપોર્ટ ફોટો પસંદ કરો</p>
+                        <p class="text-[11px] text-slate-500" data-i18n="drop_s">ઓટોમેટિક 3.5×4.5 cm રેશિયોમાં ગોઠવાઈ જશે</p>
+                    </div>
+
+                    <div class="clay-box p-3 bg-slate-100/70 space-y-2">
+                        <div class="flex justify-between items-center text-xs font-bold text-slate-700">
+                            <span data-i18n="lbl_prev">પ્રિન્ટ શીટ પ્રિવ્યૂ (Print Preview):</span>
+                            <button type="button" onclick="document.getElementById('sheet-input').click()" class="text-sky-700 hover:underline cursor-pointer" data-i18n="btn_chg">બીજો ફોટો પસંદ કરો</button>
+                        </div>
+                        <div class="bg-slate-200/70 rounded-xl p-3 flex justify-center overflow-hidden">
+                            <canvas id="sheet-canvas" class="max-w-full max-h-[380px] bg-white shadow-md rounded"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="clay-box p-4 space-y-3">
+                        <span class="text-xs font-extrabold text-slate-800 block" data-i18n="lbl_paper">પેપર સાઇઝ (Paper Size):</span>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="paper-4x6" onclick="setPaper('4x6')" class="clay-preset-btn active py-2 text-xs font-bold cursor-pointer">4 × 6 inch (Studio)</button>
+                            <button type="button" id="paper-a4" onclick="setPaper('a4')" class="clay-preset-btn py-2 text-xs font-bold text-slate-700 cursor-pointer">A4 Sheet (210×297mm)</button>
+                        </div>
+
+                        <span class="text-xs font-extrabold text-slate-800 block pt-1" data-i18n="lbl_count">ફોટાની સંખ્યા (Photos on Sheet):</span>
+                        <div class="grid grid-cols-4 gap-1.5">
+                            <button type="button" onclick="setCount(6, this)" class="cnt-btn clay-preset-btn py-1.5 text-xs font-bold text-slate-700 cursor-pointer">6 Photos</button>
+                            <button type="button" onclick="setCount(8, this)" class="cnt-btn clay-preset-btn active py-1.5 text-xs font-bold cursor-pointer">8 Photos</button>
+                            <button type="button" onclick="setCount(12, this)" class="cnt-btn clay-preset-btn py-1.5 text-xs font-bold text-slate-700 cursor-pointer">12 Photos</button>
+                            <button type="button" onclick="setCount(16, this)" class="cnt-btn clay-preset-btn py-1.5 text-xs font-bold text-slate-700 cursor-pointer">16 Photos</button>
+                        </div>
+
+                        <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer pt-1">
+                            <input type="checkbox" id="cut-lines" checked class="w-4 h-4 accent-sky-600 cursor-pointer">
+                            <span data-i18n="lbl_cut">કાપવા માટે બોર્ડર/કટ લાઇન રાખો (Cut Guidelines)</span>
+                        </label>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <button id="dl-sheet-jpg" disabled onclick="downloadSheet('jpg')" class="w-full clay-action-btn py-3.5 px-5 text-sm font-extrabold flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span data-i18n="btn_dl_jpg">300 DPI JPG ડાઉનલોડ કરો</span>
+                        </button>
+                        <button id="dl-sheet-pdf" disabled onclick="downloadSheet('pdf')" class="w-full py-3.5 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-extrabold flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer shadow">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                            <span data-i18n="btn_dl_pdf">પ્રિન્ટ PDF ડાઉનલોડ કરો (.pdf)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-14 pb-8 text-slate-500 text-xs px-2 sm:px-4">
+        <div class="max-w-6xl mx-auto clay-surface px-4 sm:px-6 py-5 sm:py-6 flex flex-col gap-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                <span class="font-extrabold text-slate-900 text-sm">FormPhoto.in • Print Sheet Maker</span>
+                <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 font-semibold text-slate-600 text-xs">
+                    <a href="about.html" class="hover:text-blue-600 transition" data-i18n="foot_about">About Us</a><span>•</span>
+                    <a href="exam-photo-guides.html" class="hover:text-blue-600 transition" data-i18n="foot_guides">Exam Guides</a><span>•</span>
+                    <a href="privacy.html" class="hover:text-blue-600 transition" data-i18n="foot_privacy">Privacy Policy</a><span>•</span>
+                    <a href="terms.html" class="hover:text-blue-600 transition" data-i18n="foot_terms">Terms of Service</a><span>•</span>
+                    <a href="contact.html" class="hover:text-blue-600 transition" data-i18n="foot_contact">Contact Us</a>
+                </div>
+                <span class="text-emerald-600 font-bold text-xs" data-i18n="foot_safe">🔒 ૧૦૦% સેફ & પ્રાઇવેટ</span>
+            </div>
+            <div class="pt-3 border-t border-slate-200/60 text-center">
+                <p class="text-[11px] text-slate-500" data-i18n="footer_sub">ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const I18N = {
+            gu: {
+                nav_home: "હોમ પેજ", tab_sheet: "Print Sheet", hero_pill: "A4 અથવા 4×6 પ્રિન્ટ શીટ બનાવો",
+                hero_title: "Passport Photo Printable Sheet Maker", hero_sub: "એક પાસપોર્ટ ફોટો અપલોડ કરીને 6, 8, 12 કે 16 કોપીવાળી A4 / 4×6 (300 DPI) શીટ બનાવો.",
+                drop_t: "તમારો પાસપોર્ટ ફોટો પસંદ કરો", drop_s: "ઓટોમેટિક 3.5×4.5 cm રેશિયોમાં ગોઠવાઈ જશે", lbl_prev: "પ્રિન્ટ શીટ પ્રિવ્યૂ:",
+                btn_chg: "બીજો ફોટો પસંદ કરો", lbl_paper: "પેપર સાઇઝ (Paper Size):", lbl_count: "ફોટાની સંખ્યા:",
+                lbl_cut: "કાપવા માટે બોર્ડર/કટ લાઇન રાખો", btn_dl_jpg: "300 DPI JPG ડાઉનલોડ કરો", btn_dl_pdf: "પ્રિન્ટ PDF ડાઉનલોડ કરો (.pdf)",
+                foot_about: "અમારા વિશે", foot_guides: "પરીક્ષા ગાઇડ્સ", foot_privacy: "પ્રાઇવસી પોલિસી", foot_terms: "નિયમો અને શરતો", foot_contact: "સંપર્ક કરો", foot_safe: "🔒 ૧૦૦% સેફ & પ્રાઇવેટ",
+                footer_sub: "ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી."
+            },
+            hi: {
+                nav_home: "होम पेज", tab_sheet: "Print Sheet", hero_pill: "A4 या 4×6 प्रिंट शीट बनाएं",
+                hero_title: "Passport Photo Printable Sheet Maker", hero_sub: "एक पासपोर्ट फोटो से 6, 8, 12 या 16 कॉपी वाली A4 / 4×6 (300 DPI) प्रिंट शीट बनाएं।",
+                drop_t: "पासपोर्ट फोटो चुनें", drop_s: "अपने आप 3.5×4.5 cm अनुपात में सेट हो जाएगा", lbl_prev: "प्रिंट शीट प्रीव्यू:",
+                btn_chg: "दूसरी फोटो चुनें", lbl_paper: "पेपर साइज़:", lbl_count: "फोटो की संख्या:",
+                lbl_cut: "काटने के लिए बॉर्डर लाइन रखें", btn_dl_jpg: "300 DPI JPG डाउनलोड करें", btn_dl_pdf: "प्रिंट PDF डाउनलोड करें (.pdf)",
+                foot_about: "हमारे बारे में", foot_guides: "परीक्षा गाइड", foot_privacy: "प्राइवेसी पॉलिसी", foot_terms: "नियम और शर्तें", foot_contact: "संपर्क करें", foot_safe: "🔒 100% सुरक्षित और प्राइवेट",
+                footer_sub: "अस्वीकरण: FormPhoto.in एक स्वतंत्र छात्र सहायता उपकरण है और किसी भी सरकारी भर्ती बोर्ड से संबद्ध नहीं है।"
+            },
+            en: {
+                nav_home: "Home", tab_sheet: "Print Sheet", hero_pill: "Create A4 or 4×6 Printable Photo Sheet",
+                hero_title: "Passport Photo Printable Sheet Maker", hero_sub: "Turn one passport photo into a 6, 8, 12, or 16-copy A4 or 4×6 300 DPI printable JPG or PDF sheet.",
+                drop_t: "Select Your Passport Photo", drop_s: "Auto-fits cleanly into standard 3.5×4.5 cm boxes", lbl_prev: "Print Sheet Preview:",
+                btn_chg: "Change Photo", lbl_paper: "Paper Size:", lbl_count: "Copies on Sheet:",
+                lbl_cut: "Show cut border guidelines", btn_dl_jpg: "Download 300 DPI JPG", btn_dl_pdf: "Download Printable PDF (.pdf)",
+                foot_about: "About Us", foot_guides: "Exam Guides", foot_privacy: "Privacy Policy", foot_terms: "Terms of Service", foot_contact: "Contact Us", foot_safe: "🔒 100% Secure & Private",
+                footer_sub: "Disclaimer: FormPhoto.in is an independent student assistance tool and is not affiliated with any government board."
+            }
+        };
+
+        let currentLang = localStorage.getItem('formphoto_lang') || 'gu';
+        let srcImg = null;
+        let paper = '4x6';
+        let copyCount = 8;
+        const sheetCanvas = document.getElementById('sheet-canvas');
+        const sctx = sheetCanvas.getContext('2d');
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('formphoto_lang', lang);
+            ['gu', 'hi', 'en'].forEach(l => {
+                const b = document.getElementById('lang-' + l);
+                if (b) b.className = (l === lang) ? 'px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active' : 'px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900';
+            });
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (I18N[lang] && I18N[lang][k]) el.textContent = I18N[lang][k];
+            });
+        }
+
+        function setPaper(p) {
+            paper = p;
+            document.getElementById('paper-4x6').className = p === '4x6' ? 'clay-preset-btn active py-2 text-xs font-bold cursor-pointer' : 'clay-preset-btn py-2 text-xs font-bold text-slate-700 cursor-pointer';
+            document.getElementById('paper-a4').className = p === 'a4' ? 'clay-preset-btn active py-2 text-xs font-bold cursor-pointer' : 'clay-preset-btn py-2 text-xs font-bold text-slate-700 cursor-pointer';
+            drawSheet(sheetCanvas, 0.5);
+        }
+
+        function setCount(c, btn) {
+            copyCount = c;
+            document.querySelectorAll('.cnt-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            drawSheet(sheetCanvas, 0.5);
+        }
+
+        document.getElementById('cut-lines').addEventListener('change', () => drawSheet(sheetCanvas, 0.5));
+        document.getElementById('sheet-input').addEventListener('change', e => {
+            const f = e.target.files[0];
+            if (!f) return;
+            const u = URL.createObjectURL(f);
+            const img = new Image();
+            img.onload = () => {
+                URL.revokeObjectURL(u);
+                srcImg = img;
+                document.getElementById('sheet-drop').classList.add('hidden');
+                document.getElementById('dl-sheet-jpg').disabled = false;
+                document.getElementById('dl-sheet-pdf').disabled = false;
+                drawSheet(sheetCanvas, 0.5);
+            };
+            img.src = u;
+        });
+
+        function drawSheet(targetCanvas, scaleFactor) {
+            // Base 300 DPI: A4 = 2480x3508, 4x6 = 1800x1200 (landscape 4 cols x 2 rows) or 1200x1800
+            const baseW = paper === 'a4' ? 2480 : 1800;
+            const baseH = paper === 'a4' ? 3508 : 1200;
+            const W = Math.round(baseW * scaleFactor);
+            const H = Math.round(baseH * scaleFactor);
+            targetCanvas.width = W;
+            targetCanvas.height = H;
+            const c = targetCanvas.getContext('2d');
+            c.fillStyle = '#ffffff';
+            c.fillRect(0, 0, W, H);
+
+            if (!srcImg) return;
+            const cols = paper === '4x6' ? (copyCount <= 8 ? 4 : 6) : (copyCount <= 12 ? 4 : 5);
+            const rows = Math.ceil(copyCount / cols);
+            const margin = Math.round(W * 0.04);
+            const gap = Math.round(W * 0.02);
+            const maxCellW = Math.floor((W - margin * 2 - gap * (cols - 1)) / cols);
+            const maxCellH = Math.floor((H - margin * 2 - gap * (rows - 1)) / rows);
+            const aspect = 3.5 / 4.5;
+            let pw = maxCellW;
+            let ph = Math.round(pw / aspect);
+            if (ph > maxCellH) {
+                ph = maxCellH;
+                pw = Math.round(ph * aspect);
+            }
+
+            const totalGridW = cols * pw + (cols - 1) * gap;
+            const startX = Math.round((W - totalGridW) / 2);
+            const startY = margin;
+            const cutLines = document.getElementById('cut-lines').checked;
+
+            let drawn = 0;
+            for (let r = 0; r < rows && drawn < copyCount; r++) {
+                for (let col = 0; col < cols && drawn < copyCount; col++) {
+                    const x = startX + col * (pw + gap);
+                    const y = startY + r * (ph + gap);
+                    // Cover-crop center to 3.5:4.5
+                    const sw = srcImg.naturalWidth, sh = srcImg.naturalHeight;
+                    const srcAspect = sw / sh;
+                    let sx = 0, sy = 0, cw = sw, ch = sh;
+                    if (srcAspect > aspect) {
+                        cw = sh * aspect;
+                        sx = (sw - cw) / 2;
+                    } else {
+                        ch = sw / aspect;
+                        sy = (sh - ch) / 2;
+                    }
+                    c.drawImage(srcImg, sx, sy, cw, ch, x, y, pw, ph);
+                    if (cutLines) {
+                        c.strokeStyle = '#94a3b8';
+                        c.lineWidth = Math.max(1, Math.round(2 * scaleFactor));
+                        c.strokeRect(x, y, pw, ph);
+                    }
+                    drawn++;
+                }
+            }
+        }
+
+        async function downloadSheet(type) {
+            if (!srcImg || !window.FormPhotoUtils) return;
+            const hi = document.createElement('canvas');
+            drawSheet(hi, 1.0);
+            const blob = await new Promise(r => hi.toBlob(r, 'image/jpeg', 0.92));
+            const rawBytes = new Uint8Array(await blob.arrayBuffer());
+            const dpiBytes = FormPhotoUtils.setJpegDpiBytes(rawBytes, 300);
+
+            let outBlob, filename;
+            if (type === 'pdf') {
+                const ptW = paper === 'a4' ? 595.28 : 432;
+                const ptH = paper === 'a4' ? 841.89 : 288;
+                outBlob = FormPhotoUtils.assemblePdfFromJpegs([{ jpeg: dpiBytes, w: hi.width, h: hi.height }], { pageW: ptW, pageH: ptH });
+                filename = `passport-sheet-${paper}.pdf`;
+            } else {
+                outBlob = new Blob([dpiBytes], { type: 'image/jpeg' });
+                filename = `passport-sheet-${paper}-300dpi.jpg`;
+            }
+            const u = URL.createObjectURL(outBlob);
+            const a = document.createElement('a');
+            a.href = u;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(u), 2000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            changeLanguage(currentLang);
+            drawSheet(sheetCanvas, 0.5);
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
