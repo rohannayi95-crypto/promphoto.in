@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="gu" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-adsense-account" content="ca-pub-6281788125402302">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6281788125402302" crossorigin="anonymous"></script>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Auto Shadow Remover &amp; Document/Photo Enhance Pro | FormPhoto.in</title>
+    <meta name="description" content="Remove dark phone shadows and uneven yellow flash lighting from documents, marksheets, or photos instantly using local illumination leveling.">
+    <link rel="canonical" href="https://photoresizer-wine.vercel.app/shadow-remover">
+    <meta property="og:title" content="Auto Shadow Remover &amp; Photo Enhance Pro | FormPhoto.in">
+    <meta property="og:description" content="Clean dark hand/phone shadows on documents and enhance clarity in 1 click inside your browser.">
+    <meta property="og:url" content="https://photoresizer-wine.vercel.app/shadow-remover">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="zip-pdf-utils.js"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; background-color: #edf2f9; color: #1e293b; }
+        .clay-surface { background: #ffffff; border-radius: 28px; box-shadow: 12px 16px 32px rgba(165, 180, 205, 0.35), -8px -8px 24px rgba(255, 255, 255, 0.95); border: 1px solid rgba(255, 255, 255, 0.85); }
+        .clay-pill { background: #f1f5fb; border-radius: 9999px; box-shadow: 4px 6px 12px rgba(165, 180, 205, 0.25), -3px -3px 8px rgba(255, 255, 255, 0.9); }
+        .clay-box { background: #ffffff; border-radius: 22px; box-shadow: 6px 8px 18px rgba(165, 180, 205, 0.24), -4px -4px 12px rgba(255, 255, 255, 0.95); border: 1px solid rgba(226, 232, 240, 0.85); }
+        .clay-btn-active { background: #ffffff; border-radius: 12px; color: #2563eb; font-weight: 800; box-shadow: 4px 5px 10px rgba(165, 180, 205, 0.35); }
+        .clay-icon-bubble { border-radius: 20px; box-shadow: 6px 8px 16px rgba(165, 180, 205, 0.28); }
+        .clay-dropzone { background: #f8fafc; border-radius: 24px; border: 2px dashed #cbd5e1; transition: all 0.2s ease; }
+        .clay-action-btn { background: linear-gradient(135deg, #f59e0b, #d97706); border-radius: 18px; color: #ffffff; box-shadow: 6px 8px 20px rgba(245, 158, 11, 0.32); transition: all 0.2s ease; }
+        .clay-preset-btn { background: #f1f5fb; border-radius: 12px; box-shadow: 3px 4px 8px rgba(165, 180, 205, 0.25); }
+        .clay-preset-btn:hover, .clay-preset-btn.active { background: #d97706; color: #ffffff; }
+        html, body { overflow-x: hidden; max-width: 100vw; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#edf2f9] text-slate-800 antialiased selection:bg-amber-600 selection:text-white">
+
+    <header class="sticky top-0 z-40 px-2 sm:px-4 py-2 sm:py-3">
+        <div class="max-w-6xl mx-auto clay-surface px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+            <a href="index.html" class="flex items-center space-x-2 sm:space-x-3 group min-w-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 clay-icon-bubble bg-gradient-to-tr from-amber-500 to-orange-600 text-white flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="sun-medium" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                </div>
+                <div class="truncate">
+                    <span class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900">FormPhoto<span class="text-blue-600">.in</span></span>
+                    <span class="hidden md:inline-block text-[10px] clay-pill px-2.5 py-0.5 font-bold ml-1.5 text-amber-700">Shadow Remover Pro</span>
+                </div>
+            </a>
+            <div class="flex items-center space-x-1.5 sm:space-x-3 flex-shrink-0">
+                <div class="clay-pill p-1 sm:p-1.5 flex items-center text-[11px] sm:text-xs font-semibold">
+                    <button onclick="changeLanguage('gu')" id="lang-gu" class="px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active">ગુજરાતી</button>
+                    <button onclick="changeLanguage('hi')" id="lang-hi" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">हिन्दी</button>
+                    <button onclick="changeLanguage('en')" id="lang-en" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">English</button>
+                </div>
+                <a href="index.html" class="hidden sm:flex text-xs font-bold text-slate-700 hover:text-amber-600 clay-pill px-3.5 py-1.5 transition items-center gap-1.5">
+                    <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="nav_home">હોમ પેજ</span>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-2 px-1 sm:px-2 overflow-x-auto no-scrollbar">
+            <div class="flex space-x-2 py-1 text-xs min-w-max">
+                <a href="shadow-remover.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold bg-amber-600 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap">✨ <span data-i18n="tab_shadow">Shadow Remover</span></a>
+                <a href="doc-scanner.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">📸 <span>Doc Scanner</span></a>
+                <a href="photo-ocr.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🧠 <span>Photo OCR</span></a>
+                <a href="privacy-blur-mask.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🕶️ <span>Privacy Blur</span></a>
+                <a href="pdf-sign-stamp.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">✍️ <span>Sign PDF</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-3 sm:px-4 py-6 sm:py-8 flex-grow w-full space-y-8">
+        <div class="text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-1.5 clay-pill bg-white px-3.5 py-1 text-xs font-bold text-amber-700 mb-2">
+                <span>✨</span> <span data-i18n="hero_pill">મોબાઇલ ફોટા પરનો પડછાયો (Shadow) ૧ ક્લિકમાં હટાવો</span>
+            </div>
+            <h1 class="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-i18n="hero_title">Auto Shadow Remover &amp; Document Enhance Pro</h1>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 font-medium" data-i18n="hero_sub">દસ્તાવેજ કે માર્કશીટ પર હાથ કે મોબાઇલનો કાળો પડછાયો આવી ગયો હોય, તો તેને ઓટો-ઈક્વિલાઇઝેશનથી સાફ કરી HD બનાવો.</p>
+        </div>
+
+        <div class="clay-surface p-4 sm:p-7">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7 space-y-3">
+                    <input type="file" id="sh-input" accept="image/*" class="hidden">
+                    <div id="sh-drop" onclick="document.getElementById('sh-input').click()" class="clay-dropzone p-7 text-center cursor-pointer space-y-2">
+                        <div class="w-14 h-14 clay-icon-bubble bg-amber-50 text-amber-600 flex items-center justify-center mx-auto">
+                            <i data-lucide="sparkles" class="w-7 h-7"></i>
+                        </div>
+                        <p class="text-sm font-extrabold text-slate-800" data-i18n="drop_t">પડછાયા વાળો ફોટો કે ડોક્યુમેન્ટ પસંદ કરો</p>
+                        <p class="text-[11px] text-slate-500" data-i18n="drop_s">૧૦૦% બ્રાઉઝર પ્રોસેસિંગ — કોઈ સર્વર અપલોડ નહીં</p>
+                    </div>
+
+                    <div id="sh-stage" class="hidden clay-box p-3 bg-slate-50 space-y-2">
+                        <div class="flex flex-wrap justify-between items-center gap-2 text-xs font-bold text-slate-700">
+                            <button type="button" id="compare-btn" onclick="toggleCompare()" class="px-3 py-1 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 cursor-pointer" data-i18n="btn_cmp">👁️ મૂળ ફોટો સાથે સરખાવો (Before/After)</button>
+                            <button type="button" onclick="document.getElementById('sh-input').click()" class="text-amber-700 hover:underline cursor-pointer" data-i18n="btn_chg">બીજો ફોટો</button>
+                        </div>
+                        <div class="bg-white rounded-xl border border-slate-200 p-2 flex justify-center">
+                            <canvas id="sh-canvas" class="max-w-full max-h-[380px] rounded shadow-sm"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="clay-box p-4 space-y-3">
+                        <span class="text-xs font-extrabold text-slate-800 block" data-i18n="lbl_mode">ક્લીન મોડ (Enhance Preset):</span>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="setShMode('doc', this)" class="sh-btn clay-preset-btn active py-2 text-xs font-bold cursor-pointer" data-i18n="m_doc">📄 Doc Shadow Clean</button>
+                            <button type="button" onclick="setShMode('photo', this)" class="sh-btn clay-preset-btn py-2 text-xs font-bold text-slate-700 cursor-pointer" data-i18n="m_photo">☀️ Portrait Light Fix</button>
+                        </div>
+
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-[11px] font-bold text-slate-700">
+                                <span data-i18n="lbl_str">પડછાયો હટાવવાની તાકાત (Strength):</span>
+                                <span id="str-val" class="text-amber-700">78%</span>
+                            </div>
+                            <input type="range" id="str-slider" min="15" max="100" value="78" class="w-full accent-amber-600 cursor-pointer">
+                        </div>
+
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-[11px] font-bold text-slate-700">
+                                <span data-i18n="lbl_con">તીક્ષ્ણતા / કોન્ટ્રાસ્ટ (Contrast):</span>
+                                <span id="con-val" class="text-amber-700">115%</span>
+                            </div>
+                            <input type="range" id="con-slider" min="90" max="160" value="115" class="w-full accent-amber-600 cursor-pointer">
+                        </div>
+
+                        <div class="flex justify-between items-center text-xs pt-1 border-t border-slate-100">
+                            <span class="font-bold text-slate-600" data-i18n="lbl_kb">તૈયાર સાઇઝ:</span>
+                            <span id="sh-kb-lbl" class="font-extrabold text-amber-700">0 KB</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <button id="dl-sh-jpg" disabled onclick="downloadSh('jpg')" class="w-full clay-action-btn py-3.5 px-5 text-sm font-extrabold flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span data-i18n="btn_dl_jpg">ક્લીન HD JPG ડાઉનલોડ કરો</span>
+                        </button>
+                        <button id="dl-sh-pdf" disabled onclick="downloadSh('pdf')" class="w-full py-3.5 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-extrabold flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer shadow">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                            <span data-i18n="btn_dl_pdf">PDF ડાઉનલોડ કરો (.pdf)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-14 pb-8 text-slate-500 text-xs px-2 sm:px-4">
+        <div class="max-w-6xl mx-auto clay-surface px-4 sm:px-6 py-5 sm:py-6 flex flex-col gap-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                <span class="font-extrabold text-slate-900 text-sm">FormPhoto.in • Shadow Remover Pro</span>
+                <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 font-semibold text-slate-600 text-xs">
+                    <a href="about.html" class="hover:text-blue-600 transition" data-i18n="foot_about">About Us</a><span>•</span>
+                    <a href="exam-photo-guides.html" class="hover:text-blue-600 transition" data-i18n="foot_guides">Exam Guides</a><span>•</span>
+                    <a href="privacy.html" class="hover:text-blue-600 transition" data-i18n="foot_privacy">Privacy Policy</a><span>•</span>
+                    <a href="terms.html" class="hover:text-blue-600 transition" data-i18n="foot_terms">Terms of Service</a><span>•</span>
+                    <a href="contact.html" class="hover:text-blue-600 transition" data-i18n="foot_contact">Contact Us</a>
+                </div>
+                <span class="text-emerald-600 font-bold text-xs" data-i18n="foot_safe">🔒 ૧૦૦% સેફ & પ્રાઇવેટ</span>
+            </div>
+            <div class="pt-3 border-t border-slate-200/60 text-center">
+                <p class="text-[11px] text-slate-500" data-i18n="footer_sub">ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const I18N = {
+            gu: {
+                nav_home: "હોમ પેજ", tab_shadow: "Shadow Remover", hero_pill: "મોબાઇલ ફોટા પરનો પડછાયો (Shadow) ૧ ક્લિકમાં હટાવો",
+                hero_title: "Auto Shadow Remover & Document Enhance Pro", hero_sub: "દસ્તાવેજ કે માર્કશીટ પર હાથ કે મોબાઇલનો કાળો પડછાયો આવી ગયો હોય, તો તેને ઓટો-ઈક્વિલાઇઝેશનથી સાફ કરી HD બનાવો.",
+                drop_t: "પડછાયા વાળો ફોટો કે ડોક્યુમેન્ટ પસંદ કરો", drop_s: "૧૦૦% બ્રાઉઝર પ્રોસેસિંગ — કોઈ સર્વર અપલોડ નહીં",
+                btn_cmp: "👁️ મૂળ ફોટો સાથે સરખાવો (Before/After)", btn_chg: "બીજો ફોટો", lbl_mode: "ક્લીન મોડ:",
+                m_doc: "📄 Doc Shadow Clean", m_photo: "☀️ Portrait Light Fix", lbl_str: "પડછાયો હટાવવાની તાકાત:", lbl_con: "કોન્ટ્રાસ્ટ:",
+                lbl_kb: "તૈયાર સાઇઝ:", btn_dl_jpg: "ક્લીન HD JPG ડાઉનલોડ કરો", btn_dl_pdf: "PDF ડાઉનલોડ કરો (.pdf)",
+                foot_about: "અમારા વિશે", foot_guides: "પરીક્ષા ગાઇડ્સ", foot_privacy: "પ્રાઇવસી પોલિસી", foot_terms: "નિયમો અને શરતો", foot_contact: "સંપર્ક કરો", foot_safe: "🔒 ૧૦૦% સેફ & પ્રાઇવેટ",
+                footer_sub: "ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી."
+            },
+            hi: {
+                nav_home: "होम पेज", tab_shadow: "Shadow Remover", hero_pill: "फ़ोटो या कागज़ की परछाई (Shadow) 1 क्लिक में हटाएं",
+                hero_title: "Auto Shadow Remover & Document Enhance Pro", hero_sub: "डॉक्यूमेंट या मार्कशीट पर मोबाइल की काली परछाई आ गई हो, तो उसे ऑटो-क्लीन करके HD बनाएं।",
+                drop_t: "परछाई वाली फोटो या डॉक्यूमेंट चुनें", drop_s: "100% ब्राउज़र प्रोसेसिंग — कोई सर्वर अपलोड नहीं",
+                btn_cmp: "👁️ मूल फोटो से तुलना करें (Before/After)", btn_chg: "दूसरी फोटो", lbl_mode: "क्लीन मोड:",
+                m_doc: "📄 Doc Shadow Clean", m_photo: "☀️ Portrait Light Fix", lbl_str: "परछाई हटाने की शक्ति:", lbl_con: "कंट्रास्ट:",
+                lbl_kb: "तैयार साइज़:", btn_dl_jpg: "क्लीन HD JPG डाउनलोड करें", btn_dl_pdf: "PDF डाउनलोड करें (.pdf)",
+                foot_about: "हमारे बारे में", foot_guides: "परीक्षा गाइड", foot_privacy: "प्राइवेसी पॉलिसी", foot_terms: "नियम और शर्तें", foot_contact: "संपर्क करें", foot_safe: "🔒 100% सुरक्षित और प्राइवेट",
+                footer_sub: "अस्वीकरण: FormPhoto.in एक स्वतंत्र छात्र सहायता उपकरण है और किसी भी सरकारी भर्ती बोर्ड से संबद्ध नहीं है।"
+            },
+            en: {
+                nav_home: "Home", tab_shadow: "Shadow Remover", hero_pill: "Remove Shadows & Uneven Lighting in 1 Click",
+                hero_title: "Auto Shadow Remover & Document Enhance Pro", hero_sub: "Clean dark hand or phone shadows from photographed documents and marksheets with local illumination equalization.",
+                drop_t: "Select Shadowed Photo or Document", drop_s: "100% local in browser — zero server uploads",
+                btn_cmp: "👁️ Compare Before / After", btn_chg: "Change Photo", lbl_mode: "Enhance Mode:",
+                m_doc: "📄 Doc Shadow Clean", m_photo: "☀️ Portrait Light Fix", lbl_str: "Shadow Removal Strength:", lbl_con: "Contrast Boost:",
+                lbl_kb: "Ready Size:", btn_dl_jpg: "Download Clean HD JPG", btn_dl_pdf: "Download PDF (.pdf)",
+                foot_about: "About Us", foot_guides: "Exam Guides", foot_privacy: "Privacy Policy", foot_terms: "Terms of Service", foot_contact: "Contact Us", foot_safe: "🔒 100% Secure & Private",
+                footer_sub: "Disclaimer: FormPhoto.in is an independent student assistance tool and is not affiliated with any government board."
+            }
+        };
+
+        let currentLang = localStorage.getItem('formphoto_lang') || 'gu';
+        let srcImg = null;
+        let origData = null;
+        let bgSurface = null;
+        let workW = 0, workH = 0;
+        let shMode = 'doc';
+        let showingOrig = false;
+        let cleanBlob = null;
+        window.shadowCleanBytes = 0;
+
+        const shCanvas = document.getElementById('sh-canvas');
+        const shCtx = shCanvas.getContext('2d', { willReadFrequently: true });
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('formphoto_lang', lang);
+            ['gu', 'hi', 'en'].forEach(l => {
+                const b = document.getElementById('lang-' + l);
+                if (b) b.className = (l === lang) ? 'px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active' : 'px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900';
+            });
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (I18N[lang] && I18N[lang][k]) el.textContent = I18N[lang][k];
+            });
+        }
+
+        function setShMode(m, btn) {
+            shMode = m;
+            document.querySelectorAll('.sh-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            showingOrig = false;
+            if (origData) renderShadowClean();
+        }
+
+        function toggleCompare() {
+            if (!origData) return;
+            showingOrig = !showingOrig;
+            if (showingOrig) {
+                shCtx.putImageData(origData, 0, 0);
+            } else {
+                renderShadowClean();
+            }
+        }
+
+        // Fast smooth local illumination surface by blurring a downsampled grid with canvas filter
+        function computeBackgroundIllum(img, w, h) {
+            const small = document.createElement('canvas');
+            const sw = Math.max(24, Math.round(w * 0.08));
+            const sh = Math.max(24, Math.round(h * 0.08));
+            small.width = sw;
+            small.height = sh;
+            const sctx = small.getContext('2d');
+            sctx.filter = 'blur(8px)';
+            sctx.drawImage(img, 0, 0, sw, sh);
+
+            const full = document.createElement('canvas');
+            full.width = w; full.height = h;
+            const fctx = full.getContext('2d');
+            fctx.imageSmoothingEnabled = true;
+            fctx.imageSmoothingQuality = 'high';
+            fctx.drawImage(small, 0, 0, w, h);
+            return fctx.getImageData(0, 0, w, h).data;
+        }
+
+        document.getElementById('sh-input').addEventListener('change', e => {
+            const f = e.target.files[0];
+            if (!f) return;
+            const u = URL.createObjectURL(f);
+            const img = new Image();
+            img.onload = () => {
+                URL.revokeObjectURL(u);
+                srcImg = img;
+                const maxD = 1200;
+                const sc = Math.min(1, maxD / Math.max(img.naturalWidth, img.naturalHeight));
+                workW = Math.max(60, Math.round(img.naturalWidth * sc));
+                workH = Math.max(60, Math.round(img.naturalHeight * sc));
+                shCanvas.width = workW;
+                shCanvas.height = workH;
+                shCtx.drawImage(img, 0, 0, workW, workH);
+                origData = shCtx.getImageData(0, 0, workW, workH);
+                bgSurface = computeBackgroundIllum(img, workW, workH);
+                showingOrig = false;
+
+                document.getElementById('sh-drop').classList.add('hidden');
+                document.getElementById('sh-stage').classList.remove('hidden');
+                renderShadowClean();
+            };
+            img.src = u;
+        });
+
+        ['str-slider', 'con-slider'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                document.getElementById('str-val').textContent = document.getElementById('str-slider').value + '%';
+                document.getElementById('con-val').textContent = document.getElementById('con-slider').value + '%';
+                showingOrig = false;
+                if (origData) renderShadowClean();
+            });
+        });
+
+        async function renderShadowClean() {
+            if (!origData || !bgSurface) return;
+            const strength = (parseInt(document.getElementById('str-slider').value, 10) || 78) / 100;
+            const contrast = (parseInt(document.getElementById('con-slider').value, 10) || 115) / 100;
+            const src = origData.data;
+            const outImg = shCtx.createImageData(workW, workH);
+            const dst = outImg.data;
+            const targetBase = shMode === 'doc' ? 248 : 210;
+
+            for (let i = 0; i < src.length; i += 4) {
+                for (let c = 0; c < 3; c++) {
+                    const bg = Math.max(42, bgSurface[i + c]);
+                    const ratioVal = (src[i + c] / bg) * targetBase;
+                    let mixed = src[i + c] * (1 - strength) + ratioVal * strength;
+                    mixed = (mixed - 128) * contrast + 128;
+                    dst[i + c] = mixed < 0 ? 0 : (mixed > 255 ? 255 : Math.round(mixed));
+                }
+                dst[i + 3] = 255;
+            }
+            shCtx.putImageData(outImg, 0, 0);
+
+            const b = await new Promise(r => shCanvas.toBlob(r, 'image/jpeg', 0.90));
+            if (b) {
+                cleanBlob = b;
+                window.shadowCleanBytes = b.size;
+                document.getElementById('sh-kb-lbl').textContent = `${(b.size / 1024).toFixed(1)} KB`;
+                document.getElementById('dl-sh-jpg').disabled = false;
+                document.getElementById('dl-sh-pdf').disabled = false;
+            }
+        }
+
+        async function downloadSh(type) {
+            if (!cleanBlob || !window.FormPhotoUtils) return;
+            let outBlob = cleanBlob;
+            let filename = 'shadow-cleaned.jpg';
+            if (type === 'pdf') {
+                const raw = new Uint8Array(await cleanBlob.arrayBuffer());
+                outBlob = FormPhotoUtils.assemblePdfFromJpegs([{ jpeg: raw, w: workW, h: workH }]);
+                filename = 'shadow-cleaned.pdf';
+            }
+            const u = URL.createObjectURL(outBlob);
+            const a = document.createElement('a');
+            a.href = u;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(u), 2000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            changeLanguage(currentLang);
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

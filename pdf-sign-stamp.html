@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="gu" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-adsense-account" content="ca-pub-6281788125402302">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6281788125402302" crossorigin="anonymous"></script>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Live Sign PDF &amp; Self-Attested Date Stamp Tool | FormPhoto.in</title>
+    <meta name="description" content="Draw your signature directly on screen or upload signature image, add Self-Attested date stamp, place anywhere on PDF pages, and download signed PDF privately.">
+    <link rel="canonical" href="https://photoresizer-wine.vercel.app/pdf-sign-stamp">
+    <meta property="og:title" content="Sign PDF &amp; Self-Attested Stamp Tool | FormPhoto.in">
+    <meta property="og:description" content="Sign PDF files directly using live touch signature pad or image without printing, 100% locally.">
+    <meta property="og:url" content="https://photoresizer-wine.vercel.app/pdf-sign-stamp">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; background-color: #edf2f9; color: #1e293b; }
+        .clay-surface { background: #ffffff; border-radius: 28px; box-shadow: 12px 16px 32px rgba(165, 180, 205, 0.35), -8px -8px 24px rgba(255, 255, 255, 0.95); border: 1px solid rgba(255, 255, 255, 0.85); }
+        .clay-pill { background: #f1f5fb; border-radius: 9999px; box-shadow: 4px 6px 12px rgba(165, 180, 205, 0.25), -3px -3px 8px rgba(255, 255, 255, 0.9); }
+        .clay-box { background: #ffffff; border-radius: 22px; box-shadow: 6px 8px 18px rgba(165, 180, 205, 0.24), -4px -4px 12px rgba(255, 255, 255, 0.95); border: 1px solid rgba(226, 232, 240, 0.85); }
+        .clay-btn-active { background: #ffffff; border-radius: 12px; color: #2563eb; font-weight: 800; box-shadow: 4px 5px 10px rgba(165, 180, 205, 0.35); }
+        .clay-icon-bubble { border-radius: 20px; box-shadow: 6px 8px 16px rgba(165, 180, 205, 0.28); }
+        .clay-dropzone { background: #f8fafc; border-radius: 24px; border: 2px dashed #cbd5e1; transition: all 0.2s ease; }
+        .clay-action-btn { background: linear-gradient(135deg, #4f46e5, #4338ca); border-radius: 18px; color: #ffffff; box-shadow: 6px 8px 20px rgba(79, 70, 229, 0.32); transition: all 0.2s ease; }
+        .clay-preset-btn { background: #f1f5fb; border-radius: 12px; box-shadow: 3px 4px 8px rgba(165, 180, 205, 0.25); }
+        .clay-preset-btn:hover, .clay-preset-btn.active { background: #4f46e5; color: #ffffff; }
+        html, body { overflow-x: hidden; max-width: 100vw; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#edf2f9] text-slate-800 antialiased selection:bg-indigo-600 selection:text-white">
+
+    <header class="sticky top-0 z-40 px-2 sm:px-4 py-2 sm:py-3">
+        <div class="max-w-6xl mx-auto clay-surface px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+            <a href="index.html" class="flex items-center space-x-2 sm:space-x-3 group min-w-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 clay-icon-bubble bg-gradient-to-tr from-indigo-600 to-blue-600 text-white flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="pen-tool" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                </div>
+                <div class="truncate">
+                    <span class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900">FormPhoto<span class="text-blue-600">.in</span></span>
+                    <span class="hidden md:inline-block text-[10px] clay-pill px-2.5 py-0.5 font-bold ml-1.5 text-indigo-700">Sign PDF Live</span>
+                </div>
+            </a>
+            <div class="flex items-center space-x-1.5 sm:space-x-3 flex-shrink-0">
+                <div class="clay-pill p-1 sm:p-1.5 flex items-center text-[11px] sm:text-xs font-semibold">
+                    <button onclick="changeLanguage('gu')" id="lang-gu" class="px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active">ગુજરાતી</button>
+                    <button onclick="changeLanguage('hi')" id="lang-hi" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">हिन्दी</button>
+                    <button onclick="changeLanguage('en')" id="lang-en" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">English</button>
+                </div>
+                <a href="index.html" class="hidden sm:flex text-xs font-bold text-slate-700 hover:text-indigo-600 clay-pill px-3.5 py-1.5 transition items-center gap-1.5">
+                    <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="nav_home">હોમ પેજ</span>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-2 px-1 sm:px-2 overflow-x-auto no-scrollbar">
+            <div class="flex space-x-2 py-1 text-xs min-w-max">
+                <a href="pdf-sign-stamp.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold bg-indigo-600 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap">✍️ <span data-i18n="tab_sign_pdf">Sign PDF</span></a>
+                <a href="pdf-organizer.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">📑 <span>PDF Organizer</span></a>
+                <a href="photo-ocr.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🧠 <span>Photo OCR</span></a>
+                <a href="privacy-blur-mask.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🕶️ <span>Privacy Blur</span></a>
+                <a href="shadow-remover.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">✨ <span>Shadow Remover</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-3 sm:px-4 py-6 sm:py-8 flex-grow w-full space-y-8">
+        <div class="text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-1.5 clay-pill bg-white px-3.5 py-1 text-xs font-bold text-indigo-700 mb-2">
+                <span>✍️</span> <span data-i18n="hero_pill">પ્રિન્ટ કાઢ્યા વગર PDF પર લાઇવ સહી &amp; સ્ટેમ્પ</span>
+            </div>
+            <h1 class="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-i18n="hero_title">Sign PDF &amp; Self-Attested Date Stamp</h1>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 font-medium" data-i18n="hero_sub">મોબાઇલ સ્ક્રીન પર આંગળીથી સહી દોરો (અથવા ફોટો અપલોડ કરો), PDF ના ગમે તે પેજ પર જ્યાં મૂકવી હોય ત્યાં ટચ કરીને સેટ કરો અને Signed PDF ડાઉનલોડ કરો.</p>
+        </div>
+
+        <div class="clay-surface p-4 sm:p-7">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left: PDF Canvas & Placement -->
+                <div class="lg:col-span-7 space-y-4">
+                    <input type="file" id="spdf-input" accept="application/pdf,.pdf" class="hidden">
+                    <div id="spdf-drop" onclick="document.getElementById('spdf-input').click()" class="clay-dropzone p-7 text-center cursor-pointer space-y-2">
+                        <div class="w-14 h-14 clay-icon-bubble bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
+                            <i data-lucide="file-signature" class="w-7 h-7"></i>
+                        </div>
+                        <p class="text-sm font-extrabold text-slate-800" data-i18n="drop_t">સહી કરવા માટે PDF પસંદ કરો</p>
+                        <p class="text-[11px] text-slate-500" data-i18n="drop_s">૧૦૦% લોકલ બ્રાઉઝર — ફાઇલ ક્યાંય અપલોડ થતી નથી</p>
+                    </div>
+
+                    <div id="spdf-stage" class="hidden clay-box p-3 bg-slate-50 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <div class="flex items-center gap-1.5 font-bold">
+                                <span data-i18n="lbl_page">પેજ:</span>
+                                <button type="button" onclick="prevPage()" class="px-2 py-1 rounded bg-white border border-slate-200 cursor-pointer">◀</button>
+                                <span id="page-ind" class="px-2">1 / 1</span>
+                                <button type="button" onclick="nextPage()" class="px-2 py-1 rounded bg-white border border-slate-200 cursor-pointer">▶</button>
+                            </div>
+                            <span class="text-[11px] font-bold text-indigo-700" data-i18n="lbl_tap">સહી મૂકવા માટે PDF પેજ પર ક્લિક/ટચ કરો</span>
+                        </div>
+                        <div class="bg-slate-200/70 rounded-xl p-2 flex justify-center overflow-hidden">
+                            <canvas id="pdf-place-canvas" class="max-w-full max-h-[460px] bg-white shadow-md rounded cursor-crosshair touch-none"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Signature Draw Pad & Controls -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="clay-box p-4 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-extrabold text-slate-800" data-i18n="lbl_draw">૧. અહીં સહી દોરો (Draw Signature):</span>
+                            <button type="button" onclick="clearSigPad()" class="text-[11px] font-bold text-rose-600 hover:underline cursor-pointer" data-i18n="btn_clear_sig">Clear Pad</button>
+                        </div>
+                        <canvas id="sig-pad" width="420" height="140" class="w-full h-32 bg-white border-2 border-dashed border-slate-300 rounded-xl touch-none cursor-crosshair"></canvas>
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <div class="flex gap-1.5">
+                                <button type="button" onclick="setInk('#1e3a8a', this)" class="ink-btn px-2.5 py-1 rounded-lg bg-blue-900 text-white text-[11px] font-bold cursor-pointer">Blue Ink</button>
+                                <button type="button" onclick="setInk('#0f172a', this)" class="ink-btn px-2.5 py-1 rounded-lg bg-slate-200 text-slate-800 text-[11px] font-bold cursor-pointer">Black Ink</button>
+                            </div>
+                            <input type="file" id="sig-img-input" accept="image/*" class="hidden">
+                            <button type="button" onclick="document.getElementById('sig-img-input').click()" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold cursor-pointer" data-i18n="btn_up_sig">સહી ફોટો અપલોડ</button>
+                        </div>
+                    </div>
+
+                    <div class="clay-box p-4 space-y-3">
+                        <label class="flex items-center gap-2 text-xs font-bold text-slate-800 cursor-pointer">
+                            <input type="checkbox" id="stamp-toggle" checked class="w-4 h-4 accent-indigo-600 cursor-pointer">
+                            <span data-i18n="lbl_stamp">સાથે "SELF ATTESTED + આજની તારીખ" સ્ટેમ્પ લગાવો</span>
+                        </label>
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-[11px] font-bold text-slate-700">
+                                <span data-i18n="lbl_sig_size">સહીની સાઇઝ (Signature Scale):</span>
+                                <span id="sig-size-val" class="text-indigo-700">22%</span>
+                            </div>
+                            <input type="range" id="sig-size" min="10" max="50" value="22" class="w-full accent-indigo-600 cursor-pointer">
+                        </div>
+                    </div>
+
+                    <button id="save-signed-btn" disabled onclick="saveSignedPdf()" class="w-full clay-action-btn py-3.5 px-6 text-sm font-extrabold flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer">
+                        <i data-lucide="download" class="w-5 h-5"></i>
+                        <span data-i18n="btn_save">સહી સાથેની Signed PDF ડાઉનલોડ કરો</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-14 pb-8 text-slate-500 text-xs px-2 sm:px-4">
+        <div class="max-w-6xl mx-auto clay-surface px-4 sm:px-6 py-5 sm:py-6 flex flex-col gap-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                <span class="font-extrabold text-slate-900 text-sm">FormPhoto.in • Sign PDF Tool</span>
+                <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 font-semibold text-slate-600 text-xs">
+                    <a href="about.html" class="hover:text-blue-600 transition" data-i18n="foot_about">About Us</a><span>•</span>
+                    <a href="exam-photo-guides.html" class="hover:text-blue-600 transition" data-i18n="foot_guides">Exam Guides</a><span>•</span>
+                    <a href="privacy.html" class="hover:text-blue-600 transition" data-i18n="foot_privacy">Privacy Policy</a><span>•</span>
+                    <a href="terms.html" class="hover:text-blue-600 transition" data-i18n="foot_terms">Terms of Service</a><span>•</span>
+                    <a href="contact.html" class="hover:text-blue-600 transition" data-i18n="foot_contact">Contact Us</a>
+                </div>
+                <span class="text-emerald-600 font-bold text-xs" data-i18n="foot_safe">🔒 ૧૦૦% સેફ & પ્રાઇવેટ</span>
+            </div>
+            <div class="pt-3 border-t border-slate-200/60 text-center">
+                <p class="text-[11px] text-slate-500" data-i18n="footer_sub">ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+        const I18N = {
+            gu: {
+                nav_home: "હોમ પેજ", tab_sign_pdf: "Sign PDF", hero_pill: "પ્રિન્ટ કાઢ્યા વગર PDF પર લાઇવ સહી & સ્ટેમ્પ",
+                hero_title: "Sign PDF & Self-Attested Date Stamp", hero_sub: "મોબાઇલ સ્ક્રીન પર આંગળીથી સહી દોરો, PDF પેજ પર જ્યાં મૂકવી હોય ત્યાં ટચ કરો અને Signed PDF ડાઉનલોડ કરો.",
+                drop_t: "સહી કરવા માટે PDF પસંદ કરો", drop_s: "૧૦૦% લોકલ બ્રાઉઝર — ફાઇલ ક્યાંય અપલોડ થતી નથી",
+                lbl_page: "પેજ:", lbl_tap: "સહી મૂકવા PDF પેજ પર ટચ/ક્લિક કરો", lbl_draw: "૧. અહીં સહી દોરો (Draw Signature):",
+                btn_clear_sig: "સાફ કરો", btn_up_sig: "સહી ફોટો અપલોડ", lbl_stamp: "સાથે 'SELF ATTESTED + આજની તારીખ' સ્ટેમ્પ લગાવો",
+                lbl_sig_size: "સહીની સાઇઝ:", btn_save: "સહી સાથેની Signed PDF ડાઉનલોડ કરો",
+                foot_about: "અમારા વિશે", foot_guides: "પરીક્ષા ગાઇડ્સ", foot_privacy: "પ્રાઇવસી પોલિસી", foot_terms: "નિયમો અને શરતો", foot_contact: "સંપર્ક કરો", foot_safe: "🔒 ૧૦૦% સેફ & પ્રાઇવેટ",
+                footer_sub: "ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી."
+            },
+            hi: {
+                nav_home: "होम पेज", tab_sign_pdf: "Sign PDF", hero_pill: "बिना प्रिंट किए PDF पर लाइव हस्ताक्षर व स्टैंप",
+                hero_title: "Sign PDF & Self-Attested Date Stamp", hero_sub: "स्क्रीन पर उंगली से हस्ताक्षर बनाएं, PDF पेज पर जहाँ रखना हो वहां क्लिक करें और Signed PDF डाउनलोड करें।",
+                drop_t: "हस्ताक्षर के लिए PDF चुनें", drop_s: "100% लोकल ब्राउज़र — कोई फ़ाइल सर्वर पर नहीं जाती",
+                lbl_page: "पेज:", lbl_tap: "हस्ताक्षर रखने के लिए PDF पेज पर क्लिक करें", lbl_draw: "1. यहाँ हस्ताक्षर करें (Draw):",
+                btn_clear_sig: "साफ़ करें", btn_up_sig: "हस्ताक्षर फोटो चुनें", lbl_stamp: "'SELF ATTESTED + आज की तारीख' स्टैंप जोड़ें",
+                lbl_sig_size: "हस्ताक्षर साइज़:", btn_save: "Signed PDF डाउनलोड करें",
+                foot_about: "हमारे बारे में", foot_guides: "परीक्षा गाइड", foot_privacy: "प्राइवेसी पॉलिसी", foot_terms: "नियम और शर्तें", foot_contact: "संपर्क करें", foot_safe: "🔒 100% सुरक्षित और प्राइवेट",
+                footer_sub: "अस्वीकरण: FormPhoto.in एक स्वतंत्र छात्र सहायता उपकरण है और किसी भी सरकारी भर्ती बोर्ड से संबद्ध नहीं है।"
+            },
+            en: {
+                nav_home: "Home", tab_sign_pdf: "Sign PDF", hero_pill: "Draw Live Signature & Self-Attested Stamp on PDF",
+                hero_title: "Sign PDF & Self-Attested Date Stamp", hero_sub: "Draw your signature directly on screen or upload an image, tap anywhere on a PDF page to place it, and download Signed PDF.",
+                drop_t: "Select PDF to Sign", drop_s: "100% private in browser — zero server uploads",
+                lbl_page: "Page:", lbl_tap: "Click/Tap on PDF page to move signature", lbl_draw: "1. Draw Signature Here:",
+                btn_clear_sig: "Clear", btn_up_sig: "Upload Sign Photo", lbl_stamp: "Include 'SELF ATTESTED + Today's Date' Stamp",
+                lbl_sig_size: "Signature Scale:", btn_save: "Download Signed PDF (.pdf)",
+                foot_about: "About Us", foot_guides: "Exam Guides", foot_privacy: "Privacy Policy", foot_terms: "Terms of Service", foot_contact: "Contact Us", foot_safe: "🔒 100% Secure & Private",
+                footer_sub: "Disclaimer: FormPhoto.in is an independent student assistance tool and is not affiliated with any government board."
+            }
+        };
+
+        let currentLang = localStorage.getItem('formphoto_lang') || 'gu';
+        let rawPdfBytes = null;
+        let pdfProxy = null;
+        let curPage = 1;
+        let pageRenderCanvas = document.createElement('canvas');
+        let sigXNorm = 0.72, sigYNorm = 0.84;
+        let inkColor = '#1e3a8a';
+        let drawing = false;
+        let hasDrawnSig = false;
+        let uploadedSigImg = null;
+        window.lastSignedPdfBytes = 0;
+
+        const sigPad = document.getElementById('sig-pad');
+        const sigCtx = sigPad.getContext('2d');
+        const placeCanvas = document.getElementById('pdf-place-canvas');
+        const pctx = placeCanvas.getContext('2d');
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('formphoto_lang', lang);
+            ['gu', 'hi', 'en'].forEach(l => {
+                const b = document.getElementById('lang-' + l);
+                if (b) b.className = (l === lang) ? 'px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active' : 'px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900';
+            });
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (I18N[lang] && I18N[lang][k]) el.textContent = I18N[lang][k];
+            });
+        }
+
+        function setInk(col) {
+            inkColor = col;
+        }
+
+        function clearSigPad() {
+            sigCtx.clearRect(0, 0, sigPad.width, sigPad.height);
+            uploadedSigImg = null;
+            hasDrawnSig = false;
+            redrawPlacePreview();
+        }
+
+        function getPadPt(e) {
+            const r = sigPad.getBoundingClientRect();
+            return {
+                x: ((e.clientX - r.left) * sigPad.width) / Math.max(1, r.width),
+                y: ((e.clientY - r.top) * sigPad.height) / Math.max(1, r.height)
+            };
+        }
+
+        sigPad.addEventListener('pointerdown', e => {
+            drawing = true;
+            uploadedSigImg = null;
+            hasDrawnSig = true;
+            const pt = getPadPt(e);
+            sigCtx.strokeStyle = inkColor;
+            sigCtx.lineWidth = 3.2;
+            sigCtx.lineCap = 'round';
+            sigCtx.lineJoin = 'round';
+            sigCtx.beginPath();
+            sigCtx.moveTo(pt.x, pt.y);
+            if (sigPad.setPointerCapture) sigPad.setPointerCapture(e.pointerId);
+        });
+        sigPad.addEventListener('pointermove', e => {
+            if (!drawing) return;
+            const pt = getPadPt(e);
+            sigCtx.lineTo(pt.x, pt.y);
+            sigCtx.stroke();
+        });
+        window.addEventListener('pointerup', () => {
+            if (drawing) { drawing = false; redrawPlacePreview(); }
+        });
+
+        document.getElementById('sig-img-input').addEventListener('change', e => {
+            const f = e.target.files[0];
+            if (!f) return;
+            const u = URL.createObjectURL(f);
+            const img = new Image();
+            img.onload = () => {
+                URL.revokeObjectURL(u);
+                sigCtx.clearRect(0, 0, sigPad.width, sigPad.height);
+                const sc = Math.min(sigPad.width / img.naturalWidth, sigPad.height / img.naturalHeight);
+                const dw = img.naturalWidth * sc, dh = img.naturalHeight * sc;
+                sigCtx.drawImage(img, (sigPad.width - dw) / 2, (sigPad.height - dh) / 2, dw, dh);
+                uploadedSigImg = img;
+                hasDrawnSig = true;
+                redrawPlacePreview();
+            };
+            img.src = u;
+        });
+
+        function buildStampCanvas() {
+            const c = document.createElement('canvas');
+            c.width = 420;
+            c.height = document.getElementById('stamp-toggle').checked ? 190 : 140;
+            const cctx = c.getContext('2d');
+            if (hasDrawnSig) {
+                cctx.drawImage(sigPad, 0, 0);
+            } else {
+                // Default subtle guide stroke if user hasn't drawn yet
+                cctx.strokeStyle = inkColor;
+                cctx.lineWidth = 3;
+                cctx.beginPath(); cctx.moveTo(60, 80); cctx.bezierCurveTo(140, 20, 220, 110, 340, 55); cctx.stroke();
+            }
+            if (document.getElementById('stamp-toggle').checked) {
+                const d = new Date();
+                const dateStr = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+                cctx.fillStyle = inkColor;
+                cctx.font = 'bold 20px "Plus Jakarta Sans", sans-serif';
+                cctx.textAlign = 'center';
+                cctx.fillText(`SELF ATTESTED • ${dateStr}`, 210, 172);
+            }
+            return c;
+        }
+
+        async function renderPdfPage(num) {
+            if (!pdfProxy) return;
+            curPage = num;
+            document.getElementById('page-ind').textContent = `${curPage} / ${pdfProxy.numPages}`;
+            const page = await pdfProxy.getPage(curPage);
+            const vp = page.getViewport({ scale: 1.4 });
+            pageRenderCanvas.width = vp.width;
+            pageRenderCanvas.height = vp.height;
+            await page.render({ canvasContext: pageRenderCanvas.getContext('2d'), viewport: vp }).promise;
+            redrawPlacePreview();
+        }
+
+        function redrawPlacePreview() {
+            if (!pdfProxy) return;
+            placeCanvas.width = pageRenderCanvas.width;
+            placeCanvas.height = pageRenderCanvas.height;
+            pctx.drawImage(pageRenderCanvas, 0, 0);
+            const stamp = buildStampCanvas();
+            const frac = (parseInt(document.getElementById('sig-size').value, 10) || 22) / 100;
+            const sw = Math.round(placeCanvas.width * frac);
+            const sh = Math.round(sw * (stamp.height / stamp.width));
+            const px = Math.round(sigXNorm * placeCanvas.width - sw / 2);
+            const py = Math.round(sigYNorm * placeCanvas.height - sh / 2);
+            pctx.drawImage(stamp, px, py, sw, sh);
+            pctx.strokeStyle = 'rgba(79, 70, 229, 0.55)';
+            pctx.setLineDash([5, 4]);
+            pctx.lineWidth = 2;
+            pctx.strokeRect(px, py, sw, sh);
+            pctx.setLineDash([]);
+        }
+
+        placeCanvas.addEventListener('pointerdown', e => {
+            if (!pdfProxy) return;
+            const r = placeCanvas.getBoundingClientRect();
+            sigXNorm = Math.max(0.08, Math.min(0.92, (e.clientX - r.left) / Math.max(1, r.width)));
+            sigYNorm = Math.max(0.08, Math.min(0.92, (e.clientY - r.top) / Math.max(1, r.height)));
+            redrawPlacePreview();
+        });
+
+        function prevPage() { if (pdfProxy && curPage > 1) renderPdfPage(curPage - 1); }
+        function nextPage() { if (pdfProxy && curPage < pdfProxy.numPages) renderPdfPage(curPage + 1); }
+
+        document.getElementById('sig-size').addEventListener('input', () => {
+            document.getElementById('sig-size-val').textContent = document.getElementById('sig-size').value + '%';
+            redrawPlacePreview();
+        });
+        document.getElementById('stamp-toggle').addEventListener('change', redrawPlacePreview);
+
+        document.getElementById('spdf-input').addEventListener('change', async e => {
+            const f = e.target.files[0];
+            if (!f || !window.pdfjsLib) return;
+            rawPdfBytes = new Uint8Array(await f.arrayBuffer());
+            pdfProxy = await pdfjsLib.getDocument({ data: rawPdfBytes.slice() }).promise;
+            document.getElementById('spdf-drop').classList.add('hidden');
+            document.getElementById('spdf-stage').classList.remove('hidden');
+            document.getElementById('save-signed-btn').disabled = false;
+            await renderPdfPage(1);
+        });
+
+        async function saveSignedPdf() {
+            if (!rawPdfBytes || !window.PDFLib) return null;
+            const doc = await PDFLib.PDFDocument.load(rawPdfBytes);
+            const stamp = buildStampCanvas();
+            const pngBlob = await new Promise(r => stamp.toBlob(r, 'image/png'));
+            const pngBytes = new Uint8Array(await pngBlob.arrayBuffer());
+            const embeddedPng = await doc.embedPng(pngBytes);
+
+            const page = doc.getPages()[curPage - 1];
+            const { width: pw, height: ph } = page.getSize();
+            const frac = (parseInt(document.getElementById('sig-size').value, 10) || 22) / 100;
+            const sw = pw * frac;
+            const sh = sw * (stamp.height / stamp.width);
+            const pdfX = Math.max(0, Math.min(pw - sw, sigXNorm * pw - sw / 2));
+            const pdfY = Math.max(0, Math.min(ph - sh, (1 - sigYNorm) * ph - sh / 2));
+
+            page.drawImage(embeddedPng, { x: pdfX, y: pdfY, width: sw, height: sh });
+            const outBytes = await doc.save();
+            window.lastSignedPdfBytes = outBytes.length;
+
+            const blob = new Blob([outBytes], { type: 'application/pdf' });
+            const u = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = u;
+            a.download = 'signed-document.pdf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(u), 2000);
+            return outBytes;
+        }
+        window.saveSignedPdf = saveSignedPdf;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            changeLanguage(currentLang);
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

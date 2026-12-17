@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="gu" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-adsense-account" content="ca-pub-6281788125402302">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6281788125402302" crossorigin="anonymous"></script>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Visual PDF Page Organizer (Reorder, Rotate, Delete &amp; PDF to JPG ZIP) | FormPhoto.in</title>
+    <meta name="description" content="Visually preview PDF pages as thumbnails, reorder pages, rotate 90°, delete unwanted pages, or export all PDF pages as HD JPG images inside a ZIP.">
+    <link rel="canonical" href="https://photoresizer-wine.vercel.app/pdf-organizer">
+    <meta property="og:title" content="PDF Page Organizer &amp; PDF to JPG Converter | FormPhoto.in">
+    <meta property="og:description" content="Rotate, delete, reorder PDF pages or convert PDF pages to JPGs in ZIP locally in your browser.">
+    <meta property="og:url" content="https://photoresizer-wine.vercel.app/pdf-organizer">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="zip-pdf-utils.js"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; background-color: #edf2f9; color: #1e293b; }
+        .clay-surface { background: #ffffff; border-radius: 28px; box-shadow: 12px 16px 32px rgba(165, 180, 205, 0.35), -8px -8px 24px rgba(255, 255, 255, 0.95); border: 1px solid rgba(255, 255, 255, 0.85); }
+        .clay-pill { background: #f1f5fb; border-radius: 9999px; box-shadow: 4px 6px 12px rgba(165, 180, 205, 0.25), -3px -3px 8px rgba(255, 255, 255, 0.9); }
+        .clay-box { background: #ffffff; border-radius: 22px; box-shadow: 6px 8px 18px rgba(165, 180, 205, 0.24), -4px -4px 12px rgba(255, 255, 255, 0.95); border: 1px solid rgba(226, 232, 240, 0.85); }
+        .clay-btn-active { background: #ffffff; border-radius: 12px; color: #2563eb; font-weight: 800; box-shadow: 4px 5px 10px rgba(165, 180, 205, 0.35); }
+        .clay-icon-bubble { border-radius: 20px; box-shadow: 6px 8px 16px rgba(165, 180, 205, 0.28); }
+        .clay-dropzone { background: #f8fafc; border-radius: 24px; border: 2px dashed #cbd5e1; transition: all 0.2s ease; }
+        .clay-action-btn { background: linear-gradient(135deg, #2563eb, #1d4ed8); border-radius: 18px; color: #ffffff; box-shadow: 6px 8px 20px rgba(37, 99, 235, 0.32); transition: all 0.2s ease; }
+        html, body { overflow-x: hidden; max-width: 100vw; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#edf2f9] text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+
+    <header class="sticky top-0 z-40 px-2 sm:px-4 py-2 sm:py-3">
+        <div class="max-w-6xl mx-auto clay-surface px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+            <a href="index.html" class="flex items-center space-x-2 sm:space-x-3 group min-w-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 clay-icon-bubble bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="layout-grid" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                </div>
+                <div class="truncate">
+                    <span class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900">FormPhoto<span class="text-blue-600">.in</span></span>
+                    <span class="hidden md:inline-block text-[10px] clay-pill px-2.5 py-0.5 font-bold ml-1.5 text-blue-700">PDF Organizer &amp; JPG</span>
+                </div>
+            </a>
+            <div class="flex items-center space-x-1.5 sm:space-x-3 flex-shrink-0">
+                <div class="clay-pill p-1 sm:p-1.5 flex items-center text-[11px] sm:text-xs font-semibold">
+                    <button onclick="changeLanguage('gu')" id="lang-gu" class="px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active">ગુજરાતી</button>
+                    <button onclick="changeLanguage('hi')" id="lang-hi" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">हिन्दी</button>
+                    <button onclick="changeLanguage('en')" id="lang-en" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">English</button>
+                </div>
+                <a href="index.html" class="hidden sm:flex text-xs font-bold text-slate-700 hover:text-blue-600 clay-pill px-3.5 py-1.5 transition items-center gap-1.5">
+                    <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="nav_home">હોમ પેજ</span>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-2 px-1 sm:px-2 overflow-x-auto no-scrollbar">
+            <div class="flex space-x-2 py-1 text-xs min-w-max">
+                <a href="pdf-organizer.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold bg-blue-600 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap">📑 <span data-i18n="tab_org">PDF Organizer</span></a>
+                <a href="pdf-sign-stamp.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">✍️ <span>Sign PDF</span></a>
+                <a href="pdf-compressor.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🗜️ <span>PDF Compressor</span></a>
+                <a href="photo-ocr.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🧠 <span>Photo OCR</span></a>
+                <a href="pdf-tools.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">📄 <span>Merge / Split</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-3 sm:px-4 py-6 sm:py-8 flex-grow w-full space-y-8">
+        <div class="text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-1.5 clay-pill bg-white px-3.5 py-1 text-xs font-bold text-blue-700 mb-2">
+                <span>📑</span> <span data-i18n="hero_pill">PDF પેજ ગોઠવો, Rotate કરો, Delete કરો &amp; JPG બનાવો</span>
+            </div>
+            <h1 class="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-i18n="hero_title">Visual PDF Page Organizer &amp; PDF to JPG (ZIP)</h1>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 font-medium" data-i18n="hero_sub">કોઈપણ PDF ના દરેક પેજને ફોટાની જેમ જુઓ: ક્રમ બદલો, આડું પેજ સીધું (`↻ 90°`) કરો, નકામા પેજ હટાવો અથવા બધા પેજને HD JPG ZIP માં કન્વર્ટ કરો.</p>
+        </div>
+
+        <div class="clay-surface p-4 sm:p-7 space-y-6">
+            <input type="file" id="org-input" accept="application/pdf,.pdf" class="hidden">
+            <div id="org-drop" onclick="document.getElementById('org-input').click()" class="clay-dropzone p-7 text-center cursor-pointer space-y-2 max-w-xl mx-auto">
+                <div class="w-14 h-14 clay-icon-bubble bg-blue-50 text-blue-600 flex items-center justify-center mx-auto">
+                    <i data-lucide="folder-kanban" class="w-7 h-7"></i>
+                </div>
+                <p class="text-sm font-extrabold text-slate-800" data-i18n="drop_t">ગોઠવવા કે JPG બનાવવા PDF પસંદ કરો</p>
+                <p class="text-[11px] text-slate-500" data-i18n="drop_s">૧૦૦% બ્રાઉઝરમાં જ પ્રોસેસ થાય છે</p>
+            </div>
+
+            <div id="org-bar" class="hidden flex flex-wrap items-center justify-between gap-3 clay-box p-4 bg-slate-50/70">
+                <span id="org-summary" class="text-xs sm:text-sm font-extrabold text-slate-800">0 Pages</span>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="saveOrganizedPdf()" class="clay-action-btn px-5 py-2.5 text-xs sm:text-sm font-extrabold cursor-pointer flex items-center gap-1.5">
+                        <i data-lucide="save" class="w-4 h-4"></i>
+                        <span data-i18n="btn_save_pdf">નવી PDF ડાઉનલોડ કરો</span>
+                    </button>
+                    <button type="button" onclick="exportAllJpgZip()" class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow flex items-center gap-1.5">
+                        <i data-lucide="archive" class="w-4 h-4"></i>
+                        <span data-i18n="btn_jpg_zip">બધા પેજ JPG ZIP બનાવો</span>
+                    </button>
+                    <button type="button" onclick="document.getElementById('org-input').click()" class="px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer" data-i18n="btn_chg">બીજી PDF</button>
+                </div>
+            </div>
+
+            <div id="org-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+        </div>
+    </main>
+
+    <footer class="mt-14 pb-8 text-slate-500 text-xs px-2 sm:px-4">
+        <div class="max-w-6xl mx-auto clay-surface px-4 sm:px-6 py-5 sm:py-6 flex flex-col gap-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                <span class="font-extrabold text-slate-900 text-sm">FormPhoto.in • PDF Organizer</span>
+                <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 font-semibold text-slate-600 text-xs">
+                    <a href="about.html" class="hover:text-blue-600 transition" data-i18n="foot_about">About Us</a><span>•</span>
+                    <a href="exam-photo-guides.html" class="hover:text-blue-600 transition" data-i18n="foot_guides">Exam Guides</a><span>•</span>
+                    <a href="privacy.html" class="hover:text-blue-600 transition" data-i18n="foot_privacy">Privacy Policy</a><span>•</span>
+                    <a href="terms.html" class="hover:text-blue-600 transition" data-i18n="foot_terms">Terms of Service</a><span>•</span>
+                    <a href="contact.html" class="hover:text-blue-600 transition" data-i18n="foot_contact">Contact Us</a>
+                </div>
+                <span class="text-emerald-600 font-bold text-xs" data-i18n="foot_safe">🔒 ૧૦૦% સેફ & પ્રાઇવેટ</span>
+            </div>
+            <div class="pt-3 border-t border-slate-200/60 text-center">
+                <p class="text-[11px] text-slate-500" data-i18n="footer_sub">ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+        const I18N = {
+            gu: {
+                nav_home: "હોમ પેજ", tab_org: "PDF Organizer", hero_pill: "PDF પેજ ગોઠવો, Rotate કરો, Delete કરો & JPG બનાવો",
+                hero_title: "Visual PDF Page Organizer & PDF to JPG (ZIP)", hero_sub: "PDF ના દરેક પેજને ફોટાની જેમ જુઓ: ક્રમ બદલો, આડું પેજ 90° ફેરવો, નકામા પેજ હટાવો અથવા બધા પેજ HD JPG ZIP બનાવો.",
+                drop_t: "ગોઠવવા કે JPG બનાવવા PDF પસંદ કરો", drop_s: "૧૦૦% બ્રાઉઝરમાં જ પ્રોસેસ થાય છે",
+                btn_save_pdf: "નવી PDF ડાઉનલોડ કરો", btn_jpg_zip: "બધા પેજ JPG ZIP બનાવો", btn_chg: "બીજી PDF",
+                foot_about: "અમારા વિશે", foot_guides: "પરીક્ષા ગાઇડ્સ", foot_privacy: "પ્રાઇવસી પોલિસી", foot_terms: "નિયમો અને શરતો", foot_contact: "સંપર્ક કરો", foot_safe: "🔒 ૧૦૦% સેફ & પ્રાઇવેટ",
+                footer_sub: "ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી."
+            },
+            hi: {
+                nav_home: "होम पेज", tab_org: "PDF Organizer", hero_pill: "PDF पेज व्यवस्थित करें, Rotate/Delete & JPG बनाएं",
+                hero_title: "Visual PDF Page Organizer & PDF to JPG (ZIP)", hero_sub: "PDF के सभी पेज थंबनेल में देखें: क्रम बदलें, 90° घुमाएँ, अनावश्यक पेज हटाएं या सभी पेज को HD JPG ZIP में बदलें।",
+                drop_t: "PDF फ़ाइल चुनें", drop_s: "100% ब्राउज़र में लोकल प्रोसेसिंग",
+                btn_save_pdf: "नई PDF डाउनलोड करें", btn_jpg_zip: "सभी पेज JPG ZIP बनाएं", btn_chg: "दूसरी PDF",
+                foot_about: "हमारे बारे में", foot_guides: "परीक्षा गाइड", foot_privacy: "प्राइवेसी पॉलिसी", foot_terms: "नियम और शर्तें", foot_contact: "संपर्क करें", foot_safe: "🔒 100% सुरक्षित और प्राइवेट",
+                footer_sub: "अस्वीकरण: FormPhoto.in एक स्वतंत्र छात्र सहायता उपकरण है और किसी भी सरकारी भर्ती बोर्ड से संबद्ध नहीं है।"
+            },
+            en: {
+                nav_home: "Home", tab_org: "PDF Organizer", hero_pill: "Reorder, Rotate, Delete PDF Pages & Export to JPG ZIP",
+                hero_title: "Visual PDF Page Organizer & PDF to JPG (ZIP)", hero_sub: "Inspect every PDF page as visual thumbnails: reorder, rotate 90°, remove pages, or batch export all pages as crisp JPGs in a ZIP.",
+                drop_t: "Select PDF to Organize or Convert", drop_s: "100% private local processing in your browser",
+                btn_save_pdf: "Download Organized PDF", btn_jpg_zip: "Export All as JPG ZIP", btn_chg: "Change PDF",
+                foot_about: "About Us", foot_guides: "Exam Guides", foot_privacy: "Privacy Policy", foot_terms: "Terms of Service", foot_contact: "Contact Us", foot_safe: "🔒 100% Secure & Private",
+                footer_sub: "Disclaimer: FormPhoto.in is an independent student assistance tool and is not affiliated with any government board."
+            }
+        };
+
+        let currentLang = localStorage.getItem('formphoto_lang') || 'gu';
+        let rawPdfBytes = null;
+        let pdfProxy = null;
+        let pageItems = []; // [{ origIdx (0-based), rot (0,90,180,270), thumbUrl }]
+        window.orgPageCount = 0;
+        window.lastOrganizedPdfBytes = 0;
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('formphoto_lang', lang);
+            ['gu', 'hi', 'en'].forEach(l => {
+                const b = document.getElementById('lang-' + l);
+                if (b) b.className = (l === lang) ? 'px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active' : 'px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900';
+            });
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (I18N[lang] && I18N[lang][k]) el.textContent = I18N[lang][k];
+            });
+        }
+
+        document.getElementById('org-input').addEventListener('change', async e => {
+            const f = e.target.files[0];
+            if (!f || !window.pdfjsLib) return;
+            rawPdfBytes = new Uint8Array(await f.arrayBuffer());
+            pdfProxy = await pdfjsLib.getDocument({ data: rawPdfBytes.slice() }).promise;
+            pageItems = [];
+            document.getElementById('org-drop').classList.add('hidden');
+            document.getElementById('org-bar').classList.remove('hidden');
+
+            for (let i = 1; i <= pdfProxy.numPages; i++) {
+                const p = await pdfProxy.getPage(i);
+                const vp = p.getViewport({ scale: 0.5 });
+                const c = document.createElement('canvas');
+                c.width = vp.width;
+                c.height = vp.height;
+                await p.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+                pageItems.push({ origIdx: i - 1, rot: 0, thumbUrl: c.toDataURL('image/jpeg', 0.8) });
+            }
+            window.orgPageCount = pageItems.length;
+            renderGrid();
+        });
+
+        function renderGrid() {
+            window.orgPageCount = pageItems.length;
+            document.getElementById('org-summary').textContent = `${pageItems.length} Active Pages`;
+            const grid = document.getElementById('org-grid');
+            grid.innerHTML = pageItems.map((it, idx) => `
+                <div class="clay-box p-3 space-y-2 flex flex-col justify-between">
+                    <div class="flex justify-between items-center text-[11px] font-extrabold text-slate-700">
+                        <span>Page ${idx + 1} (Orig #${it.origIdx + 1})</span>
+                        ${it.rot ? `<span class="text-blue-600">${it.rot}°</span>` : ''}
+                    </div>
+                    <div class="bg-slate-100 rounded-xl p-2 h-44 flex items-center justify-center overflow-hidden">
+                        <img src="${it.thumbUrl}" style="transform: rotate(${it.rot}deg)" class="max-h-full max-w-full object-contain transition-transform shadow-sm">
+                    </div>
+                    <div class="flex justify-between items-center gap-1 text-[11px] font-bold">
+                        <button type="button" onclick="moveItem(${idx}, -1)" class="px-2 py-1 rounded bg-slate-100 cursor-pointer">←</button>
+                        <button type="button" onclick="moveItem(${idx}, 1)" class="px-2 py-1 rounded bg-slate-100 cursor-pointer">→</button>
+                        <button type="button" onclick="rotateItem(${idx})" class="px-2 py-1 rounded bg-blue-50 text-blue-700 cursor-pointer">↻</button>
+                        <button type="button" onclick="downloadSingleJpg(${idx})" class="px-2 py-1 rounded bg-emerald-50 text-emerald-700 cursor-pointer">JPG</button>
+                        <button type="button" onclick="deleteItem(${idx})" class="px-2 py-1 rounded bg-rose-50 text-rose-700 cursor-pointer">✕</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function moveItem(idx, d) {
+            const ni = idx + d;
+            if (ni < 0 || ni >= pageItems.length) return;
+            [pageItems[idx], pageItems[ni]] = [pageItems[ni], pageItems[idx]];
+            renderGrid();
+        }
+        function rotateItem(idx) {
+            pageItems[idx].rot = (pageItems[idx].rot + 90) % 360;
+            renderGrid();
+        }
+        function deleteItem(idx) {
+            if (pageItems.length <= 1) return;
+            pageItems.splice(idx, 1);
+            renderGrid();
+        }
+
+        async function renderPageAsJpeg(item) {
+            const page = await pdfProxy.getPage(item.origIdx + 1);
+            const vp = page.getViewport({ scale: 2.0, rotation: (page.rotate + item.rot) % 360 });
+            const c = document.createElement('canvas');
+            c.width = vp.width;
+            c.height = vp.height;
+            const cctx = c.getContext('2d');
+            cctx.fillStyle = '#ffffff';
+            cctx.fillRect(0, 0, c.width, c.height);
+            await page.render({ canvasContext: cctx, viewport: vp }).promise;
+            const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92));
+            return new Uint8Array(await blob.arrayBuffer());
+        }
+
+        async function downloadSingleJpg(idx) {
+            if (!pdfProxy) return;
+            const bytes = await renderPageAsJpeg(pageItems[idx]);
+            const u = URL.createObjectURL(new Blob([bytes], { type: 'image/jpeg' }));
+            const a = document.createElement('a');
+            a.href = u;
+            a.download = `pdf-page-${idx + 1}.jpg`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(u), 2000);
+        }
+
+        async function exportAllJpgZip() {
+            if (!pdfProxy || !window.FormPhotoUtils) return null;
+            const files = [];
+            for (let i = 0; i < pageItems.length; i++) {
+                const bytes = await renderPageAsJpeg(pageItems[i]);
+                files.push({ name: `page-${i + 1}.jpg`, data: bytes });
+            }
+            const zipBlob = FormPhotoUtils.buildZip(files);
+            const u = URL.createObjectURL(zipBlob);
+            const a = document.createElement('a');
+            a.href = u;
+            a.download = 'pdf-pages-jpg.zip';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(u), 2000);
+            return zipBlob;
+        }
+        window.exportAllJpgZip = exportAllJpgZip;
+
+        async function saveOrganizedPdf() {
+            if (!rawPdfBytes || !pageItems.length || !window.PDFLib) return null;
+            const srcDoc = await PDFLib.PDFDocument.load(rawPdfBytes);
+            const outDoc = await PDFLib.PDFDocument.create();
+            for (const it of pageItems) {
+                const [copied] = await outDoc.copyPages(srcDoc, [it.origIdx]);
+                if (it.rot) {
+                    const prev = copied.getRotation().angle || 0;
+                    copied.setRotation(PDFLib.degrees((prev + it.rot) % 360));
+                }
+                outDoc.addPage(copied);
+            }
+            const outBytes = await outDoc.save();
+            window.lastOrganizedPdfBytes = outBytes.length;
+            const u = URL.createObjectURL(new Blob([outBytes], { type: 'application/pdf' }));
+            const a = document.createElement('a');
+            a.href = u;
+            a.download = 'organized-document.pdf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(u), 2000);
+            return outBytes;
+        }
+        window.saveOrganizedPdf = saveOrganizedPdf;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            changeLanguage(currentLang);
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

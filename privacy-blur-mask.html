@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="gu" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-adsense-account" content="ca-pub-6281788125402302">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6281788125402302" crossorigin="anonymous"></script>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Aadhaar Mask &amp; Screenshot Privacy Blur / Pixelate Tool | FormPhoto.in</title>
+    <meta name="description" content="Blur, pixelate, or blackout sensitive Aadhaar numbers, phone numbers, bank details, or faces from photos and screenshots locally inside your browser.">
+    <link rel="canonical" href="https://photoresizer-wine.vercel.app/privacy-blur-mask">
+    <meta property="og:title" content="Privacy Blur &amp; Aadhaar Masking Tool | FormPhoto.in">
+    <meta property="og:description" content="Hide sensitive numbers, OTPs, or faces with Pixelate, Blur, or Solid Mask 100% locally.">
+    <meta property="og:url" content="https://photoresizer-wine.vercel.app/privacy-blur-mask">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; background-color: #edf2f9; color: #1e293b; }
+        .clay-surface { background: #ffffff; border-radius: 28px; box-shadow: 12px 16px 32px rgba(165, 180, 205, 0.35), -8px -8px 24px rgba(255, 255, 255, 0.95); border: 1px solid rgba(255, 255, 255, 0.85); }
+        .clay-pill { background: #f1f5fb; border-radius: 9999px; box-shadow: 4px 6px 12px rgba(165, 180, 205, 0.25), -3px -3px 8px rgba(255, 255, 255, 0.9); }
+        .clay-box { background: #ffffff; border-radius: 22px; box-shadow: 6px 8px 18px rgba(165, 180, 205, 0.24), -4px -4px 12px rgba(255, 255, 255, 0.95); border: 1px solid rgba(226, 232, 240, 0.85); }
+        .clay-btn-active { background: #ffffff; border-radius: 12px; color: #2563eb; font-weight: 800; box-shadow: 4px 5px 10px rgba(165, 180, 205, 0.35); }
+        .clay-icon-bubble { border-radius: 20px; box-shadow: 6px 8px 16px rgba(165, 180, 205, 0.28); }
+        .clay-dropzone { background: #f8fafc; border-radius: 24px; border: 2px dashed #cbd5e1; transition: all 0.2s ease; }
+        .clay-action-btn { background: linear-gradient(135deg, #0f172a, #334155); border-radius: 18px; color: #ffffff; box-shadow: 6px 8px 20px rgba(15, 23, 42, 0.28); transition: all 0.2s ease; }
+        .clay-preset-btn { background: #f1f5fb; border-radius: 12px; box-shadow: 3px 4px 8px rgba(165, 180, 205, 0.25); }
+        .clay-preset-btn:hover, .clay-preset-btn.active { background: #0f172a; color: #ffffff; }
+        html, body { overflow-x: hidden; max-width: 100vw; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#edf2f9] text-slate-800 antialiased selection:bg-slate-800 selection:text-white">
+
+    <header class="sticky top-0 z-40 px-2 sm:px-4 py-2 sm:py-3">
+        <div class="max-w-6xl mx-auto clay-surface px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+            <a href="index.html" class="flex items-center space-x-2 sm:space-x-3 group min-w-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 clay-icon-bubble bg-gradient-to-tr from-slate-900 to-slate-700 text-white flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="eye-off" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                </div>
+                <div class="truncate">
+                    <span class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900">FormPhoto<span class="text-blue-600">.in</span></span>
+                    <span class="hidden md:inline-block text-[10px] clay-pill px-2.5 py-0.5 font-bold ml-1.5 text-slate-700">Privacy Blur &amp; Mask</span>
+                </div>
+            </a>
+            <div class="flex items-center space-x-1.5 sm:space-x-3 flex-shrink-0">
+                <div class="clay-pill p-1 sm:p-1.5 flex items-center text-[11px] sm:text-xs font-semibold">
+                    <button onclick="changeLanguage('gu')" id="lang-gu" class="px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active">ગુજરાતી</button>
+                    <button onclick="changeLanguage('hi')" id="lang-hi" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">हिन्दी</button>
+                    <button onclick="changeLanguage('en')" id="lang-en" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">English</button>
+                </div>
+                <a href="index.html" class="hidden sm:flex text-xs font-bold text-slate-700 hover:text-blue-600 clay-pill px-3.5 py-1.5 transition items-center gap-1.5">
+                    <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="nav_home">હોમ પેજ</span>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-2 px-1 sm:px-2 overflow-x-auto no-scrollbar">
+            <div class="flex space-x-2 py-1 text-xs min-w-max">
+                <a href="privacy-blur-mask.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold bg-slate-900 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap">🕶️ <span data-i18n="tab_blur">Privacy Blur &amp; Mask</span></a>
+                <a href="id-watermark.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🛡️ <span>ID Watermark</span></a>
+                <a href="exif-cleaner.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🧹 <span>EXIF Cleaner</span></a>
+                <a href="shadow-remover.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">✨ <span>Shadow Remover</span></a>
+                <a href="pdf-sign-stamp.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">✍️ <span>Sign PDF</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-3 sm:px-4 py-6 sm:py-8 flex-grow w-full space-y-8">
+        <div class="text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-1.5 clay-pill bg-white px-3.5 py-1 text-xs font-bold text-slate-800 mb-2">
+                <span>🕶️</span> <span data-i18n="hero_pill">Masked Aadhaar, નંબર &amp; પ્રાઇવેટ વિગત છુપાવો</span>
+            </div>
+            <h1 class="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-i18n="hero_title">Aadhaar Mask &amp; Privacy Blur Tool</h1>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 font-medium" data-i18n="hero_sub">આધાર કાર્ડના પહેલા 8 આંકડા, ફોન નંબર, બેંક એકાઉન્ટ નંબર કે ચહેરો Pixelate, Blur અથવા Black Box વડે સુરક્ષિત રીતે છુપાવો.</p>
+        </div>
+
+        <div class="clay-surface p-4 sm:p-7">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7 space-y-3">
+                    <input type="file" id="mask-input" accept="image/*" class="hidden">
+                    <div id="mask-drop" onclick="document.getElementById('mask-input').click()" class="clay-dropzone p-7 text-center cursor-pointer space-y-2">
+                        <div class="w-14 h-14 clay-icon-bubble bg-slate-100 text-slate-800 flex items-center justify-center mx-auto">
+                            <i data-lucide="shield-ban" class="w-7 h-7"></i>
+                        </div>
+                        <p class="text-sm font-extrabold text-slate-800" data-i18n="drop_t">આધાર કાર્ડ કે સ્ક્રીનશોટ પસંદ કરો</p>
+                        <p class="text-[11px] text-slate-500" data-i18n="drop_s">ફક્ત તમારા બ્રાઉઝરમાં જ પ્રોસેસ થાય છે</p>
+                    </div>
+
+                    <div id="mask-stage" class="hidden clay-box p-3 bg-slate-50 space-y-2">
+                        <div class="flex flex-wrap justify-between items-center gap-2 text-xs font-bold text-slate-700">
+                            <span data-i18n="lbl_paint">નંબર કે ભાગ છુપાવવા ફોટા પર આંગળી ફેરવો / બોક્સ ખેંચો:</span>
+                            <button type="button" onclick="document.getElementById('mask-input').click()" class="text-blue-600 hover:underline cursor-pointer" data-i18n="btn_chg">બીજો ફોટો</button>
+                        </div>
+                        <div class="bg-slate-900 rounded-xl p-2 flex justify-center">
+                            <canvas id="mask-canvas" class="max-w-full max-h-[400px] touch-none select-none cursor-crosshair rounded"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="clay-box p-4 space-y-3">
+                        <span class="text-xs font-extrabold text-slate-800 block" data-i18n="lbl_mode">છુપાવવાની રીત (Privacy Mode):</span>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button type="button" onclick="setMaskStyle('pixel', this)" class="ms-btn clay-preset-btn active py-2 text-[11px] font-bold cursor-pointer">🔲 Pixelate</button>
+                            <button type="button" onclick="setMaskStyle('black', this)" class="ms-btn clay-preset-btn py-2 text-[11px] font-bold text-slate-700 cursor-pointer">⬛ Solid Mask</button>
+                            <button type="button" onclick="setMaskStyle('blur', this)" class="ms-btn clay-preset-btn py-2 text-[11px] font-bold text-slate-700 cursor-pointer">🌫️ Soft Blur</button>
+                        </div>
+
+                        <span class="text-xs font-extrabold text-slate-800 block pt-1" data-i18n="lbl_shape">ડ્રોઇંગ મોડ (Tool):</span>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="setShape('box', this)" class="sh-btn clay-preset-btn active py-1.5 text-xs font-bold cursor-pointer" data-i18n="sh_box">▭ Box Drag</button>
+                            <button type="button" onclick="setShape('brush', this)" class="sh-btn clay-preset-btn py-1.5 text-xs font-bold text-slate-700 cursor-pointer" data-i18n="sh_brush">🖌️ Free Brush</button>
+                        </div>
+
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-[11px] font-bold text-slate-700">
+                                <span data-i18n="lbl_bsize">બ્રશ સાઇઝ / બ્લોક તીવ્રતા:</span>
+                                <span id="bsize-val" class="text-slate-900">24</span>
+                            </div>
+                            <input type="range" id="bsize-slider" min="10" max="60" value="24" class="w-full accent-slate-800 cursor-pointer">
+                        </div>
+
+                        <div class="flex gap-2 pt-1">
+                            <button type="button" onclick="undoMask()" class="flex-1 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer" data-i18n="btn_undo">↩️ Undo</button>
+                            <button type="button" onclick="resetMaskAll()" class="flex-1 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer" data-i18n="btn_reset">Reset All</button>
+                        </div>
+                    </div>
+
+                    <div class="clay-box p-3 text-xs font-bold text-slate-600 flex justify-between">
+                        <span data-i18n="lbl_out">તૈયાર સાઇઝ:</span>
+                        <span id="mask-kb" class="text-slate-900 font-extrabold">0 KB</span>
+                    </div>
+
+                    <button id="mask-dl-btn" disabled onclick="downloadMasked()" class="w-full clay-action-btn py-3.5 px-6 text-sm font-extrabold flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer">
+                        <i data-lucide="download" class="w-5 h-5"></i>
+                        <span data-i18n="btn_dl">સુરક્ષિત Masked JPG ડાઉનલોડ કરો</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-14 pb-8 text-slate-500 text-xs px-2 sm:px-4">
+        <div class="max-w-6xl mx-auto clay-surface px-4 sm:px-6 py-5 sm:py-6 flex flex-col gap-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                <span class="font-extrabold text-slate-900 text-sm">FormPhoto.in • Privacy Blur &amp; Mask</span>
+                <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 font-semibold text-slate-600 text-xs">
+                    <a href="about.html" class="hover:text-blue-600 transition" data-i18n="foot_about">About Us</a><span>•</span>
+                    <a href="exam-photo-guides.html" class="hover:text-blue-600 transition" data-i18n="foot_guides">Exam Guides</a><span>•</span>
+                    <a href="privacy.html" class="hover:text-blue-600 transition" data-i18n="foot_privacy">Privacy Policy</a><span>•</span>
+                    <a href="terms.html" class="hover:text-blue-600 transition" data-i18n="foot_terms">Terms of Service</a><span>•</span>
+                    <a href="contact.html" class="hover:text-blue-600 transition" data-i18n="foot_contact">Contact Us</a>
+                </div>
+                <span class="text-emerald-600 font-bold text-xs" data-i18n="foot_safe">🔒 ૧૦૦% સેફ & પ્રાઇવેટ</span>
+            </div>
+            <div class="pt-3 border-t border-slate-200/60 text-center">
+                <p class="text-[11px] text-slate-500" data-i18n="footer_sub">ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const I18N = {
+            gu: {
+                nav_home: "હોમ પેજ", tab_blur: "Privacy Blur & Mask", hero_pill: "Masked Aadhaar, નંબર & પ્રાઇવેટ વિગત છુપાવો",
+                hero_title: "Aadhaar Mask & Privacy Blur Tool", hero_sub: "આધાર કાર્ડના પહેલા 8 આંકડા, ફોન નંબર કે ચહેરો Pixelate, Blur અથવા Black Box વડે સુરક્ષિત રીતે છુપાવો.",
+                drop_t: "આધાર કાર્ડ કે સ્ક્રીનશોટ પસંદ કરો", drop_s: "ફક્ત તમારા બ્રાઉઝરમાં જ પ્રોસેસ થાય છે",
+                lbl_paint: "નંબર છુપાવવા ફોટા પર બોક્સ ખેંચો / બ્રશ ફેરવો:", btn_chg: "બીજો ફોટો", lbl_mode: "છુપાવવાની રીત:",
+                lbl_shape: "ડ્રોઇંગ મોડ:", sh_box: "▭ Box Drag", sh_brush: "🖌️ Free Brush", lbl_bsize: "બ્રશ સાઇઝ:",
+                btn_undo: "↩️ Undo", btn_reset: "Reset All", lbl_out: "તૈયાર સાઇઝ:", btn_dl: "સુરક્ષિત Masked JPG ડાઉનલોડ કરો",
+                foot_about: "અમારા વિશે", foot_guides: "પરીક્ષા ગાઇડ્સ", foot_privacy: "પ્રાઇવસી પોલિસી", foot_terms: "નિયમો અને શરતો", foot_contact: "સંપર્ક કરો", foot_safe: "🔒 ૧૦૦% સેફ & પ્રાઇવેટ",
+                footer_sub: "ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી."
+            },
+            hi: {
+                nav_home: "होम पेज", tab_blur: "Privacy Blur & Mask", hero_pill: "Masked Aadhaar, नंबर और प्राइवेट जानकारी छुपाएं",
+                hero_title: "Aadhaar Mask & Privacy Blur Tool", hero_sub: "आधार कार्ड के पहले 8 अंक, मोबाइल नंबर या चेहरा Pixelate, Blur या Black Mask से सुरक्षित छुपाएं।",
+                drop_t: "आधार कार्ड या स्क्रीनशॉट चुनें", drop_s: "केवल आपके ब्राउज़र में प्रोसेस होता है",
+                lbl_paint: "नंबर छुपाने के लिए बॉक्स खींचें / ब्रश चलाएं:", btn_chg: "दूसरी फोटो", lbl_mode: "छुपाने का तरीका:",
+                lbl_shape: "ड्रॉइंग मोड:", sh_box: "▭ Box Drag", sh_brush: "🖌️ Free Brush", lbl_bsize: "ब्रश साइज़:",
+                btn_undo: "↩️ Undo", btn_reset: "Reset All", lbl_out: "तैयार साइज़:", btn_dl: "सुरक्षित Masked JPG डाउनलोड करें",
+                foot_about: "हमारे बारे में", foot_guides: "परीक्षा गाइड", foot_privacy: "प्राइवेसी पॉलिसी", foot_terms: "नियम और शर्तें", foot_contact: "संपर्क करें", foot_safe: "🔒 100% सुरक्षित और प्राइवेट",
+                footer_sub: "अस्वीकरण: FormPhoto.in एक स्वतंत्र छात्र सहायता उपकरण है और किसी भी सरकारी भर्ती बोर्ड से संबद्ध नहीं है।"
+            },
+            en: {
+                nav_home: "Home", tab_blur: "Privacy Blur & Mask", hero_pill: "Mask Aadhaar Digits, Phone Numbers & Sensitive Regions",
+                hero_title: "Aadhaar Mask & Privacy Blur Tool", hero_sub: "Pixelate, blur, or blackout first 8 Aadhaar digits, phone numbers, or faces completely locally inside your browser.",
+                drop_t: "Select Aadhaar, Document, or Screenshot", drop_s: "100% local privacy — never uploaded",
+                lbl_paint: "Drag a box or brush over sensitive text:", btn_chg: "Change Photo", lbl_mode: "Redaction Style:",
+                lbl_shape: "Drawing Tool:", sh_box: "▭ Box Drag", sh_brush: "🖌️ Free Brush", lbl_bsize: "Brush / Block Size:",
+                btn_undo: "↩️ Undo", btn_reset: "Reset All", lbl_out: "Ready Size:", btn_dl: "Download Masked JPG",
+                foot_about: "About Us", foot_guides: "Exam Guides", foot_privacy: "Privacy Policy", foot_terms: "Terms of Service", foot_contact: "Contact Us", foot_safe: "🔒 100% Secure & Private",
+                footer_sub: "Disclaimer: FormPhoto.in is an independent student assistance tool and is not affiliated with any government board."
+            }
+        };
+
+        let currentLang = localStorage.getItem('formphoto_lang') || 'gu';
+        let baseImg = null;
+        let maskStyle = 'pixel';
+        let drawShape = 'box';
+        let operations = []; // [{ style, shape, rect:{x,y,w,h} | pts:[{x,y}], radius }]
+        let activeOp = null;
+        let cleanBlob = null;
+        window.maskedBytes = 0;
+
+        const maskCanvas = document.getElementById('mask-canvas');
+        const mctx = maskCanvas.getContext('2d');
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('formphoto_lang', lang);
+            ['gu', 'hi', 'en'].forEach(l => {
+                const b = document.getElementById('lang-' + l);
+                if (b) b.className = (l === lang) ? 'px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active' : 'px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900';
+            });
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (I18N[lang] && I18N[lang][k]) el.textContent = I18N[lang][k];
+            });
+        }
+
+        function setMaskStyle(s, btn) {
+            maskStyle = s;
+            document.querySelectorAll('.ms-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+        }
+        function setShape(s, btn) {
+            drawShape = s;
+            document.querySelectorAll('.sh-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+        }
+
+        document.getElementById('bsize-slider').addEventListener('input', () => {
+            document.getElementById('bsize-val').textContent = document.getElementById('bsize-slider').value;
+        });
+
+        function applyPixelate(rx, ry, rw, rh, blockSize) {
+            const x = Math.max(0, Math.round(rx)), y = Math.max(0, Math.round(ry));
+            const w = Math.max(2, Math.min(maskCanvas.width - x, Math.round(rw)));
+            const h = Math.max(2, Math.min(maskCanvas.height - y, Math.round(rh)));
+            const b = Math.max(8, Math.round(blockSize * 0.65));
+            const sw = Math.max(1, Math.round(w / b)), sh = Math.max(1, Math.round(h / b));
+            const tmp = document.createElement('canvas');
+            tmp.width = sw; tmp.height = sh;
+            tmp.getContext('2d').drawImage(maskCanvas, x, y, w, h, 0, 0, sw, sh);
+            mctx.save();
+            mctx.imageSmoothingEnabled = false;
+            mctx.drawImage(tmp, 0, 0, sw, sh, x, y, w, h);
+            mctx.restore();
+        }
+
+        function renderAll(previewOp) {
+            if (!baseImg) return;
+            mctx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+            mctx.drawImage(baseImg, 0, 0, maskCanvas.width, maskCanvas.height);
+            const list = previewOp ? [...operations, previewOp] : operations;
+            for (const op of list) {
+                if (op.shape === 'box') {
+                    const rx = Math.min(op.x0, op.x1), ry = Math.min(op.y0, op.y1);
+                    const rw = Math.abs(op.x1 - op.x0), rh = Math.abs(op.y1 - op.y0);
+                    if (rw < 4 || rh < 4) continue;
+                    if (op.style === 'black') {
+                        mctx.fillStyle = '#0f172a';
+                        mctx.fillRect(rx, ry, rw, rh);
+                    } else if (op.style === 'blur') {
+                        mctx.save();
+                        mctx.beginPath(); mctx.rect(rx, ry, rw, rh); mctx.clip();
+                        mctx.filter = 'blur(12px)';
+                        mctx.drawImage(maskCanvas, 0, 0);
+                        mctx.restore();
+                    } else {
+                        applyPixelate(rx, ry, rw, rh, op.size);
+                    }
+                } else {
+                    for (const pt of op.pts) {
+                        const r = op.size;
+                        if (op.style === 'black') {
+                            mctx.fillStyle = '#0f172a';
+                            mctx.beginPath(); mctx.arc(pt.x, pt.y, r, 0, Math.PI * 2); mctx.fill();
+                        } else if (op.style === 'blur') {
+                            mctx.save();
+                            mctx.beginPath(); mctx.arc(pt.x, pt.y, r, 0, Math.PI * 2); mctx.clip();
+                            mctx.filter = 'blur(10px)';
+                            mctx.drawImage(maskCanvas, 0, 0);
+                            mctx.restore();
+                        } else {
+                            applyPixelate(pt.x - r, pt.y - r, r * 2, r * 2, op.size);
+                        }
+                    }
+                }
+            }
+        }
+
+        async function exportMaskedBlob() {
+            if (!baseImg) return;
+            const b = await new Promise(r => maskCanvas.toBlob(r, 'image/jpeg', 0.92));
+            if (b) {
+                cleanBlob = b;
+                window.maskedBytes = b.size;
+                document.getElementById('mask-kb').textContent = `${(b.size / 1024).toFixed(1)} KB`;
+                document.getElementById('mask-dl-btn').disabled = false;
+            }
+        }
+
+        function getPt(e) {
+            const r = maskCanvas.getBoundingClientRect();
+            return {
+                x: Math.max(0, Math.min(maskCanvas.width, ((e.clientX - r.left) * maskCanvas.width) / Math.max(1, r.width))),
+                y: Math.max(0, Math.min(maskCanvas.height, ((e.clientY - r.top) * maskCanvas.height) / Math.max(1, r.height)))
+            };
+        }
+
+        maskCanvas.addEventListener('pointerdown', e => {
+            if (!baseImg) return;
+            const pt = getPt(e);
+            const size = parseInt(document.getElementById('bsize-slider').value, 10) || 24;
+            if (drawShape === 'box') {
+                activeOp = { shape: 'box', style: maskStyle, size, x0: pt.x, y0: pt.y, x1: pt.x, y1: pt.y };
+            } else {
+                activeOp = { shape: 'brush', style: maskStyle, size, pts: [pt] };
+            }
+            if (maskCanvas.setPointerCapture) maskCanvas.setPointerCapture(e.pointerId);
+            renderAll(activeOp);
+        });
+        maskCanvas.addEventListener('pointermove', e => {
+            if (!activeOp) return;
+            const pt = getPt(e);
+            if (activeOp.shape === 'box') { activeOp.x1 = pt.x; activeOp.y1 = pt.y; }
+            else { activeOp.pts.push(pt); }
+            renderAll(activeOp);
+        });
+        window.addEventListener('pointerup', () => {
+            if (!activeOp) return;
+            operations.push(activeOp);
+            activeOp = null;
+            renderAll(null);
+            exportMaskedBlob();
+        });
+
+        function undoMask() {
+            operations.pop();
+            renderAll(null);
+            exportMaskedBlob();
+        }
+        function resetMaskAll() {
+            operations = [];
+            renderAll(null);
+            exportMaskedBlob();
+        }
+
+        document.getElementById('mask-input').addEventListener('change', e => {
+            const f = e.target.files[0];
+            if (!f) return;
+            const u = URL.createObjectURL(f);
+            const img = new Image();
+            img.onload = async () => {
+                URL.revokeObjectURL(u);
+                baseImg = img;
+                operations = [];
+                const maxD = 1400;
+                const sc = Math.min(1, maxD / Math.max(img.naturalWidth, img.naturalHeight));
+                maskCanvas.width = Math.max(60, Math.round(img.naturalWidth * sc));
+                maskCanvas.height = Math.max(60, Math.round(img.naturalHeight * sc));
+                document.getElementById('mask-drop').classList.add('hidden');
+                document.getElementById('mask-stage').classList.remove('hidden');
+                renderAll(null);
+                await exportMaskedBlob();
+            };
+            img.src = u;
+        });
+
+        function downloadMasked() {
+            if (!cleanBlob) return;
+            const u = URL.createObjectURL(cleanBlob);
+            const a = document.createElement('a');
+            a.href = u;
+            a.download = 'masked-private-photo.jpg';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(u), 2000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            changeLanguage(currentLang);
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
