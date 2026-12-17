@@ -248,8 +248,13 @@
             img.src = u;
         });
 
+        let tdDebounce = null;
         ['ink-clean-toggle', 'td-kb'].forEach(id => {
-            document.getElementById(id).addEventListener('input', () => { if (currentImg) renderTd(); });
+            document.getElementById(id).addEventListener('input', () => {
+                if (!currentImg) return;
+                clearTimeout(tdDebounce);
+                tdDebounce = setTimeout(renderTd, 140);
+            });
         });
 
         async function renderTd() {

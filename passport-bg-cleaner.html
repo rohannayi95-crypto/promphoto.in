@@ -295,6 +295,10 @@
             img.src = url;
         });
 
+        let curOutImg = null;
+        let encodeTimer = null;
+        let rafBgPending = false;
+
         function paintAt(clientX, clientY) {
             if (!origData) return;
             const rect = bgCanvas.getBoundingClientRect();
@@ -308,41 +312,68 @@
             }
             const radius = Math.max(8, Math.round(workW * 0.035));
             const val = activeTool === 'erase' ? 1 : 2;
-            for (let dy = -radius; dy <= radius; dy++) {
-                const y = py + dy;
-                if (y < 0 || y >= workH) continue;
-                for (let dx = -radius; dx <= radius; dx++) {
-                    const x = px + dx;
-                    if (x < 0 || x >= workW) continue;
-                    if (dx * dx + dy * dy <= radius * radius) {
-                        manualMask[y * workW + x] = val;
+            const [br, bg, bb] = hexToRgb(backdropHex);
+            const src = origData.data;
+            if (!curOutImg) curOutImg = bgCtx.getImageData(0, 0, workW, workH);
+            const dst = curOutImg.data;
+            const rSq = radius * radius;
+            const minX = Math.max(0, px - radius), maxX = Math.min(workW - 1, px + radius);
+            const minY = Math.max(0, py - radius), maxY = Math.min(workH - 1, py + radius);
+
+            for (let y = minY; y <= maxY; y++) {
+                const dy = y - py;
+                for (let x = minX; x <= maxX; x++) {
+                    const dx = x - px;
+                    if (dx * dx + dy * dy <= rSq) {
+                        const p = y * workW + x;
+                        manualMask[p] = val;
+                        const i = p * 4;
+                        if (val === 1) {
+                            dst[i] = br; dst[i + 1] = bg; dst[i + 2] = bb; dst[i + 3] = 255;
+                        } else {
+                            dst[i] = src[i]; dst[i + 1] = src[i + 1]; dst[i + 2] = src[i + 2]; dst[i + 3] = 255;
+                        }
                     }
                 }
             }
-            renderBgClean();
+            bgCtx.putImageData(curOutImg, 0, 0, minX, minY, maxX - minX + 1, maxY - minY + 1);
+            scheduleBgEncode();
         }
 
         bgCanvas.addEventListener('pointerdown', e => { drawing = true; paintAt(e.clientX, e.clientY); });
         bgCanvas.addEventListener('pointermove', e => { if (drawing && activeTool !== 'pick') paintAt(e.clientX, e.clientY); });
-        window.addEventListener('pointerup', () => { drawing = false; });
+        window.addEventListener('pointerup', () => {
+            if (drawing) {
+                drawing = false;
+                scheduleBgEncode();
+            }
+        });
 
         ['tol-slider', 'feather-slider', 'bg-kb'].forEach(id => {
             document.getElementById(id).addEventListener('input', () => {
                 document.getElementById('tol-val').textContent = document.getElementById('tol-slider').value;
                 document.getElementById('feather-val').textContent = document.getElementById('feather-slider').value;
-                renderBgClean();
+                if (id === 'bg-kb') { scheduleBgEncode(); return; }
+                if (!rafBgPending) {
+                    rafBgPending = true;
+                    requestAnimationFrame(() => {
+                        rafBgPending = false;
+                        renderBgPixels();
+                        scheduleBgEncode();
+                    });
+                }
             });
         });
 
-        async function renderBgClean() {
+        function renderBgPixels() {
             if (!origData) return;
             const tol = parseInt(document.getElementById('tol-slider').value, 10) * 1.9;
             const feather = Math.max(1, parseInt(document.getElementById('feather-slider').value, 10) * 10);
             const [br, bg, bb] = hexToRgb(backdropHex);
             const [sr, sg, sb] = sampleRgb;
             const src = origData.data;
-            const outImg = bgCtx.createImageData(workW, workH);
-            const dst = outImg.data;
+            if (!curOutImg) curOutImg = bgCtx.createImageData(workW, workH);
+            const dst = curOutImg.data;
 
             for (let i = 0, p = 0; i < src.length; i += 4, p++) {
                 const m = manualMask[p];
@@ -366,8 +397,16 @@
                     }
                 }
             }
-            bgCtx.putImageData(outImg, 0, 0);
+            bgCtx.putImageData(curOutImg, 0, 0);
+        }
 
+        function scheduleBgEncode() {
+            clearTimeout(encodeTimer);
+            encodeTimer = setTimeout(encodeBgBlob, 180);
+        }
+
+        async function encodeBgBlob() {
+            if (!origData) return;
             const maxBytes = (parseInt(document.getElementById('bg-kb').value, 10) || 50) * 1024;
             let bestBlob = null, low = 0.08, high = 0.96;
             for (let s = 0; s < 6; s++) {
@@ -384,6 +423,11 @@
                 document.getElementById('bg-size-val').textContent = `${(bestBlob.size / 1024).toFixed(1)} KB`;
                 document.getElementById('bg-dl-btn').disabled = false;
             }
+        }
+
+        async function renderBgClean() {
+            renderBgPixels();
+            await encodeBgBlob();
         }
 
         function downloadCleanBg() {

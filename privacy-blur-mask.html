@@ -236,66 +236,86 @@
             document.getElementById('bsize-val').textContent = document.getElementById('bsize-slider').value;
         });
 
-        function applyPixelate(rx, ry, rw, rh, blockSize) {
-            const x = Math.max(0, Math.round(rx)), y = Math.max(0, Math.round(ry));
-            const w = Math.max(2, Math.min(maskCanvas.width - x, Math.round(rw)));
-            const h = Math.max(2, Math.min(maskCanvas.height - y, Math.round(rh)));
-            const b = Math.max(8, Math.round(blockSize * 0.65));
-            const sw = Math.max(1, Math.round(w / b)), sh = Math.max(1, Math.round(h / b));
-            const tmp = document.createElement('canvas');
-            tmp.width = sw; tmp.height = sh;
-            tmp.getContext('2d').drawImage(maskCanvas, x, y, w, h, 0, 0, sw, sh);
-            mctx.save();
-            mctx.imageSmoothingEnabled = false;
-            mctx.drawImage(tmp, 0, 0, sw, sh, x, y, w, h);
-            mctx.restore();
-        }
+        const bakedCanvas = document.createElement('canvas');
+        const bctx = bakedCanvas.getContext('2d');
+        let rafMaskPending = false;
 
-        function renderAll(previewOp) {
-            if (!baseImg) return;
-            mctx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
-            mctx.drawImage(baseImg, 0, 0, maskCanvas.width, maskCanvas.height);
-            const list = previewOp ? [...operations, previewOp] : operations;
-            for (const op of list) {
-                if (op.shape === 'box') {
-                    const rx = Math.min(op.x0, op.x1), ry = Math.min(op.y0, op.y1);
-                    const rw = Math.abs(op.x1 - op.x0), rh = Math.abs(op.y1 - op.y0);
-                    if (rw < 4 || rh < 4) continue;
-                    if (op.style === 'black') {
-                        mctx.fillStyle = '#0f172a';
-                        mctx.fillRect(rx, ry, rw, rh);
-                    } else if (op.style === 'blur') {
-                        mctx.save();
-                        mctx.beginPath(); mctx.rect(rx, ry, rw, rh); mctx.clip();
-                        mctx.filter = 'blur(12px)';
-                        mctx.drawImage(maskCanvas, 0, 0);
-                        mctx.restore();
-                    } else {
-                        applyPixelate(rx, ry, rw, rh, op.size);
-                    }
+        function applySingleOpToCtx(targetCtx, targetCanvas, op) {
+            if (op.shape === 'box') {
+                const rx = Math.min(op.x0, op.x1), ry = Math.min(op.y0, op.y1);
+                const rw = Math.abs(op.x1 - op.x0), rh = Math.abs(op.y1 - op.y0);
+                if (rw < 4 || rh < 4) return;
+                if (op.style === 'black') {
+                    targetCtx.fillStyle = '#0f172a';
+                    targetCtx.fillRect(rx, ry, rw, rh);
+                } else if (op.style === 'blur') {
+                    targetCtx.save();
+                    targetCtx.beginPath(); targetCtx.rect(rx, ry, rw, rh); targetCtx.clip();
+                    targetCtx.filter = 'blur(12px)';
+                    targetCtx.drawImage(targetCanvas, 0, 0);
+                    targetCtx.restore();
                 } else {
-                    for (const pt of op.pts) {
-                        const r = op.size;
-                        if (op.style === 'black') {
-                            mctx.fillStyle = '#0f172a';
-                            mctx.beginPath(); mctx.arc(pt.x, pt.y, r, 0, Math.PI * 2); mctx.fill();
-                        } else if (op.style === 'blur') {
-                            mctx.save();
-                            mctx.beginPath(); mctx.arc(pt.x, pt.y, r, 0, Math.PI * 2); mctx.clip();
-                            mctx.filter = 'blur(10px)';
-                            mctx.drawImage(maskCanvas, 0, 0);
-                            mctx.restore();
-                        } else {
-                            applyPixelate(pt.x - r, pt.y - r, r * 2, r * 2, op.size);
-                        }
+                    applyPixelate(rx, ry, rw, rh, op.size, targetCtx, targetCanvas);
+                }
+            } else {
+                for (const pt of op.pts) {
+                    const r = op.size;
+                    if (op.style === 'black') {
+                        targetCtx.fillStyle = '#0f172a';
+                        targetCtx.beginPath(); targetCtx.arc(pt.x, pt.y, r, 0, Math.PI * 2); targetCtx.fill();
+                    } else if (op.style === 'blur') {
+                        applyPixelate(pt.x - r, pt.y - r, r * 2, r * 2, Math.max(12, Math.round(op.size * 0.45)), targetCtx, targetCanvas);
+                    } else {
+                        applyPixelate(pt.x - r, pt.y - r, r * 2, r * 2, op.size, targetCtx, targetCanvas);
                     }
                 }
             }
         }
 
+        function applyPixelate(rx, ry, rw, rh, blockSize, targetCtx = mctx, targetCanvas = maskCanvas) {
+            const x = Math.max(0, Math.round(rx)), y = Math.max(0, Math.round(ry));
+            const w = Math.max(2, Math.min(targetCanvas.width - x, Math.round(rw)));
+            const h = Math.max(2, Math.min(targetCanvas.height - y, Math.round(rh)));
+            const b = Math.max(8, Math.round(blockSize * 0.65));
+            const sw = Math.max(1, Math.round(w / b)), sh = Math.max(1, Math.round(h / b));
+            const tmp = document.createElement('canvas');
+            tmp.width = sw; tmp.height = sh;
+            tmp.getContext('2d').drawImage(targetCanvas, x, y, w, h, 0, 0, sw, sh);
+            targetCtx.save();
+            targetCtx.imageSmoothingEnabled = false;
+            targetCtx.drawImage(tmp, 0, 0, sw, sh, x, y, w, h);
+            targetCtx.restore();
+        }
+
+        function rebuildBaked() {
+            if (!baseImg) return;
+            bakedCanvas.width = maskCanvas.width;
+            bakedCanvas.height = maskCanvas.height;
+            bctx.clearRect(0, 0, bakedCanvas.width, bakedCanvas.height);
+            bctx.drawImage(baseImg, 0, 0, bakedCanvas.width, bakedCanvas.height);
+            for (const op of operations) applySingleOpToCtx(bctx, bakedCanvas, op);
+            mctx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+            mctx.drawImage(bakedCanvas, 0, 0);
+        }
+
+        function renderLivePreview(op) {
+            mctx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+            mctx.drawImage(bakedCanvas, 0, 0);
+            if (!op) return;
+            if (op.shape === 'box') {
+                const rx = Math.min(op.x0, op.x1), ry = Math.min(op.y0, op.y1);
+                const rw = Math.abs(op.x1 - op.x0), rh = Math.abs(op.y1 - op.y0);
+                mctx.fillStyle = 'rgba(15, 23, 42, 0.35)';
+                mctx.fillRect(rx, ry, rw, rh);
+                mctx.strokeStyle = '#38bdf8';
+                mctx.lineWidth = 2;
+                mctx.strokeRect(rx, ry, rw, rh);
+            }
+        }
+
         async function exportMaskedBlob() {
             if (!baseImg) return;
-            const b = await new Promise(r => maskCanvas.toBlob(r, 'image/jpeg', 0.92));
+            const b = await new Promise(r => maskCanvas.toBlob(r, 'image/jpeg', 0.90));
             if (b) {
                 cleanBlob = b;
                 window.maskedBytes = b.size;
@@ -318,35 +338,44 @@
             const size = parseInt(document.getElementById('bsize-slider').value, 10) || 24;
             if (drawShape === 'box') {
                 activeOp = { shape: 'box', style: maskStyle, size, x0: pt.x, y0: pt.y, x1: pt.x, y1: pt.y };
+                renderLivePreview(activeOp);
             } else {
                 activeOp = { shape: 'brush', style: maskStyle, size, pts: [pt] };
+                applySingleOpToCtx(mctx, maskCanvas, { shape: 'brush', style: maskStyle, size, pts: [pt] });
             }
             if (maskCanvas.setPointerCapture) maskCanvas.setPointerCapture(e.pointerId);
-            renderAll(activeOp);
         });
         maskCanvas.addEventListener('pointermove', e => {
             if (!activeOp) return;
             const pt = getPt(e);
-            if (activeOp.shape === 'box') { activeOp.x1 = pt.x; activeOp.y1 = pt.y; }
-            else { activeOp.pts.push(pt); }
-            renderAll(activeOp);
+            if (activeOp.shape === 'box') {
+                activeOp.x1 = pt.x; activeOp.y1 = pt.y;
+                if (!rafMaskPending) {
+                    rafMaskPending = true;
+                    requestAnimationFrame(() => { rafMaskPending = false; renderLivePreview(activeOp); });
+                }
+            } else {
+                activeOp.pts.push(pt);
+                applySingleOpToCtx(mctx, maskCanvas, { shape: 'brush', style: activeOp.style, size: activeOp.size, pts: [pt] });
+            }
         });
         window.addEventListener('pointerup', () => {
             if (!activeOp) return;
             operations.push(activeOp);
+            applySingleOpToCtx(bctx, bakedCanvas, activeOp);
             activeOp = null;
-            renderAll(null);
+            mctx.drawImage(bakedCanvas, 0, 0);
             exportMaskedBlob();
         });
 
         function undoMask() {
             operations.pop();
-            renderAll(null);
+            rebuildBaked();
             exportMaskedBlob();
         }
         function resetMaskAll() {
             operations = [];
-            renderAll(null);
+            rebuildBaked();
             exportMaskedBlob();
         }
 
@@ -359,13 +388,13 @@
                 URL.revokeObjectURL(u);
                 baseImg = img;
                 operations = [];
-                const maxD = 1400;
+                const maxD = 960;
                 const sc = Math.min(1, maxD / Math.max(img.naturalWidth, img.naturalHeight));
                 maskCanvas.width = Math.max(60, Math.round(img.naturalWidth * sc));
                 maskCanvas.height = Math.max(60, Math.round(img.naturalHeight * sc));
                 document.getElementById('mask-drop').classList.add('hidden');
                 document.getElementById('mask-stage').classList.remove('hidden');
-                renderAll(null);
+                rebuildBaked();
                 await exportMaskedBlob();
             };
             img.src = u;

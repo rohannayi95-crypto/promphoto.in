@@ -339,8 +339,12 @@
             renderJoined();
         }
 
+        let joinDebounce = null;
         ['out-w', 'out-h', 'target-kb', 'border-toggle'].forEach(id => {
-            document.getElementById(id).addEventListener('input', () => renderJoined());
+            document.getElementById(id).addEventListener('input', () => {
+                clearTimeout(joinDebounce);
+                joinDebounce = setTimeout(renderJoined, 150);
+            });
         });
 
         function drawRotatedContain(targetCtx, item, rx, ry, rw, rh) {

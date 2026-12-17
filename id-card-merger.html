@@ -249,7 +249,11 @@
 
         document.getElementById('front-input').addEventListener('change', e => loadSide(e.target.files[0], front, 'front-thumb'));
         document.getElementById('back-input').addEventListener('change', e => loadSide(e.target.files[0], back, 'back-thumb'));
-        document.getElementById('id-kb').addEventListener('input', renderId);
+        let idDebounce = null;
+        document.getElementById('id-kb').addEventListener('input', () => {
+            clearTimeout(idDebounce);
+            idDebounce = setTimeout(renderId, 150);
+        });
 
         function rotateSide(which) {
             const s = which === 'front' ? front : back;

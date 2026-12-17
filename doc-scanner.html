@@ -309,10 +309,16 @@
             activeHandle = corners.findIndex(c => Math.hypot(c.x - pt.x, c.y - pt.y) <= hit);
             if (activeHandle >= 0 && srcCanvas.setPointerCapture) srcCanvas.setPointerCapture(e.pointerId);
         });
+        let rafQuadPending = false;
+        let scanKbTimer = null;
+
         srcCanvas.addEventListener('pointermove', e => {
             if (activeHandle < 0) return;
             corners[activeHandle] = getCanvasPt(e);
-            drawQuadOverlay();
+            if (!rafQuadPending) {
+                rafQuadPending = true;
+                requestAnimationFrame(() => { rafQuadPending = false; drawQuadOverlay(); });
+            }
         });
         window.addEventListener('pointerup', () => {
             if (activeHandle >= 0) {
@@ -365,7 +371,7 @@
             const rightH = Math.hypot(br.x - tr.x, br.y - tr.y);
             let dstW = Math.max(80, Math.round((topW + botW) / 2));
             let dstH = Math.max(80, Math.round((leftH + rightH) / 2));
-            const maxOut = 1200;
+            const maxOut = 920;
             if (Math.max(dstW, dstH) > maxOut) {
                 const sc = maxOut / Math.max(dstW, dstH);
                 dstW = Math.round(dstW * sc);
@@ -452,7 +458,11 @@
             img.src = u;
         });
 
-        document.getElementById('scan-kb').addEventListener('change', () => { if (rawImg) runWarpScan(); });
+        document.getElementById('scan-kb').addEventListener('input', () => {
+            if (!rawImg) return;
+            clearTimeout(scanKbTimer);
+            scanKbTimer = setTimeout(runWarpScan, 200);
+        });
 
         async function downloadScan(type) {
             if (!currentBlob || !window.FormPhotoUtils) return;

@@ -263,6 +263,9 @@
             return fctx.getImageData(0, 0, w, h).data;
         }
 
+        let shDebounceTimer = null;
+        let rafShPending = false;
+
         document.getElementById('sh-input').addEventListener('change', e => {
             const f = e.target.files[0];
             if (!f) return;
@@ -271,7 +274,7 @@
             img.onload = () => {
                 URL.revokeObjectURL(u);
                 srcImg = img;
-                const maxD = 1200;
+                const maxD = 900;
                 const sc = Math.min(1, maxD / Math.max(img.naturalWidth, img.naturalHeight));
                 workW = Math.max(60, Math.round(img.naturalWidth * sc));
                 workH = Math.max(60, Math.round(img.naturalHeight * sc));
@@ -294,11 +297,20 @@
                 document.getElementById('str-val').textContent = document.getElementById('str-slider').value + '%';
                 document.getElementById('con-val').textContent = document.getElementById('con-slider').value + '%';
                 showingOrig = false;
-                if (origData) renderShadowClean();
+                if (!origData) return;
+                if (!rafShPending) {
+                    rafShPending = true;
+                    requestAnimationFrame(() => {
+                        rafShPending = false;
+                        renderShadowPixels();
+                    });
+                }
+                clearTimeout(shDebounceTimer);
+                shDebounceTimer = setTimeout(encodeShadowBlob, 180);
             });
         });
 
-        async function renderShadowClean() {
+        function renderShadowPixels() {
             if (!origData || !bgSurface) return;
             const strength = (parseInt(document.getElementById('str-slider').value, 10) || 78) / 100;
             const contrast = (parseInt(document.getElementById('con-slider').value, 10) || 115) / 100;
@@ -306,19 +318,22 @@
             const outImg = shCtx.createImageData(workW, workH);
             const dst = outImg.data;
             const targetBase = shMode === 'doc' ? 248 : 210;
+            const invStr = 1 - strength;
 
             for (let i = 0; i < src.length; i += 4) {
                 for (let c = 0; c < 3; c++) {
-                    const bg = Math.max(42, bgSurface[i + c]);
-                    const ratioVal = (src[i + c] / bg) * targetBase;
-                    let mixed = src[i + c] * (1 - strength) + ratioVal * strength;
+                    const sVal = src[i + c];
+                    const bg = bgSurface[i + c] > 42 ? bgSurface[i + c] : 42;
+                    let mixed = sVal * invStr + ((sVal / bg) * targetBase) * strength;
                     mixed = (mixed - 128) * contrast + 128;
-                    dst[i + c] = mixed < 0 ? 0 : (mixed > 255 ? 255 : Math.round(mixed));
+                    dst[i + c] = mixed < 0 ? 0 : (mixed > 255 ? 255 : (mixed | 0));
                 }
                 dst[i + 3] = 255;
             }
             shCtx.putImageData(outImg, 0, 0);
+        }
 
+        async function encodeShadowBlob() {
             const b = await new Promise(r => shCanvas.toBlob(r, 'image/jpeg', 0.90));
             if (b) {
                 cleanBlob = b;
@@ -327,6 +342,11 @@
                 document.getElementById('dl-sh-jpg').disabled = false;
                 document.getElementById('dl-sh-pdf').disabled = false;
             }
+        }
+
+        async function renderShadowClean() {
+            renderShadowPixels();
+            await encodeShadowBlob();
         }
 
         async function downloadSh(type) {

@@ -188,12 +188,13 @@
 
             for (let i = 1; i <= pdfProxy.numPages; i++) {
                 const p = await pdfProxy.getPage(i);
-                const vp = p.getViewport({ scale: 0.5 });
+                const vp = p.getViewport({ scale: pdfProxy.numPages > 10 ? 0.35 : 0.5 });
                 const c = document.createElement('canvas');
                 c.width = vp.width;
                 c.height = vp.height;
                 await p.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
                 pageItems.push({ origIdx: i - 1, rot: 0, thumbUrl: c.toDataURL('image/jpeg', 0.8) });
+                await new Promise(r => setTimeout(r, 8));
             }
             window.orgPageCount = pageItems.length;
             renderGrid();
@@ -241,7 +242,8 @@
 
         async function renderPageAsJpeg(item) {
             const page = await pdfProxy.getPage(item.origIdx + 1);
-            const vp = page.getViewport({ scale: 2.0, rotation: (page.rotate + item.rot) % 360 });
+            const scale = (pageItems.length > 8) ? 1.5 : 2.0;
+            const vp = page.getViewport({ scale, rotation: (page.rotate + item.rot) % 360 });
             const c = document.createElement('canvas');
             c.width = vp.width;
             c.height = vp.height;
@@ -272,6 +274,7 @@
             for (let i = 0; i < pageItems.length; i++) {
                 const bytes = await renderPageAsJpeg(pageItems[i]);
                 files.push({ name: `page-${i + 1}.jpg`, data: bytes });
+                await new Promise(r => setTimeout(r, 8));
             }
             const zipBlob = FormPhotoUtils.buildZip(files);
             const u = URL.createObjectURL(zipBlob);
