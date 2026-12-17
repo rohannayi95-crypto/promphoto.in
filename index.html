@@ -283,6 +283,35 @@
                 </div>
                 <p id="search-empty" class="hidden text-xs font-bold text-amber-700 bg-amber-50 rounded-xl py-2 px-3 border border-amber-200" data-i18n="search_none">કોઈ મેચિંગ ટૂલ મળ્યું નથી — નીચેથી બધા ટૂલ્સ જુઓ અથવા અલગ શબ્દ લખો.</p>
             </div>
+
+            <!-- Mobile-Friendly New Tools Quick Launcher Strip -->
+            <div class="mt-5 max-w-4xl mx-auto clay-box p-3 bg-gradient-to-r from-blue-50/90 via-indigo-50/80 to-violet-50/90 border-blue-200/80 text-left space-y-2">
+                <div class="flex items-center justify-between gap-2 px-1">
+                    <span class="text-[11px] sm:text-xs font-extrabold text-blue-900 flex items-center gap-1.5">
+                        <span class="px-2 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-black">NEW</span>
+                        <span data-i18n="new_strip_title">નવા ૧૭ સુપર ટૂલ્સ — સીધા અહીંથી ખોલો (Swipe →)</span>
+                    </span>
+                </div>
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 text-[11px] font-extrabold">
+                    <a href="pdf-sign-stamp.html" class="flex-shrink-0 px-3 py-1.5 rounded-xl bg-white text-indigo-700 border border-indigo-200 shadow-sm hover:bg-indigo-600 hover:text-white transition">✍️ Sign PDF</a>
+                    <a href="pdf-organizer.html" class="flex-shrink-0 px-3 py-1.5 rounded-xl bg-white text-blue-700 border border-blue-200 shadow-sm hover:bg-blue-600 hover:text-white transition">📑 PDF Organizer</a>
+                    <a href="pdf-tools.html" class="flex-shrink-0 px-3 py-1.5 rounded-xl bg-white text-indigo-700 border border-indigo-200 shadow-sm hover:bg-indigo-600 hover:text-white transition">📄 PDF Merge/Split</a>
+                    <a href="pdf-compressor.html" class="flex-shrink-0 px-3 py-1.5 rounded-xl bg-white text-red-700 border border-red-200 shadow-sm hover:bg-red-600 hover:text-white transition">🗜️ PDF Compressor</a>
+                    <a href="doc-scanner.html" class="flex-shrink-0 px-3 py-1.5 rounded-xl bg-white text-emerald-700 border border-emerald-200 shadow-sm hover:bg-emerald-600 hover:text-white transition">📸 Doc Scanner</a>
+                    <a href="photo-ocr.html" class="flex-shrink-0 px-3 py-1.5 rounded-xl bg-white text-violet-700 border border-violet-200 shadow-sm hover:bg-violet-600 hover:text-white transition">🧠 Photo OCR</a>
+                    <a href="privacy-blur-mask.html" class="flex-shrink-0 px-3 py-1.5 rounded-xl bg-white text-slate-800 border border-slate-300 shadow-sm hover:bg-slate-800 hover:text-white transition">🕶️ Privacy Blur</a>
+                    <a href="shadow-remover.html" class="flex-shrink-0 px-3 py-1.5 rounded-xl bg-white text-amber-700 border border-amber-200 shadow-sm hover:bg-amber-600 hover:text-white transition">✨ Shadow Remover</a>
+                    <a href="passport-bg-cleaner.html" class="flex-shrink-0 px-3 py-1.5 rounded-xl bg-white text-purple-700 border border-purple-200 shadow-sm hover:bg-purple-600 hover:text-white transition">✨ BG Cleaner</a>
+                    <a href="passport-sheet.html" class="flex-shrink-0 px-3 py-1.5 rounded-xl bg-white text-sky-700 border border-sky-200 shadow-sm hover:bg-sky-600 hover:text-white transition">🖨️ Print Sheet</a>
+                    <a href="batch-compressor.html" class="flex-shrink-0 px-3 py-1.5 rounded-xl bg-white text-emerald-700 border border-emerald-200 shadow-sm hover:bg-emerald-600 hover:text-white transition">📦 Batch ZIP</a>
+                    <a href="photo-sign-joiner.html" class="flex-shrink-0 px-3 py-1.5 rounded-xl bg-white text-blue-700 border border-blue-200 shadow-sm hover:bg-blue-600 hover:text-white transition">🪪 Photo + Sign</a>
+                    <a href="id-card-merger.html" class="flex-shrink-0 px-3 py-1.5 rounded-xl bg-white text-amber-700 border border-amber-200 shadow-sm hover:bg-amber-600 hover:text-white transition">💳 ID Merger</a>
+                    <a href="id-watermark.html" class="flex-shrink-0 px-3 py-1.5 rounded-xl bg-white text-blue-700 border border-blue-200 shadow-sm hover:bg-blue-600 hover:text-white transition">🛡️ ID Watermark</a>
+                    <a href="thumb-declaration.html" class="flex-shrink-0 px-3 py-1.5 rounded-xl bg-white text-teal-700 border border-teal-200 shadow-sm hover:bg-teal-600 hover:text-white transition">👍 Thumb &amp; IBPS</a>
+                    <a href="exif-cleaner.html" class="flex-shrink-0 px-3 py-1.5 rounded-xl bg-white text-slate-800 border border-slate-300 shadow-sm hover:bg-slate-800 hover:text-white transition">🧹 EXIF &amp; B&amp;W</a>
+                    <a href="exam-rules-checker.html" class="flex-shrink-0 px-3 py-1.5 rounded-xl bg-white text-cyan-700 border border-cyan-200 shadow-sm hover:bg-cyan-600 hover:text-white transition">📋 Rules Checker</a>
+                </div>
+            </div>
         </div>
 
         <!-- TOOLS GRID -->
@@ -1125,6 +1154,7 @@
                 tab_joiner: "Photo + Sign", tab_batch: "Batch ZIP", tab_bg: "BG Cleaner", tab_sheet: "Print Sheet", tab_id: "ID Merger", tab_thumb: "Thumb & IBPS", tab_pdftools: "PDF Merge/Split",
                 search_ph: "પરીક્ષા અથવા ટૂલ શોધો (દા.ત. Talati, SSC, IBPS, PAN, PDF, Aadhar)...",
                 search_none: "કોઈ મેચિંગ ટૂલ મળ્યું નથી — અલગ શબ્દ લખો.",
+                new_strip_title: "નવા ૧૭ સુપર ટૂલ્સ — સીધા અહીંથી ખોલો (Swipe →)",
                 btn_install: "એપ ઇન્સ્ટોલ કરો",
                 card10_title: "Photo + Signature Joiner", card10_desc: "ફોટો અને સહીને એક જ JPG ફાઇલમાં ઉપર-નીચે કે બાજુ-બાજુમાં જોડી exact KB માં ડાઉનલોડ કરો.", card10_btn: "ફોટો + સહી જોડો",
                 card11_title: "Batch Compressor & ZIP", card11_desc: "એકસાથે ૨૦ જેટલા ડોક્યુમેન્ટ કે ફોટા 50/100 KB માં કમ્પ્રેસ કરીને ૧ ક્લિકમાં ZIP ડાઉનલોડ કરો.", card11_btn: "બેચ કમ્પ્રેસ કરો",
@@ -1255,6 +1285,7 @@
                 tab_joiner: "Photo + Sign", tab_batch: "Batch ZIP", tab_bg: "BG Cleaner", tab_sheet: "Print Sheet", tab_id: "ID Merger", tab_thumb: "Thumb & IBPS", tab_pdftools: "PDF Merge/Split",
                 search_ph: "परीक्षा या टूल खोजें (जैसे Talati, SSC, IBPS, PAN, PDF, Aadhar)...",
                 search_none: "कोई मैचिंग टूल नहीं मिला — दूसरा शब्द लिखें।",
+                new_strip_title: "नए 17 सुपर टूल्स — सीधे यहाँ से खोलें (Swipe →)",
                 btn_install: "ऐप इंस्टॉल करें",
                 card10_title: "Photo + Signature Joiner", card10_desc: "फोटो और हस्ताक्षर को एक ही JPG में ऊपर-नीचे या अगल-बगल जोड़कर सटीक KB में डाउनलोड करें।", card10_btn: "फोटो + हस्ताक्षर जोड़ें",
                 card11_title: "Batch Compressor & ZIP", card11_desc: "एक साथ 20 डॉक्यूमेंट या फोटो 50/100 KB में कंप्रेस करके 1 क्लिक में ZIP डाउनलोड करें।", card11_btn: "बैच कंप्रेस करें",
@@ -1386,6 +1417,7 @@
                 tab_joiner: "Photo + Sign", tab_batch: "Batch ZIP", tab_bg: "BG Cleaner", tab_sheet: "Print Sheet", tab_id: "ID Merger", tab_thumb: "Thumb & IBPS", tab_pdftools: "PDF Merge/Split",
                 search_ph: "Search exam or tool (e.g. Talati, SSC, IBPS, PAN, PDF, Aadhaar)...",
                 search_none: "No matching tool found — try another keyword.",
+                new_strip_title: "17 New Pro Tools — Launch Directly (Swipe →)",
                 btn_install: "Install App",
                 card10_title: "Photo + Signature Joiner", card10_desc: "Combine candidate passport photo and signature vertically or side-by-side into one JPG under target KB.", card10_btn: "Merge Photo + Sign",
                 card11_title: "Batch Compressor & ZIP", card11_desc: "Compress up to 20 photos or scans simultaneously to 50/100 KB and download as a single ZIP.", card11_btn: "Batch Compress",
@@ -1517,7 +1549,17 @@
             applyLanguage(savedLang);
             lucide.createIcons();
             if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-                navigator.serviceWorker.register('sw.js').catch(() => {});
+                const hadController = !!navigator.serviceWorker.controller;
+                let reloaded = false;
+                navigator.serviceWorker.addEventListener('controllerchange', () => {
+                    if (hadController && !reloaded) {
+                        reloaded = true;
+                        window.location.reload();
+                    }
+                });
+                navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+                    .then((reg) => { reg.update().catch(() => {}); })
+                    .catch(() => {});
             }
         });
     </script>
