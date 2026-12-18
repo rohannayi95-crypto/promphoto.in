@@ -138,9 +138,9 @@
                             <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lbl_message">તમારો સંદેશ / સૂચન (Message):</label>
                             <textarea id="contact-message" rows="4" required placeholder="તમારી સમસ્યા અથવા સૂચન અહીં લખો..." data-i18n-placeholder="ph_message" class="w-full p-3 text-xs sm:text-sm clay-input font-medium text-slate-800"></textarea>
                         </div>
-                        <button type="submit" class="w-full py-3.5 px-4 clay-action-btn font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer" data-i18n="btn_send">
+                        <button type="submit" id="contact-submit-btn" class="w-full py-3.5 px-4 clay-action-btn font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60">
                             <i data-lucide="send" class="w-4 h-4"></i>
-                            <span>સંદેશ મોકલો (Send Message)</span>
+                            <span id="contact-submit-txt" data-i18n="btn_send">સંદેશ મોકલો (Send Message)</span>
                         </button>
                         <div id="contact-status" class="hidden p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold"></div>
                     </form>
@@ -259,7 +259,7 @@
             }
         };
 
-        function handleContactSubmit(event) {
+        async function handleContactSubmit(event) {
             event.preventDefault();
             const lang = localStorage.getItem('formphoto_lang') || 'gu';
             const name = document.getElementById('contact-name').value.trim();
@@ -269,17 +269,66 @@
             const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${msg}`);
             const mailtoUrl = `mailto:darjikhush77@gmail.com?subject=${subject}&body=${body}`;
             const statusEl = document.getElementById('contact-status');
-            if (statusEl) {
-                statusEl.classList.remove('hidden');
-                if (lang === 'en') {
-                    statusEl.innerHTML = `Opening your email app to send to <a href="${mailtoUrl}" class="underline font-bold">darjikhush77@gmail.com</a>.`;
-                } else if (lang === 'hi') {
-                    statusEl.innerHTML = `संदेश भेजने के लिए आपका ईमेल ऐप खुल रहा है: <a href="${mailtoUrl}" class="underline font-bold">darjikhush77@gmail.com</a>`;
-                } else {
-                    statusEl.innerHTML = `સંદેશ મોકલવા માટે તમારી ઈમેલ એપ ખુલી રહી છે: <a href="${mailtoUrl}" class="underline font-bold">darjikhush77@gmail.com</a>`;
+            const submitBtn = document.getElementById('contact-submit-btn');
+            const submitTxt = document.getElementById('contact-submit-txt');
+            const origLabel = (I18N[lang] && I18N[lang].btn_send) ? I18N[lang].btn_send : 'Send Message';
+
+            if (submitBtn) submitBtn.disabled = true;
+            if (submitTxt) submitTxt.textContent = lang === 'en' ? 'Sending...' : (lang === 'hi' ? 'भेजा जा रहा है...' : 'મોકલી રહ્યા છીએ...');
+            if (statusEl) statusEl.classList.add('hidden');
+
+            try {
+                const formBody = new URLSearchParams({
+                    name,
+                    email,
+                    message: msg,
+                    _subject: `FormPhoto.in Contact from ${name}`,
+                    _replyto: email,
+                    _template: 'table',
+                    _captcha: 'false'
+                });
+                const res = await fetch('https://formsubmit.co/ajax/darjikhush77@gmail.com', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json'
+                    },
+                    body: formBody
+                });
+                const data = await res.json().catch(() => ({}));
+                const ok = res.ok && (data.success === true || data.success === 'true');
+
+                if (ok) {
+                    event.target.reset();
+                    if (statusEl) {
+                        statusEl.className = 'p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold';
+                        if (lang === 'en') {
+                            statusEl.textContent = '✅ Thank you! Your message has been sent directly to darjikhush77@gmail.com.';
+                        } else if (lang === 'hi') {
+                            statusEl.textContent = '✅ धन्यवाद! आपका संदेश सीधे darjikhush77@gmail.com पर भेज दिया गया है।';
+                        } else {
+                            statusEl.textContent = '✅ આભાર! તમારો સંદેશ સીધો darjikhush77@gmail.com પર મોકલાઈ ગયો છે.';
+                        }
+                        statusEl.classList.remove('hidden');
+                    }
+                    return;
                 }
+                throw new Error(data.message || 'Submission requires activation or retry');
+            } catch (err) {
+                if (statusEl) {
+                    statusEl.className = 'p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold leading-relaxed';
+                    if (lang === 'en') {
+                        statusEl.innerHTML = `⚠️ Could not deliver automatically right now. Click here to send directly via email: <a href="${mailtoUrl}" class="underline font-extrabold text-blue-700">darjikhush77@gmail.com</a>.`;
+                    } else if (lang === 'hi') {
+                        statusEl.innerHTML = `⚠️ अभी स्वतः संदेश नहीं भेजा जा सका। कृपया सीधे ईमेल ऐप से भेजें: <a href="${mailtoUrl}" class="underline font-extrabold text-blue-700">darjikhush77@gmail.com</a>`;
+                    } else {
+                        statusEl.innerHTML = `⚠️ અત્યારે ઓટોમેટિક સંદેશ મોકલાઈ શક્યો નથી. સીધો ઈમેલ મોકલવા અહીં ક્લિક કરો: <a href="${mailtoUrl}" class="underline font-extrabold text-blue-700">darjikhush77@gmail.com</a>`;
+                    }
+                    statusEl.classList.remove('hidden');
+                }
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+                if (submitTxt) submitTxt.textContent = origLabel;
             }
-            window.location.href = mailtoUrl;
         }
 
         function changeLanguage(lang) {
