@@ -346,7 +346,10 @@
 
                             <!-- Quick Preset Buttons -->
                             <div class="space-y-1.5 pt-1 border-t border-slate-100">
-                                <span class="text-[11px] font-bold text-slate-500 block" data-i18n="lbl_quick_presets">ઝડપી સાઇઝ બટન (Quick Presets):</span>
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-bold text-slate-500 block" data-i18n="lbl_quick_presets">ઝડપી સાઇઝ બટન (Quick Presets):</span>
+                                    <button type="button" onclick="saveCurrentProPreset()" class="pro-only text-[11px] font-extrabold text-indigo-700 hover:underline cursor-pointer" data-i18n="btn_save_preset">+ કસ્ટમ પ્રીસેટ સેવ કરો</button>
+                                </div>
                                 <div class="grid grid-cols-5 gap-1.5">
                                     <button type="button" onclick="setTargetKb(20)" class="clay-preset-btn text-xs font-bold py-1.5 text-slate-700 cursor-pointer text-center">20 KB</button>
                                     <button type="button" onclick="setTargetKb(50)" class="clay-preset-btn active text-xs font-bold py-1.5 text-slate-700 cursor-pointer text-center">50 KB</button>
@@ -354,6 +357,7 @@
                                     <button type="button" onclick="setTargetKb(200)" class="clay-preset-btn text-xs font-bold py-1.5 text-slate-700 cursor-pointer text-center">200 KB</button>
                                     <button type="button" onclick="setTargetKb(500)" class="clay-preset-btn text-xs font-bold py-1.5 text-slate-700 cursor-pointer text-center">500 KB</button>
                                 </div>
+                                <div id="pro-saved-presets" class="pro-only-flex flex-wrap gap-1.5 pt-1"></div>
                             </div>
                         </div>
 
@@ -430,17 +434,18 @@
                                     <label for="dpi-select" class="block text-[11px] font-bold text-slate-600 mb-1" data-i18n="lbl_dpi">પ્રિન્ટ DPI (JPG Metadata):</label>
                                     <select id="dpi-select" class="w-full p-1.5 border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-800 text-xs focus:outline-blue-600 cursor-pointer">
                                         <option value="0">Default (Standard)</option>
-                                        <option value="200">200 DPI (Govt Portal)</option>
+                                        <option value="200">200 DPI (Portal)</option>
                                         <option value="300">300 DPI (Print / Passport)</option>
+                                        <option value="600">600 DPI (Pro Ultra Print)</option>
                                     </select>
                                 </div>
                             </div>
                             <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px]">
                                 <label class="flex items-center gap-2 font-bold text-slate-700 cursor-pointer">
                                     <input type="checkbox" id="bw-toggle" onchange="queueCompression()" class="w-4 h-4 accent-slate-800 cursor-pointer">
-                                    <span>⬛⬜ Black &amp; White (Grayscale / B&amp;W)</span>
+                                    <span data-i18n="lbl_bw_opt">બ્લેક &amp; વ્હાઇટ (Grayscale / B&amp;W)</span>
                                 </label>
-                                <span class="text-emerald-700 font-bold">🧹 Auto EXIF/GPS Clean ON</span>
+                                <span class="text-emerald-700 font-bold" data-i18n="lbl_exif_opt">ઓટો EXIF/GPS ક્લીન ચાલુ</span>
                             </div>
                         </div>
 
@@ -612,6 +617,9 @@
                 lbl_format_title: "ફોર્મેટ અને DPI (Format & Print DPI):",
                 lbl_out_fmt: "આઉટપુટ ફોર્મેટ (Output Format):",
                 lbl_dpi: "પ્રિન્ટ DPI (JPG Metadata):",
+                btn_save_preset: "+ કસ્ટમ પ્રીસેટ સેવ",
+                lbl_bw_opt: "બ્લેક & વ્હાઇટ (Grayscale / B&W)",
+                lbl_exif_opt: "ઓટો EXIF/GPS ક્લીન ચાલુ",
                 badge_dims_unchanged: "✓ રિઝોલ્યુશન યથાવત (100% Original Dimensions)",
                 lbl_sharp_title: "Studio-Grade શાર્પનિંગ ફિલ્ટર સક્રિય છે",
                 lbl_sharp_desc: "MB માંથી KB કરતી વખતે આંખો, ચહેરો અને ઝીણી ડિટેઇલ્સ બિલકુલ બ્લર નહીં થાય.",
@@ -673,6 +681,9 @@
                 lbl_format_title: "फॉर्मेट और DPI (Format & Print DPI):",
                 lbl_out_fmt: "आउटपुट फॉर्मेट (Output Format):",
                 lbl_dpi: "प्रिंट DPI (JPG Metadata):",
+                btn_save_preset: "+ कस्टम प्रीसेट सेव",
+                lbl_bw_opt: "ब्लैक & व्हाइट (Grayscale / B&W)",
+                lbl_exif_opt: "ऑटो EXIF/GPS क्लीन चालू",
                 badge_dims_unchanged: "✓ रेजोल्यूशन अपरिवर्तित (100% Original Dimensions)",
                 lbl_sharp_title: "Studio-Grade शार्पनिंग फिल्टर सक्रिय है",
                 lbl_sharp_desc: "MB से KB करते समय आँखें, चेहरा और बारीक विवरण बिल्कुल धुंधले नहीं होंगे।",
@@ -734,6 +745,9 @@
                 lbl_format_title: "Format Converter & Print DPI:",
                 lbl_out_fmt: "Output Format:",
                 lbl_dpi: "Print DPI (JPG Metadata):",
+                btn_save_preset: "+ Save Custom Preset",
+                lbl_bw_opt: "Black & White (Grayscale / B&W)",
+                lbl_exif_opt: "Auto EXIF/GPS Clean ON",
                 badge_dims_unchanged: "✓ Dimensions Unchanged (100% Original)",
                 lbl_sharp_title: "Studio-Grade Sharpening Filter Active",
                 lbl_sharp_desc: "Keeps eyes, facial details, and edges sharp even when drastically reducing MB to KB.",
@@ -1458,10 +1472,42 @@
             document.body.removeChild(a);
         }
 
+        function renderProPresets() {
+            const box = document.getElementById('pro-saved-presets');
+            if (!box || !window.FormPhotoMode) return;
+            const list = FormPhotoMode.loadPresets();
+            box.innerHTML = list.map((p, idx) => `
+                <button type="button" onclick="applyProPreset(${idx})" class="px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-[10px] font-extrabold border border-indigo-200 cursor-pointer">${p.name}</button>
+            `).join('');
+        }
+
+        function saveCurrentProPreset() {
+            if (!window.FormPhotoMode) return;
+            const kb = parseInt(targetKbInput.value, 10) || 50;
+            const w = parseInt(customW.value, 10) || 0;
+            const h = parseInt(customH.value, 10) || 0;
+            const dpi = targetDpi || 0;
+            const name = `${kb}KB${w && h ? ' ' + w + 'x' + h : ''}${dpi ? ' ' + dpi + 'DPI' : ''}`;
+            FormPhotoMode.savePreset({ name, kb, w, h, dpi });
+            renderProPresets();
+        }
+
+        function applyProPreset(idx) {
+            if (!window.FormPhotoMode) return;
+            const p = FormPhotoMode.loadPresets()[idx];
+            if (!p) return;
+            if (p.w) customW.value = p.w; else customW.value = '';
+            if (p.h) customH.value = p.h; else customH.value = '';
+            targetDpi = p.dpi || 0;
+            if (dpiSelect) dpiSelect.value = String(targetDpi);
+            setTargetKb(p.kb);
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             const savedLang = localStorage.getItem('formphoto_lang') || 'gu';
             currentLang = savedLang;
             applyLanguage(savedLang);
+            renderProPresets();
             if (window.FormPhotoAdjust) {
                 FormPhotoAdjust.init({
                     anchorEl: dropZone,

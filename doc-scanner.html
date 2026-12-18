@@ -129,6 +129,17 @@
                             <label for="scan-kb" class="text-xs font-extrabold text-slate-800" data-i18n="lbl_kb">મહત્તમ સાઇઝ (KB):</label>
                             <input type="number" id="scan-kb" value="250" min="30" max="3000" class="w-20 p-1 text-center border-2 border-emerald-500 rounded-xl font-black text-slate-900 bg-emerald-50/40">
                         </div>
+
+                        <div class="pro-only bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-2 text-xs">
+                            <label class="flex items-center gap-2 font-bold text-slate-700 cursor-pointer">
+                                <input type="checkbox" id="scan-boost" checked onchange="runWarpScan()" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                                <span data-i18n="lbl_scan_boost">પ્રો ટેક્સ્ટ શાર્પ &amp; કોન્ટ્રાસ્ટ બૂસ્ટ</span>
+                            </label>
+                            <label class="flex items-center gap-2 font-bold text-slate-700 cursor-pointer">
+                                <input type="checkbox" id="scan-margin" onchange="runWarpScan()" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                                <span data-i18n="lbl_scan_margin">પ્રિન્ટ માટે સફેદ માર્જિન બોર્ડર</span>
+                            </label>
+                        </div>
                     </div>
 
                     <button id="apply-warp-btn" disabled onclick="runWarpScan()" class="w-full py-3 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-extrabold flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer shadow">
@@ -178,7 +189,7 @@
                 drop_t: "માર્કશીટ અથવા ડોક્યુમેન્ટ ફોટો પસંદ કરો", drop_s: "૧૦૦% લોકલ પ્રોસેસિંગ — તમારો ફોટો સુરક્ષિત રહેશે",
                 lbl_drag: "૧. કાગળના ૪ ખૂણા ગોઠવો (Drag Corners):", btn_chg: "બીજો ફોટો", lbl_out: "૨. તૈયાર સ્કેન પ્રિવ્યૂ:",
                 lbl_filter: "સ્કેન ફિલ્ટર મોડ:", f_magic: "✨ Magic Color", f_bw: "🖨️ Crisp B&W", f_gray: "🌑 Grayscale", f_orig: "🖼️ Original Color",
-                lbl_kb: "મહત્તમ સાઇઝ (KB):", btn_warp: "સીધો અને ક્લીન સ્કેન બનાવો", btn_dl_jpg: "સ્કેન JPG ડાઉનલોડ કરો (.jpg)", btn_dl_pdf: "PDF ડાઉનલોડ કરો (.pdf)",
+                lbl_kb: "મહત્તમ સાઇઝ (KB):", lbl_scan_boost: "પ્રો ટેક્સ્ટ શાર્પ અને કોન્ટ્રાસ્ટ બૂસ્ટ", lbl_scan_margin: "પ્રિન્ટ માટે સફેદ માર્જિન બોર્ડર", btn_warp: "સીધો અને ક્લીન સ્કેન બનાવો", btn_dl_jpg: "સ્કેન JPG ડાઉનલોડ કરો (.jpg)", btn_dl_pdf: "PDF ડાઉનલોડ કરો (.pdf)",
                 foot_about: "અમારા વિશે", foot_guides: "પરીક્ષા ગાઇડ્સ", foot_privacy: "પ્રાઇવસી પોલિસી", foot_terms: "નિયમો અને શરતો", foot_contact: "સંપર્ક કરો", foot_safe: "🔒 ૧૦૦% સેફ & પ્રાઇવેટ",
                 footer_sub: "ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી."
             },
@@ -188,7 +199,7 @@
                 drop_t: "मार्कशीट या डॉक्यूमेंट फोटो चुनें", drop_s: "100% लोकल प्रोसेसिंग — आपकी फोटो पूरी तरह सुरक्षित है",
                 lbl_drag: "1. कागज़ के 4 कोने सेट करें:", btn_chg: "दूसरी फोटो", lbl_out: "2. तैयार स्कैन प्रीव्यू:",
                 lbl_filter: "स्कैन फिल्टर मोड:", f_magic: "✨ Magic Color", f_bw: "🖨️ Crisp B&W", f_gray: "🌑 Grayscale", f_orig: "🖼️ Original Color",
-                lbl_kb: "अधिकतम साइज़ (KB):", btn_warp: "सीधा और साफ स्कैन बनाएं", btn_dl_jpg: "स्कैन JPG डाउनलोड करें (.jpg)", btn_dl_pdf: "PDF डाउनलोड करें (.pdf)",
+                lbl_kb: "अधिकतम साइज़ (KB):", lbl_scan_boost: "प्रो टेक्स्ट शार्प व कंट्रास्ट बूस्ट", lbl_scan_margin: "प्रिंट के लिए सफ़ेद मार्जिन बॉर्डर", btn_warp: "सीधा और साफ स्कैन बनाएं", btn_dl_jpg: "स्कैन JPG डाउनलोड करें (.jpg)", btn_dl_pdf: "PDF डाउनलोड करें (.pdf)",
                 foot_about: "हमारे बारे में", foot_guides: "परीक्षा गाइड", foot_privacy: "प्राइवेसी पॉलिसी", foot_terms: "नियम और शर्तें", foot_contact: "संपर्क करें", foot_safe: "🔒 100% सुरक्षित और प्राइवेट",
                 footer_sub: "अस्वीकरण: FormPhoto.in एक स्वतंत्र छात्र सहायता उपकरण है और किसी भी सरकारी भर्ती बोर्ड से संबद्ध नहीं है।"
             },
@@ -198,7 +209,7 @@
                 drop_t: "Select Marksheet or Document Photo", drop_s: "100% local processing inside your browser",
                 lbl_drag: "1. Adjust 4 Paper Corners:", btn_chg: "Change Photo", lbl_out: "2. Straightened Scan Preview:",
                 lbl_filter: "Scan Filter Mode:", f_magic: "✨ Magic Color", f_bw: "🖨️ Crisp B&W", f_gray: "🌑 Grayscale", f_orig: "🖼️ Original Color",
-                lbl_kb: "Target Max Size (KB):", btn_warp: "Straighten & Clean Scan", btn_dl_jpg: "Download Scan JPG (.jpg)", btn_dl_pdf: "Download PDF (.pdf)",
+                lbl_kb: "Target Max Size (KB):", lbl_scan_boost: "Pro Text Sharpness & Contrast Boost", lbl_scan_margin: "Add Clean White Print Margin", btn_warp: "Straighten & Clean Scan", btn_dl_jpg: "Download Scan JPG (.jpg)", btn_dl_pdf: "Download PDF (.pdf)",
                 foot_about: "About Us", foot_guides: "Exam Guides", foot_privacy: "Privacy Policy", foot_terms: "Terms of Service", foot_contact: "Contact Us", foot_safe: "🔒 100% Secure & Private",
                 footer_sub: "Disclaimer: FormPhoto.in is an independent student assistance tool and is not affiliated with any government board."
             }
@@ -388,6 +399,9 @@
             const outImg = octx.createImageData(dstW, dstH);
             const dst = outImg.data;
 
+            const boostOn = !!(document.getElementById('scan-boost') && document.getElementById('scan-boost').checked);
+            const marginOn = !!(document.getElementById('scan-margin') && document.getElementById('scan-margin').checked);
+
             for (let y = 0; y < dstH; y++) {
                 for (let x = 0; x < dstW; x++) {
                     const denom = H[6] * x + H[7] * y + 1;
@@ -399,11 +413,12 @@
                         let r = srcData[si], g = srcData[si + 1], b = srcData[si + 2];
                         if (activeFilter === 'magic') {
                             const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-                            if (lum > 185) { r = g = b = 255; }
+                            if (lum > (boostOn ? 178 : 185)) { r = g = b = 255; }
                             else {
-                                r = Math.min(255, Math.max(0, Math.round((r - 12) * 1.25)));
-                                g = Math.min(255, Math.max(0, Math.round((g - 12) * 1.25)));
-                                b = Math.min(255, Math.max(0, Math.round((b - 12) * 1.25)));
+                                const gain = boostOn ? 1.32 : 1.25;
+                                r = Math.min(255, Math.max(0, Math.round((r - 12) * gain)));
+                                g = Math.min(255, Math.max(0, Math.round((g - 12) * gain)));
+                                b = Math.min(255, Math.max(0, Math.round((b - 12) * gain)));
                             }
                         } else if (activeFilter === 'gray') {
                             const l = Math.round(0.299 * r + 0.587 * g + 0.114 * b);
@@ -420,6 +435,12 @@
                 }
             }
             octx.putImageData(outImg, 0, 0);
+            if (marginOn) {
+                const padPx = Math.round(Math.min(dstW, dstH) * 0.03);
+                octx.strokeStyle = '#ffffff';
+                octx.lineWidth = padPx * 2;
+                octx.strokeRect(0, 0, dstW, dstH);
+            }
 
             const maxBytes = (parseInt(document.getElementById('scan-kb').value, 10) || 250) * 1024;
             let best = null, low = 0.08, high = 0.96;

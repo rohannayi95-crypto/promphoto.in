@@ -145,7 +145,7 @@
     <!-- Main Tool Container (Clay Surface) -->
     <main class="max-w-5xl mx-auto px-3 sm:px-4 py-6 sm:py-8 flex-grow w-full space-y-8">
         <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
-            <div class="inline-flex items-center gap-1.5 clay-pill bg-white px-3.5 py-1 text-xs font-bold text-blue-700 mb-2">
+            <div class="inline-flex items-center gap-1.5 clay-pill bg-white px-3.5 py-1 text-xs font-bold text-blue-700 mb-2" data-i18n="hero_pill">
                 <span>🎯</span> GPSC, તલાટી, ક્લાર્ક, ફોરેસ્ટ અને પોલીસ ભરતી
             </div>
             <h1 class="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-i18n="hero_title">
@@ -190,7 +190,7 @@
                                 <canvas id="output-canvas" width="300" height="400" class="w-[300px] h-[400px] max-w-full object-contain cursor-grab active:cursor-grabbing select-none rounded-xl" style="touch-action: none;"></canvas>
                                 <!-- Interactive Help Pill Overlay -->
                                 <div class="absolute bottom-3 inset-x-0 mx-auto w-max bg-slate-900/80 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full pointer-events-none shadow flex items-center gap-1">
-                                    <span>👆 આંગળીથી ફોટો ઉપર-નીચે ખસેડો (Drag to Move Face)</span>
+                                    <span data-i18n="lbl_drag_face">👆 આંગળીથી ફોટો ઉપર-નીચે ખસેડો (Drag to Move Face)</span>
                                 </div>
                             </div>
 
@@ -198,7 +198,7 @@
                             <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2">
                                 <span id="badge-within-limit" class="px-3 py-1 text-xs font-extrabold rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1.5 shadow-sm">
                                     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
-                                    <span>Within 15 KB (તૈયાર: <span id="badge-size-txt">14.6 KB / 15000 B</span>)</span>
+                                    <span><span data-i18n="lbl_within_prefix">Within 15 KB (તૈયાર:</span> <span id="badge-size-txt">14.6 KB / 15000 B</span>)</span>
                                 </span>
                             </div>
 
@@ -206,14 +206,14 @@
                             <div id="high-detail-warning" class="hidden mt-2 p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5 max-w-[340px] text-left">
                                 <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
                                 <div>
-                                    <span class="font-bold block text-amber-950">આ ફોટોમાં ડિટેલ / ટેક્સચર વધારે છે</span>
-                                    <span class="text-[11px] text-amber-800">15 KB લિમિટમાં વધારે ડિટેલ વાળી ફોટો બ્લર લાગી શકે છે. ચહેરો અને સાદી બેકગ્રાઉન્ડ વાળી ફોટો વાપરો.</span>
+                                    <span class="font-bold block text-amber-950" data-i18n="warn_detail_t">આ ફોટોમાં ડિટેલ / ટેક્સચર વધારે છે</span>
+                                    <span class="text-[11px] text-amber-800" data-i18n="warn_detail_d">15 KB લિમિટમાં વધારે ડિટેલ વાળી ફોટો બ્લર લાગી શકે છે. ચહેરો અને સાદી બેકગ્રાઉન્ડ વાળી ફોટો વાપરો.</span>
                                 </div>
                             </div>
 
                             <button type="button" onclick="document.getElementById('image-input').click()" class="mt-2.5 text-xs font-bold text-blue-600 hover:text-blue-800 clay-pill px-3 py-1 flex items-center gap-1 cursor-pointer">
                                 <i data-lucide="refresh-cw" class="w-3 h-3"></i>
-                                <span>બીજો ફોટો પસંદ કરો (Change Photo)</span>
+                                <span data-i18n="btn_change_photo">બીજો ફોટો પસંદ કરો (Change Photo)</span>
                             </button>
                         </div>
                     </div>
@@ -236,7 +236,7 @@
                             <div class="flex justify-between items-center text-xs font-bold text-slate-800">
                                 <span class="flex items-center gap-1.5 text-indigo-900">
                                     <i data-lucide="move-vertical" class="w-4 h-4 text-indigo-600"></i>
-                                    <span>↕️ ચહેરો ઉપર / નીચે લાવો (Move Up/Down):</span>
+                                    <span data-i18n="lbl_move_y">↕️ ચહેરો ઉપર / નીચે લાવો (Move Up/Down):</span>
                                 </span>
                                 <span id="pos-y-val" class="bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-lg border border-indigo-200 font-bold">0</span>
                             </div>
@@ -245,12 +245,12 @@
 
                         <!-- Quick Presets -->
                         <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100">
-                            <span class="text-[11px] font-bold text-slate-500">ઝડપી સેટિંગ:</span>
+                            <span class="text-[11px] font-bold text-slate-500" data-i18n="lbl_quick_set">ઝડપી સેટિંગ:</span>
                             <div class="flex items-center gap-1.5">
-                                <button type="button" id="btn-preset-passport" onclick="setFacePreset('passport')" class="px-2.5 py-1 text-[11px] font-bold clay-pill bg-blue-600 text-white shadow-sm transition cursor-pointer">
+                                <button type="button" id="btn-preset-passport" onclick="setFacePreset('passport')" data-i18n="btn_passport_face" class="px-2.5 py-1 text-[11px] font-bold clay-pill bg-blue-600 text-white shadow-sm transition cursor-pointer">
                                     🎯 પાસપોર્ટ ચહેરો (75% Face)
                                 </button>
-                                <button type="button" id="btn-preset-fit" onclick="setFacePreset('fit')" class="px-2.5 py-1 text-[11px] font-bold clay-pill text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                                <button type="button" id="btn-preset-fit" onclick="setFacePreset('fit')" data-i18n="btn_fit_photo" class="px-2.5 py-1 text-[11px] font-bold clay-pill text-slate-600 hover:text-slate-900 transition cursor-pointer">
                                     🖼️ આખો ફોટો (Fit 100%)
                                 </button>
                             </div>
@@ -291,7 +291,7 @@
                                 </li>
                                 <li class="flex justify-between border-b border-slate-100 pb-1.5">
                                     <span data-i18n="lbl_target_limit">મહત્તમ સાઇઝ:</span>
-                                    <strong class="text-blue-700 bg-blue-50 px-2 py-0.5 rounded-lg">≤ 15 KB (કમ્પલસરી)</strong>
+                                    <strong class="text-blue-700 bg-blue-50 px-2 py-0.5 rounded-lg" data-i18n="spec_kb_max">≤ 15 KB (કમ્પલસરી)</strong>
                                 </li>
                                 <li class="flex justify-between">
                                     <span data-i18n="lbl_format">માન્ય ફોર્મેટ:</span>
@@ -309,8 +309,8 @@
                             <input type="range" id="target-kb-slider" min="8" max="15" value="14.8" step="0.1" class="w-full cursor-pointer accent-blue-600">
                             <div class="flex justify-between text-[10px] text-slate-400">
                                 <span>8 KB</span>
-                                <span>14.8 KB (સૌથી વધુ શાર્પ & ક્લિયર)</span>
-                                <span>15 KB (મહત્તમ Limit)</span>
+                                <span data-i18n="lbl_kb_mid">14.8 KB (સૌથી વધુ શાર્પ & ક્લિયર)</span>
+                                <span data-i18n="lbl_kb_end">15 KB (મહત્તમ Limit)</span>
                             </div>
                         </div>
 
@@ -441,7 +441,20 @@
                 drop_title: "અહીં ક્લિક કરો અથવા ફોટો ખેંચીને લાવો",
                 drop_subtitle: "ગમે તેટલી સાઇઝનો ફોટો ચાલશે",
                 btn_choose: "ફોટો પસંદ કરો",
+                hero_pill: "🎯 GPSC, તલાટી, ક્લાર્ક, ફોરેસ્ટ અને પોલીસ ભરતી",
                 lbl_face_zoom: "🔍 ચહેરો ઝૂમ કરો (Face Zoom):",
+                lbl_drag_face: "👆 આંગળીથી ફોટો ઉપર-નીચે ખસેડો (Drag to Move Face)",
+                lbl_within_prefix: "Within 15 KB (તૈયાર:",
+                warn_detail_t: "આ ફોટોમાં ડિટેલ / ટેક્સચર વધારે છે",
+                warn_detail_d: "15 KB લિમિટમાં વધારે ડિટેલ વાળી ફોટો બ્લર લાગી શકે છે. ચહેરો અને સાદી બેકગ્રાઉન્ડ વાળી ફોટો વાપરો.",
+                btn_change_photo: "બીજો ફોટો પસંદ કરો (Change Photo)",
+                lbl_move_y: "↕️ ચહેરો ઉપર / નીચે લાવો (Move Up/Down):",
+                lbl_quick_set: "ઝડપી સેટિંગ:",
+                btn_passport_face: "🎯 પાસપોર્ટ ચહેરો (75% Face)",
+                btn_fit_photo: "🖼️ આખો ફોટો (Fit 100%)",
+                spec_kb_max: "≤ 15 KB (કમ્પલસરી)",
+                lbl_kb_mid: "14.8 KB (સૌથી વધુ શાર્પ & ક્લિયર)",
+                lbl_kb_end: "15 KB (મહત્તમ Limit)",
                 tip_face_zoom: "💡 ચહેરો ઝૂમ કરવાથી ૧૫ KB માં પણ આંખો, નાક અને ચહેરો એકદમ સ્પષ્ટ (HD) રહેશે!",
                 lbl_final_size: "તૈયાર સાઇઝ",
                 lbl_final_dims: "OJAS માપ",
@@ -498,7 +511,20 @@
                 drop_title: "यहाँ क्लिक करें या फोटो खींचकर लाएँ",
                 drop_subtitle: "किसी भी साइज़ की फोटो चलेगी",
                 btn_choose: "फोटो चुनें",
+                hero_pill: "🎯 GPSC, तलाटी, क्लर्क, फॉरेस्ट और पुलिस भर्ती",
                 lbl_face_zoom: "🔍 चेहरा ज़ूम करें (Face Zoom):",
+                lbl_drag_face: "👆 उंगली से फोटो ऊपर-नीचे खिसकाएं (Drag Face)",
+                lbl_within_prefix: "Within 15 KB (तैयार:",
+                warn_detail_t: "इस फोटो में अधिक विवरण/टेक्सचर है",
+                warn_detail_d: "15 KB सीमा में अधिक विवरण वाली फोटो धुंधली दिख सकती है। सादे बैकग्राउंड वाली पासपोर्ट फोटो उपयोग करें।",
+                btn_change_photo: "दूसरी फोटो चुनें (Change Photo)",
+                lbl_move_y: "↕️ चेहरा ऊपर / नीचे करें (Move Up/Down):",
+                lbl_quick_set: "त्वरित सेटिंग:",
+                btn_passport_face: "🎯 पासपोर्ट चेहरा (75% Face)",
+                btn_fit_photo: "🖼️ पूरी फोटो (Fit 100%)",
+                spec_kb_max: "≤ 15 KB (अनिवार्य)",
+                lbl_kb_mid: "14.8 KB (सबसे स्पष्ट)",
+                lbl_kb_end: "15 KB (अधिकतम सीमा)",
                 tip_face_zoom: "💡 चेहरा ज़ूम करने से 15 KB में भी आँखें और चेहरा बिल्कुल साफ रहेंगे!",
                 lbl_final_size: "तैयार साइज़",
                 lbl_final_dims: "OJAS माप",
@@ -555,7 +581,20 @@
                 drop_title: "Click here or drag and drop your photo",
                 drop_subtitle: "Any photo resolution or size accepted",
                 btn_choose: "Choose Photo",
+                hero_pill: "🎯 GPSC, Talati, Clerk, Forest & Police Exams",
                 lbl_face_zoom: "🔍 Face Zoom:",
+                lbl_drag_face: "👆 Drag photo up/down to align face",
+                lbl_within_prefix: "Within 15 KB (Ready:",
+                warn_detail_t: "High texture / detail detected in image",
+                warn_detail_d: "Dense detail may look slightly soft under the strict 15 KB cap. Use a clean portrait with a plain background.",
+                btn_change_photo: "Change Photo",
+                lbl_move_y: "↕️ Move Face Up / Down:",
+                lbl_quick_set: "Quick Preset:",
+                btn_passport_face: "🎯 Passport Face (75%)",
+                btn_fit_photo: "🖼️ Full Photo (Fit 100%)",
+                spec_kb_max: "≤ 15 KB (Mandatory)",
+                lbl_kb_mid: "14.8 KB (Sharpest Quality)",
+                lbl_kb_end: "15 KB (Max Limit)",
                 tip_face_zoom: "💡 Framing head & shoulders properly ensures facial features stay crisp even under 15 KB!",
                 lbl_final_size: "Output Size",
                 lbl_final_dims: "OJAS Dimensions",

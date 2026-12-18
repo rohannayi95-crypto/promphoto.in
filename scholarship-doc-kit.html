@@ -152,8 +152,8 @@
         const PORTAL_DOCS = {
             digiguj: [
                 { id: 'dg_photo', label: 'Passport Photo', fmt: 'jpg', maxKb: 100, note: 'JPG ≤ 100 KB (Clean White/Light BG)' },
-                { id: 'dg_income', label: 'Income Certificate (આવકનો દાખલો)', fmt: 'pdf', maxKb: 200, note: 'PDF ≤ 200 KB (Mamlatdar/TDO)' },
-                { id: 'dg_caste', label: 'Caste / EWS Certificate (જાતિનો દાખલો)', fmt: 'pdf', maxKb: 200, note: 'PDF ≤ 200 KB' },
+                { id: 'dg_income', label: 'Income Certificate', label_gu: 'Income Certificate (આવકનો દાખલો)', label_hi: 'Income Certificate (आय प्रमाण पत्र)', fmt: 'pdf', maxKb: 200, note: 'PDF ≤ 200 KB (Mamlatdar/TDO)' },
+                { id: 'dg_caste', label: 'Caste / EWS Certificate', label_gu: 'Caste / EWS Certificate (જાતિનો દાખલો)', label_hi: 'Caste / EWS Certificate (जाति प्रमाण पत्र)', fmt: 'pdf', maxKb: 200, note: 'PDF ≤ 200 KB' },
                 { id: 'dg_mark', label: 'Previous Year Marksheet', fmt: 'pdf', maxKb: 200, note: 'PDF ≤ 200 KB' },
                 { id: 'dg_bank', label: 'Bank Passbook First Page + Aadhaar', fmt: 'pdf', maxKb: 200, note: 'PDF ≤ 200 KB' },
                 { id: 'dg_fee', label: 'College Fee Receipt / Bonafide', fmt: 'pdf', maxKb: 200, note: 'PDF ≤ 200 KB' }
@@ -226,6 +226,7 @@
                 const k = el.getAttribute('data-i18n');
                 if (I18N[lang] && I18N[lang][k]) el.textContent = I18N[lang][k];
             });
+            renderPortalDocs();
         }
 
         function selectPortal(p, btn) {
@@ -254,13 +255,14 @@
 
         function renderPortalDocs() {
             const docs = PORTAL_DOCS[portal] || [];
+            const docName = (d) => (currentLang === 'gu' && d.label_gu) ? d.label_gu : ((currentLang === 'hi' && d.label_hi) ? d.label_hi : d.label);
             const list = document.getElementById('doc-checklist');
             list.innerHTML = docs.map(d => `
                 <div class="clay-box p-3 flex items-center justify-between gap-2 text-xs">
                     <label class="flex items-center gap-2.5 cursor-pointer min-w-0">
                         <input type="checkbox" ${checkedState[d.id] ? 'checked' : ''} onchange="toggleDocCheck('${d.id}')" class="w-4 h-4 accent-teal-600 flex-shrink-0 cursor-pointer">
                         <div class="min-w-0">
-                            <div class="font-extrabold text-slate-900 truncate">${d.label}</div>
+                            <div class="font-extrabold text-slate-900 truncate">${docName(d)}</div>
                             <div class="text-[11px] text-slate-500 font-semibold">${d.note}</div>
                         </div>
                     </label>
@@ -269,7 +271,7 @@
             `).join('');
 
             const sel = document.getElementById('maker-doc-select');
-            sel.innerHTML = docs.map(d => `<option value="${d.id}">${d.label} (${d.fmt.toUpperCase()} ≤ ${d.maxKb} KB)</option>`).join('');
+            sel.innerHTML = docs.map(d => `<option value="${d.id}">${docName(d)} (${d.fmt.toUpperCase()} ≤ ${d.maxKb} KB)</option>`).join('');
             updateTargetDisplay();
             updateReadyBadge();
         }

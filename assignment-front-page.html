@@ -84,24 +84,24 @@
                 <div class="lg:col-span-6 space-y-4">
                     <div class="clay-box p-4 space-y-3 text-xs">
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
-                            <span class="font-extrabold text-slate-800" data-i18n="lbl_mode_afp">મોડ (Cover Level):</span>
+                            <span class="font-extrabold text-slate-800" data-i18n="lbl_mode_afp">મોડ:</span>
                             <div class="inline-flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 gap-1">
-                                <button type="button" id="afp-mode-simple" onclick="setFrontLevel('simple')" class="px-3 py-1 rounded-lg text-[11px] font-extrabold bg-white text-slate-900 shadow-sm cursor-pointer">સાદું (Simple)</button>
-                                <button type="button" id="afp-mode-pro" onclick="setFrontLevel('pro')" class="px-3 py-1 rounded-lg text-[11px] font-extrabold text-slate-600 cursor-pointer">✨ Pro University</button>
+                                <button type="button" id="afp-mode-simple" onclick="setFrontLevel('simple')" class="px-3 py-1 rounded-lg text-[11px] font-extrabold bg-white text-slate-900 shadow-sm cursor-pointer" data-i18n="m_simple">સાદું</button>
+                                <button type="button" id="afp-mode-pro" onclick="setFrontLevel('pro')" class="px-3 py-1 rounded-lg text-[11px] font-extrabold text-slate-600 cursor-pointer" data-i18n="m_pro">પ્રો યુનિવર્સિટી</button>
                             </div>
                         </div>
 
-                        <span class="font-extrabold text-slate-800 block" data-i18n="lbl_theme">બોર્ડર ડિઝાઇન (Page Style):</span>
+                        <span class="font-extrabold text-slate-800 block" data-i18n="lbl_theme">બોર્ડર ડિઝાઇન:</span>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                            <button type="button" onclick="setTheme('classic', this)" class="th-btn clay-preset-btn active py-2 font-bold cursor-pointer">Classic Double</button>
-                            <button type="button" onclick="setTheme('ribbon', this)" class="th-btn clay-preset-btn py-2 font-bold text-slate-700 cursor-pointer">Modern Ribbon</button>
-                            <button type="button" onclick="setTheme('minimal', this)" class="th-btn clay-preset-btn py-2 font-bold text-slate-700 cursor-pointer">Minimal Box</button>
-                            <button type="button" onclick="setTheme('crest', this)" class="th-btn clay-preset-btn py-2 font-bold text-slate-700 cursor-pointer">Pro Crest Seal</button>
+                            <button type="button" onclick="setTheme('classic', this)" class="th-btn clay-preset-btn active py-2 font-bold cursor-pointer" data-i18n="th_classic">ક્લાસિક ડબલ</button>
+                            <button type="button" onclick="setTheme('ribbon', this)" class="th-btn clay-preset-btn py-2 font-bold text-slate-700 cursor-pointer" data-i18n="th_ribbon">મોડર્ન રિબન</button>
+                            <button type="button" onclick="setTheme('minimal', this)" class="th-btn clay-preset-btn py-2 font-bold text-slate-700 cursor-pointer" data-i18n="th_minimal">સાદું બોક્સ</button>
+                            <button type="button" onclick="setTheme('crest', this)" class="th-btn clay-preset-btn py-2 font-bold text-slate-700 cursor-pointer" data-i18n="th_crest">પ્રો ક્રેસ્ટ સીલ</button>
                         </div>
 
                         <div id="afp-pro-bar" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-2">
                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="font-extrabold text-slate-700">Accent Color:</span>
+                                <span class="font-extrabold text-slate-700" data-i18n="lbl_accent">પ્રો એક્સેન્ટ કલર:</span>
                                 <div class="flex items-center gap-1.5">
                                     <button type="button" onclick="setCoverAccent('#1e3a8a', this)" class="ca-btn w-6 h-6 rounded-full bg-blue-900 ring-2 ring-offset-1 ring-blue-600 cursor-pointer"></button>
                                     <button type="button" onclick="setCoverAccent('#7f1d1d', this)" class="ca-btn w-6 h-6 rounded-full bg-red-900 cursor-pointer"></button>
@@ -110,13 +110,19 @@
                                 </div>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                <input type="text" id="fp-univ" placeholder="Affiliated University (e.g. GTU / VNSGU / CBSE)" value="Gujarat Technological University (GTU)" class="fp-field w-full p-1.5 border border-slate-300 rounded-lg bg-white font-bold text-slate-800">
-                                <input type="text" id="fp-batch" placeholder="Batch / Div (e.g. Batch B2 • Div A)" value="Div: A • Batch: A1" class="fp-field w-full p-1.5 border border-slate-300 rounded-lg bg-white font-bold text-slate-800">
+                                <input type="text" id="fp-univ" placeholder="Affiliated University" value="Gujarat Technological University (GTU)" class="fp-field w-full p-1.5 border border-slate-300 rounded-lg bg-white font-bold text-slate-800">
+                                <input type="text" id="fp-batch" placeholder="Batch / Div" value="Div: A • Batch: A1" class="fp-field w-full p-1.5 border border-slate-300 rounded-lg bg-white font-bold text-slate-800">
                             </div>
-                            <label class="flex items-center gap-2 font-bold text-slate-700 cursor-pointer">
-                                <input type="checkbox" id="fp-eval-box" checked class="fp-field-chk w-4 h-4 accent-blue-600 cursor-pointer">
-                                <span>નીચે Examiner Marks &amp; Faculty Sign બોક્સ ઉમેરો</span>
-                            </label>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <label class="flex items-center gap-2 font-bold text-slate-700 cursor-pointer">
+                                    <input type="checkbox" id="fp-eval-box" checked class="fp-field-chk w-4 h-4 accent-blue-600 cursor-pointer">
+                                    <span data-i18n="lbl_eval">નીચે પરીક્ષક ગુણ અને સહી બોક્સ ઉમેરો</span>
+                                </label>
+                                <select id="fp-font" onchange="drawCover(canvas, 1240, 1754)" class="p-1 border border-slate-300 rounded-lg bg-white text-[11px] font-bold text-slate-800 cursor-pointer">
+                                    <option value="sans" data-i18n="f_sans">મોડર્ન સેન્સ</option>
+                                    <option value="serif" data-i18n="f_serif">એકેડેમિક સેરિફ</option>
+                                </select>
+                            </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
@@ -170,7 +176,7 @@
                         <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                             <input type="file" id="logo-input" accept="image/*" class="hidden">
                             <button type="button" onclick="document.getElementById('logo-input').click()" class="px-3.5 py-2 rounded-xl bg-blue-50 text-blue-700 font-bold hover:bg-blue-100 cursor-pointer" data-i18n="btn_logo">🏫 કોલેજ/સ્કૂલ Logo ઉમેરો (Optional)</button>
-                            <button type="button" id="clear-logo-btn" onclick="clearLogo()" class="hidden px-3 py-2 rounded-xl bg-rose-50 text-rose-700 font-bold cursor-pointer">✕ Remove Logo</button>
+                            <button type="button" id="clear-logo-btn" onclick="clearLogo()" class="hidden px-3 py-2 rounded-xl bg-rose-50 text-rose-700 font-bold cursor-pointer" data-i18n="btn_rm_logo">✕ લોગો હટાવો</button>
                         </div>
                     </div>
 
@@ -226,7 +232,9 @@
             gu: {
                 nav_home: "હોમ પેજ", tab_afp: "Front Page Maker", hero_pill: "સ્કૂલ અને કોલેજ અસાઇનમેન્ટ / પ્રેક્ટિકલ ફ્રન્ટ પેજ",
                 hero_title: "Assignment & Practical Front Page Maker", hero_sub: "કોલેજ/સ્કૂલનો લોગો, વિષય, રોલ નંબર અને ગાઇડનું નામ ઉમેરી ૧ ક્લિકમાં પ્રિન્ટ-રેડી A4 PDF ફ્રન્ટ પેજ બનાવો.",
-                lbl_theme: "બોર્ડર ડિઝાઇન:", lbl_mode_afp: "મોડ (Cover Level):", lbl_inst: "કોલેજ / સ્કૂલનું નામ:", lbl_dept: "વિભાગ / ધોરણ:", lbl_type: "ફાઇલનો પ્રકાર:",
+                lbl_theme: "બોર્ડર ડિઝાઇન:", lbl_mode_afp: "મોડ:", m_simple: "સાદું", m_pro: "પ્રો યુનિવર્સિટી",
+                th_classic: "ક્લાસિક ડબલ", th_ribbon: "મોડર્ન રિબન", th_minimal: "સાદું બોક્સ", th_crest: "પ્રો ક્રેસ્ટ સીલ",
+                lbl_accent: "પ્રો એક્સેન્ટ કલર:", lbl_eval: "નીચે પરીક્ષક ગુણ અને સહી બોક્સ ઉમેરો", f_sans: "મોડર્ન સેન્સ", f_serif: "એકેડેમિક સેરિફ", btn_rm_logo: "✕ લોગો હટાવો", lbl_inst: "કોલેજ / સ્કૂલનું નામ:", lbl_dept: "વિભાગ / ધોરણ:", lbl_type: "ફાઇલનો પ્રકાર:",
                 lbl_sub: "વિષય (Subject):", lbl_sem: "સેમેસ્ટર / વર્ષ:", lbl_topic: "વિષય/ટૉપિક:", lbl_stu: "વિદ્યાર્થીનું નામ:",
                 lbl_roll: "રોલ / એનરોલમેન્ટ નં.:", lbl_guide: "પ્રોફેસર / શિક્ષક:", lbl_date: "તારીખ:", btn_logo: "🏫 કોલેજ/સ્કૂલ Logo ઉમેરો",
                 btn_pdf: "A4 PDF ડાઉનલોડ કરો (.pdf)", btn_jpg: "HD JPG ડાઉનલોડ કરો", lbl_prev: "લાઇવ A4 પ્રિવ્યૂ:",
@@ -236,7 +244,9 @@
             hi: {
                 nav_home: "होम पेज", tab_afp: "Front Page Maker", hero_pill: "स्कूल व कॉलेज असाइनमेंट / प्रैक्टिकल फ्रंट पेज",
                 hero_title: "Assignment & Practical Front Page Maker", hero_sub: "कॉलेज/स्कूल का लोगो, विषय, रोल नंबर और गाइड का नाम डालकर 1 क्लिक में A4 PDF फ्रंट पेज डाउनलोड करें।",
-                lbl_theme: "बॉर्डर डिज़ाइन:", lbl_mode_afp: "मोड (Cover Level):", lbl_inst: "कॉलेज / स्कूल का नाम:", lbl_dept: "विभाग / कक्षा:", lbl_type: "फ़ाइल का प्रकार:",
+                lbl_theme: "बॉर्डर डिज़ाइन:", lbl_mode_afp: "मोड:", m_simple: "सादा", m_pro: "प्रो यूनिवर्सिटी",
+                th_classic: "क्लासिक डबल", th_ribbon: "मॉडर्न रिबन", th_minimal: "सादा बॉक्स", th_crest: "प्रो क्रेस्ट सील",
+                lbl_accent: "प्रो एक्सेंट कलर:", lbl_eval: "नीचे परीक्षक अंक और हस्ताक्षर बॉक्स जोड़ें", f_sans: "मॉडर्न सैंस", f_serif: "अकादमिक सेरिफ़", btn_rm_logo: "✕ लोगो हटाएँ", lbl_inst: "कॉलेज / स्कूल का नाम:", lbl_dept: "विभाग / कक्षा:", lbl_type: "फ़ाइल का प्रकार:",
                 lbl_sub: "विषय (Subject):", lbl_sem: "सेमेस्टर / वर्ष:", lbl_topic: "टॉपिक / शीर्षक:", lbl_stu: "छात्र का नाम:",
                 lbl_roll: "रोल / एनरोलमेंट नंबर:", lbl_guide: "प्रोफेसर / शिक्षक:", lbl_date: "दिनांक:", btn_logo: "🏫 कॉलेज/स्कूल Logo चुनें",
                 btn_pdf: "A4 PDF डाउनलोड करें (.pdf)", btn_jpg: "HD JPG डाउनलोड करें", lbl_prev: "लाइव A4 प्रीव्यू:",
@@ -246,7 +256,9 @@
             en: {
                 nav_home: "Home", tab_afp: "Front Page Maker", hero_pill: "College & School Assignment / Practical Cover Page",
                 hero_title: "Assignment & Practical Front Page Maker", hero_sub: "Add your college/school name, optional logo, subject, roll number, and guide to download a print-ready A4 PDF in 1 click.",
-                lbl_theme: "Border Style:", lbl_mode_afp: "Cover Level:", lbl_inst: "College / School Name:", lbl_dept: "Department / Standard:", lbl_type: "Document Type:",
+                lbl_theme: "Border Style:", lbl_mode_afp: "Cover Level:", m_simple: "Simple", m_pro: "Pro University",
+                th_classic: "Classic Double", th_ribbon: "Modern Ribbon", th_minimal: "Minimal Box", th_crest: "Pro Crest Seal",
+                lbl_accent: "Pro Accent Color:", lbl_eval: "Include Examiner Marks & Signature Box", f_sans: "Modern Sans", f_serif: "Academic Serif", btn_rm_logo: "✕ Remove Logo", lbl_inst: "College / School Name:", lbl_dept: "Department / Standard:", lbl_type: "Document Type:",
                 lbl_sub: "Subject & Code:", lbl_sem: "Semester / Academic Year:", lbl_topic: "Topic / Assignment Title:", lbl_stu: "Student Name:",
                 lbl_roll: "Roll / Enrollment No.:", lbl_guide: "Submitted To (Guide):", lbl_date: "Date:", btn_logo: "🏫 Add College/School Logo",
                 btn_pdf: "Download A4 PDF (.pdf)", btn_jpg: "Download HD JPG", lbl_prev: "Live A4 Preview:",
@@ -397,6 +409,7 @@
             const univ = (document.getElementById('fp-univ') && document.getElementById('fp-univ').value) || '';
             const batch = (document.getElementById('fp-batch') && document.getElementById('fp-batch').value) || '';
             const showEval = frontLevel === 'pro' && document.getElementById('fp-eval-box') && document.getElementById('fp-eval-box').checked;
+            const afpFont = (document.getElementById('fp-font') && document.getElementById('fp-font').value === 'serif') ? 'Georgia, "Noto Sans Gujarati", "Noto Sans Devanagari", serif' : '"Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif';
 
             const maxTextW = W - m * 2 - 100;
             let y = m + 115;
@@ -404,13 +417,13 @@
             if (frontLevel === 'pro' && univ.trim()) {
                 ctx.textAlign = 'center';
                 ctx.fillStyle = coverAccent;
-                ctx.font = `700 ${Math.round(W * 0.017)}px "Plus Jakarta Sans", sans-serif`;
+                ctx.font = `700 ${Math.round(W * 0.017)}px ${afpFont}`;
                 ctx.fillText(univ.toUpperCase(), W / 2, m + 64, maxTextW);
             }
 
             ctx.textAlign = 'center';
             ctx.fillStyle = '#0f172a';
-            ctx.font = `800 ${Math.round(W * 0.036)}px "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif`;
+            ctx.font = `800 ${Math.round(W * 0.036)}px ${afpFont}`;
             const instLines = wrapCenteredLines(ctx, inst.toUpperCase(), maxTextW);
             instLines.slice(0, 2).forEach(line => {
                 ctx.fillText(line, W / 2, y);
@@ -419,7 +432,7 @@
 
             if (dept.trim()) {
                 ctx.fillStyle = coverAccent;
-                ctx.font = `700 ${Math.round(W * 0.024)}px "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif`;
+                ctx.font = `700 ${Math.round(W * 0.024)}px ${afpFont}`;
                 wrapCenteredLines(ctx, dept, maxTextW).slice(0, 2).forEach(l => {
                     ctx.fillText(l, W / 2, y + 6);
                     y += Math.round(W * 0.034);
@@ -443,7 +456,7 @@
                 ctx.lineWidth = 1.5;
                 ctx.beginPath(); ctx.arc(W / 2, cy, cr - 10, 0, Math.PI * 2); ctx.stroke();
                 ctx.fillStyle = coverAccent;
-                ctx.font = `800 ${Math.round(W * 0.026)}px "Plus Jakarta Sans", sans-serif`;
+                ctx.font = `800 ${Math.round(W * 0.026)}px ${afpFont}`;
                 ctx.fillText((inst.split(' ').map(w => w[0] || '').join('').slice(0, 3) || 'EDU').toUpperCase(), W / 2, cy + 10);
                 y += cr * 2 + 40;
             } else {
@@ -460,7 +473,7 @@
             ctx.fill();
 
             ctx.fillStyle = '#ffffff';
-            ctx.font = `800 ${Math.round(W * 0.034)}px "Plus Jakarta Sans", sans-serif`;
+            ctx.font = `800 ${Math.round(W * 0.034)}px ${afpFont}`;
             ctx.fillText(docType, W / 2, y + pillH * 0.65);
             y += pillH + 75;
 
@@ -475,19 +488,19 @@
 
             let ty = y + 60;
             ctx.fillStyle = '#475569';
-            ctx.font = `700 ${Math.round(W * 0.020)}px "Plus Jakarta Sans", sans-serif`;
+            ctx.font = `700 ${Math.round(W * 0.020)}px ${afpFont}`;
             ctx.fillText('SUBJECT & TOPIC', W / 2, ty);
             ty += 48;
 
             ctx.fillStyle = '#0f172a';
-            ctx.font = `800 ${Math.round(W * 0.029)}px "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif`;
+            ctx.font = `800 ${Math.round(W * 0.029)}px ${afpFont}`;
             wrapCenteredLines(ctx, sub, boxW - 50).slice(0, 2).forEach(l => {
                 ctx.fillText(l, W / 2, ty);
                 ty += 42;
             });
 
             ctx.fillStyle = '#1e40af';
-            ctx.font = `700 ${Math.round(W * 0.023)}px "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif`;
+            ctx.font = `700 ${Math.round(W * 0.023)}px ${afpFont}`;
             wrapCenteredLines(ctx, topic, boxW - 50).slice(0, 3).forEach(l => {
                 ctx.fillText(l, W / 2, ty + 8);
                 ty += 36;
@@ -504,17 +517,17 @@
             const rightX = Math.round(W * 0.54);
 
             ctx.fillStyle = '#64748b';
-            ctx.font = `800 ${Math.round(W * 0.018)}px "Plus Jakarta Sans", sans-serif`;
+            ctx.font = `800 ${Math.round(W * 0.018)}px ${afpFont}`;
             ctx.fillText('SUBMITTED BY:', leftX, botY);
             ctx.fillText('SUBMITTED TO:', rightX, botY);
 
             ctx.fillStyle = '#0f172a';
-            ctx.font = `800 ${Math.round(W * 0.024)}px "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif`;
+            ctx.font = `800 ${Math.round(W * 0.024)}px ${afpFont}`;
             ctx.fillText(stu, leftX, botY + 46);
             ctx.fillText(guide, rightX, botY + 46);
 
             ctx.fillStyle = '#334155';
-            ctx.font = `600 ${Math.round(W * 0.020)}px "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif`;
+            ctx.font = `600 ${Math.round(W * 0.020)}px ${afpFont}`;
             ctx.fillText(`Roll / Enr No.: ${roll}`, leftX, botY + 86);
             ctx.fillText(frontLevel === 'pro' && batch ? `${sem} • ${batch}` : sem, leftX, botY + 124);
             ctx.fillText(`Date: ${dateVal}`, rightX, botY + 86);

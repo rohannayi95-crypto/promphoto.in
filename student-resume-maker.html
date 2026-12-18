@@ -83,28 +83,36 @@
                 <div class="lg:col-span-6 space-y-4 text-xs">
                     <div class="clay-box p-4 space-y-3">
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
-                            <span class="font-extrabold text-slate-800" data-i18n="lbl_mode_res">મોડ (Resume Level):</span>
+                            <span class="font-extrabold text-slate-800" data-i18n="lbl_mode_res">મોડ:</span>
                             <div class="inline-flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 gap-1">
-                                <button type="button" id="res-mode-simple" onclick="setResumeLevel('simple')" class="px-3 py-1 rounded-lg text-[11px] font-extrabold bg-white text-slate-900 shadow-sm cursor-pointer">સાદું (Simple)</button>
-                                <button type="button" id="res-mode-pro" onclick="setResumeLevel('pro')" class="px-3 py-1 rounded-lg text-[11px] font-extrabold text-slate-600 cursor-pointer">✨ Pro Executive</button>
+                                <button type="button" id="res-mode-simple" onclick="setResumeLevel('simple')" class="px-3 py-1 rounded-lg text-[11px] font-extrabold bg-white text-slate-900 shadow-sm cursor-pointer" data-i18n="m_simple">સાદું</button>
+                                <button type="button" id="res-mode-pro" onclick="setResumeLevel('pro')" class="px-3 py-1 rounded-lg text-[11px] font-extrabold text-slate-600 cursor-pointer" data-i18n="m_pro">પ્રો એક્ઝિક્યુટિવ</button>
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-3 gap-1.5">
-                            <button type="button" onclick="setTemplate('modern', this)" class="rt-btn clay-preset-btn active py-2 font-bold cursor-pointer">Modern Header</button>
-                            <button type="button" onclick="setTemplate('classic', this)" class="rt-btn clay-preset-btn py-2 font-bold text-slate-700 cursor-pointer">Simple ATS</button>
-                            <button type="button" onclick="setTemplate('exec', this)" class="rt-btn clay-preset-btn py-2 font-bold text-slate-700 cursor-pointer">Executive 2-Col</button>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                            <button type="button" onclick="setTemplate('modern', this)" class="rt-btn clay-preset-btn active py-2 font-bold cursor-pointer" data-i18n="tpl_modern">મોડર્ન હેડર</button>
+                            <button type="button" onclick="setTemplate('classic', this)" class="rt-btn clay-preset-btn py-2 font-bold text-slate-700 cursor-pointer" data-i18n="tpl_classic">સાદું ATS</button>
+                            <button type="button" onclick="setTemplate('exec', this)" class="rt-btn clay-preset-btn py-2 font-bold text-slate-700 cursor-pointer" data-i18n="tpl_exec">એક્ઝિક્યુટિવ 2-કોલમ</button>
+                            <button type="button" onclick="setTemplate('swiss', this)" class="rt-btn clay-preset-btn py-2 font-bold text-slate-700 cursor-pointer" data-i18n="tpl_swiss">સ્વિસ પ્રો</button>
                         </div>
 
                         <div id="res-pro-bar" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-2">
                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="text-[11px] font-extrabold text-slate-700">Pro Theme Accent:</span>
+                                <span class="text-[11px] font-extrabold text-slate-700" data-i18n="lbl_accent">પ્રો થીમ કલર:</span>
                                 <div class="flex items-center gap-1.5">
-                                    <button type="button" onclick="setResumeAccent('#1e3a8a', this)" class="ra-btn w-6 h-6 rounded-full bg-blue-900 ring-2 ring-offset-1 ring-blue-600 cursor-pointer" title="Navy"></button>
-                                    <button type="button" onclick="setResumeAccent('#0f172a', this)" class="ra-btn w-6 h-6 rounded-full bg-slate-900 cursor-pointer" title="Charcoal"></button>
-                                    <button type="button" onclick="setResumeAccent('#065f46', this)" class="ra-btn w-6 h-6 rounded-full bg-emerald-800 cursor-pointer" title="Emerald"></button>
-                                    <button type="button" onclick="setResumeAccent('#881337', this)" class="ra-btn w-6 h-6 rounded-full bg-rose-900 cursor-pointer" title="Burgundy"></button>
+                                    <button type="button" onclick="setResumeAccent('#1e3a8a', this)" class="ra-btn w-6 h-6 rounded-full bg-blue-900 ring-2 ring-offset-1 ring-blue-600 cursor-pointer"></button>
+                                    <button type="button" onclick="setResumeAccent('#0f172a', this)" class="ra-btn w-6 h-6 rounded-full bg-slate-900 cursor-pointer"></button>
+                                    <button type="button" onclick="setResumeAccent('#065f46', this)" class="ra-btn w-6 h-6 rounded-full bg-emerald-800 cursor-pointer"></button>
+                                    <button type="button" onclick="setResumeAccent('#881337', this)" class="ra-btn w-6 h-6 rounded-full bg-rose-900 cursor-pointer"></button>
                                 </div>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200/70">
+                                <select id="r-font" onchange="drawResume(canvas, 1240, 1754); saveResumeDraft();" class="p-1.5 border border-slate-300 rounded-lg bg-white text-[11px] font-bold text-slate-800 cursor-pointer">
+                                    <option value="sans" data-i18n="f_sans">મોડર્ન સેન્સ ફોન્ટ</option>
+                                    <option value="serif" data-i18n="f_serif">એક્ઝિક્યુટિવ સેરિફ ફોન્ટ</option>
+                                </select>
+                                <button type="button" onclick="resetResumeDraft()" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-rose-100 hover:text-rose-700 text-[11px] font-bold text-slate-700 cursor-pointer" data-i18n="btn_rst_draft">મૂળ નમૂનો રીસેટ</button>
                             </div>
                         </div>
 
@@ -154,17 +162,17 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
                             </div>
                             <div id="res-pro-fields" class="hidden sm:col-span-2 grid grid-cols-1 gap-2.5 pt-2 border-t border-slate-200">
                                 <div>
-                                    <label class="block font-bold text-indigo-800 mb-1">LinkedIn / GitHub / Portfolio (Pro):</label>
+                                    <label class="block font-bold text-indigo-800 mb-1" data-i18n="lbl_links">LinkedIn / GitHub / પોર્ટફોલિયો લિંક:</label>
                                     <input type="text" id="r-links" value="linkedin.com/in/aaravpatel  •  github.com/aarav-dev" class="r-in w-full p-2 border border-indigo-200 rounded-xl bg-indigo-50/40 font-bold text-slate-900">
                                 </div>
                                 <div>
-                                    <label class="block font-bold text-indigo-800 mb-1">Certifications &amp; Achievements (Pro):</label>
+                                    <label class="block font-bold text-indigo-800 mb-1" data-i18n="lbl_certs">સર્ટિફિકેટ્સ અને સિદ્ધિઓ:</label>
                                     <textarea id="r-certs" rows="2" class="r-in w-full p-2 border border-indigo-200 rounded-xl bg-indigo-50/40 font-semibold text-slate-800">• Winner — Smart Gujarat Hackathon 2026
 • Google Cloud &amp; Python Problem Solving Certified</textarea>
                                 </div>
                                 <label class="flex items-center gap-2 font-bold text-slate-700 cursor-pointer">
                                     <input type="checkbox" id="r-sig-line" checked class="r-in-chk w-4 h-4 accent-indigo-600 cursor-pointer">
-                                    <span>નીચે Declaration + Date &amp; Signature Line ઉમેરો</span>
+                                    <span data-i18n="lbl_sig_chk">નીચે ડિક્લેરેશન + સહી લાઇન ઉમેરો</span>
                                 </label>
                             </div>
                         </div>
@@ -172,7 +180,7 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
                         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
                             <input type="file" id="r-photo-in" accept="image/*" class="hidden">
                             <button type="button" onclick="document.getElementById('r-photo-in').click()" class="px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-700 font-bold cursor-pointer" data-i18n="btn_photo">📷 પાસપોર્ટ ફોટો ઉમેરો (Optional)</button>
-                            <button type="button" id="r-photo-clr" onclick="clearResumePhoto()" class="hidden px-3 py-2 rounded-xl bg-rose-50 text-rose-700 font-bold cursor-pointer">✕ Remove Photo</button>
+                            <button type="button" id="r-photo-clr" onclick="clearResumePhoto()" class="hidden px-3 py-2 rounded-xl bg-rose-50 text-rose-700 font-bold cursor-pointer" data-i18n="btn_rm_photo">✕ ફોટો હટાવો</button>
                         </div>
                     </div>
 
@@ -228,7 +236,10 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
                 nav_home: "હોમ પેજ", tab_res: "Resume Maker", hero_pill: "કોલેજ ઇન્ટર્નશિપ, પ્લેસમેન્ટ અને બાયોડેટા PDF મેકર",
                 hero_title: "College Fresher Resume & Bio-Data Maker", hero_sub: "તમારી વિગતો અને પાસપોર્ટ ફોટો ઉમેરીને ૧ મિનિટમાં 1-Page A4 Resume PDF ડાઉનલોડ કરો.",
                 lbl_name: "પૂરું નામ:", lbl_role: "હેડલાઇન / બ્રાન્ચ:", lbl_phone: "મોબાઇલ નંબર:", lbl_email: "ઈમેલ:", lbl_city: "શહેર / સરનામું:",
-                lbl_obj: "Career Objective:", lbl_edu: "અભ્યાસ (1 line per entry):", lbl_skills: "સ્કિલ્સ:", lbl_proj: "પ્રોજેક્ટ્સ / અનુભવ:", lbl_langs: "ભાષાઓ:", lbl_mode_res: "મોડ (Resume Level):",
+                lbl_obj: "કરિયર ઉદ્દેશ્ય (Objective):", lbl_edu: "અભ્યાસ (૧ લાઇનમાં ૧ વિગત):", lbl_skills: "સ્કિલ્સ (અલ્પવિરામથી લખો):", lbl_proj: "પ્રોજેક્ટ્સ / અનુભવ:", lbl_langs: "જાણતી ભાષાઓ:", lbl_mode_res: "મોડ:",
+                m_simple: "સાદું", m_pro: "પ્રો એક્ઝિક્યુટિવ", tpl_modern: "મોડર્ન હેડર", tpl_classic: "સાદું ATS", tpl_exec: "એક્ઝિક્યુટિવ 2-કોલમ", tpl_swiss: "સ્વિસ પ્રો",
+                lbl_accent: "પ્રો થીમ કલર:", f_sans: "મોડર્ન સેન્સ ફોન્ટ", f_serif: "એક્ઝિક્યુટિવ સેરિફ ફોન્ટ", btn_rst_draft: "મૂળ નમૂનો રીસેટ",
+                lbl_links: "LinkedIn / GitHub / પોર્ટફોલિયો:", lbl_certs: "સર્ટિફિકેટ્સ અને સિદ્ધિઓ:", lbl_sig_chk: "નીચે ડિક્લેરેશન + સહી લાઇન ઉમેરો", btn_rm_photo: "✕ ફોટો હટાવો",
                 btn_photo: "📷 પાસપોર્ટ ફોટો ઉમેરો (Optional)", btn_pdf: "A4 Resume PDF ડાઉનલોડ કરો", btn_jpg: "HD JPG ડાઉનલોડ કરો", lbl_prev: "લાઇવ A4 પ્રિવ્યૂ:",
                 foot_about: "અમારા વિશે", foot_guides: "પરીક્ષા ગાઇડ્સ", foot_privacy: "પ્રાઇવસી પોલિસી", foot_terms: "નિયમો અને શરતો", foot_contact: "સંપર્ક કરો", foot_safe: "🔒 ૧૦૦% સેફ & પ્રાઇવેટ",
                 footer_sub: "ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી."
@@ -237,7 +248,10 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
                 nav_home: "होम पेज", tab_res: "Resume Maker", hero_pill: "कॉलेज इंटर्नशिप, प्लेसमेंट और बायोडाटा PDF मेकर",
                 hero_title: "College Fresher Resume & Bio-Data Maker", hero_sub: "अपनी जानकारी और पासपोर्ट फोटो जोड़कर 1 मिनट में 1-Page A4 Resume PDF डाउनलोड करें।",
                 lbl_name: "पूरा नाम:", lbl_role: "हेडलाइन / ब्रांच:", lbl_phone: "मोबाइल नंबर:", lbl_email: "ईमेल:", lbl_city: "शहर / पता:",
-                lbl_obj: "Career Objective:", lbl_edu: "शिक्षा (1 line per entry):", lbl_skills: "कौशल (Skills):", lbl_proj: "प्रोजेक्ट्स / अनुभव:", lbl_langs: "भाषाएँ:", lbl_mode_res: "मोड (Resume Level):",
+                lbl_obj: "करियर उद्देश्य (Objective):", lbl_edu: "शिक्षा (1 लाइन में 1 एंट्री):", lbl_skills: "कौशल (कॉमा से अलग लिखें):", lbl_proj: "प्रोजेक्ट्स / अनुभव:", lbl_langs: "भाषाएँ:", lbl_mode_res: "मोड:",
+                m_simple: "सादा", m_pro: "प्रो एग्जीक्यूटिव", tpl_modern: "मॉडर्न हेडर", tpl_classic: "सादा ATS", tpl_exec: "एग्जीक्यूटिव 2-कॉलम", tpl_swiss: "स्विस प्रो",
+                lbl_accent: "प्रो थीम कलर:", f_sans: "मॉडर्न सैंस फ़ॉन्ट", f_serif: "एग्जीक्यूटिव सेरिफ़ फ़ॉन्ट", btn_rst_draft: "डिफ़ॉल्ट रीसेट करें",
+                lbl_links: "LinkedIn / GitHub / पोर्टफोलियो:", lbl_certs: "सर्टिफिकेट्स व उपलब्धियाँ:", lbl_sig_chk: "नीचे डिक्लेरेशन + हस्ताक्षर लाइन जोड़ें", btn_rm_photo: "✕ फ़ोटो हटाएँ",
                 btn_photo: "📷 पासपोर्ट फोटो जोड़ें (Optional)", btn_pdf: "A4 Resume PDF डाउनलोड करें", btn_jpg: "HD JPG डाउनलोड करें", lbl_prev: "लाइव A4 प्रीव्यू:",
                 foot_about: "हमारे बारे में", foot_guides: "परीक्षा गाइड", foot_privacy: "प्राइवेसी पॉलिसी", foot_terms: "नियम और शर्तें", foot_contact: "संपर्क करें", foot_safe: "🔒 100% सुरक्षित और प्राइवेट",
                 footer_sub: "अस्वीकरण: FormPhoto.in एक स्वतंत्र छात्र सहायता उपकरण है और किसी भी सरकारी भर्ती बोर्ड से संबद्ध नहीं है।"
@@ -246,7 +260,10 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
                 nav_home: "Home", tab_res: "Resume Maker", hero_pill: "College Internship, Placement & Student Bio-Data PDF",
                 hero_title: "College Fresher Resume & Bio-Data Maker", hero_sub: "Fill your education, skills, projects, and optional photo to download a crisp 1-page A4 Resume PDF in 1 minute.",
                 lbl_name: "Full Name:", lbl_role: "Headline / Branch:", lbl_phone: "Phone:", lbl_email: "Email:", lbl_city: "City / Address:",
-                lbl_obj: "Career Objective:", lbl_edu: "Education (1 line per entry):", lbl_skills: "Skills:", lbl_proj: "Projects / Activities:", lbl_langs: "Languages Known:", lbl_mode_res: "Mode:",
+                lbl_obj: "Career Objective:", lbl_edu: "Education (1 line per entry):", lbl_skills: "Skills (comma separated):", lbl_proj: "Projects / Activities:", lbl_langs: "Languages Known:", lbl_mode_res: "Mode:",
+                m_simple: "Simple", m_pro: "Pro Executive", tpl_modern: "Modern Header", tpl_classic: "Simple ATS", tpl_exec: "Executive 2-Col", tpl_swiss: "Swiss Pro",
+                lbl_accent: "Pro Accent Color:", f_sans: "Modern Sans Font", f_serif: "Executive Serif Font", btn_rst_draft: "Reset Sample",
+                lbl_links: "LinkedIn / GitHub / Portfolio:", lbl_certs: "Certifications & Achievements:", lbl_sig_chk: "Include Declaration + Date & Signature Line", btn_rm_photo: "✕ Remove Photo",
                 btn_photo: "📷 Add Passport Photo (Optional)", btn_pdf: "Download A4 Resume PDF", btn_jpg: "Download HD JPG", lbl_prev: "Live A4 Preview:",
                 foot_about: "About Us", foot_guides: "Exam Guides", foot_privacy: "Privacy Policy", foot_terms: "Terms of Service", foot_contact: "Contact Us", foot_safe: "🔒 100% Secure & Private",
                 footer_sub: "Disclaimer: FormPhoto.in is an independent student assistance tool and is not affiliated with any government board."
@@ -371,6 +388,112 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
             const links = (document.getElementById('r-links') && document.getElementById('r-links').value) || '';
             const certs = (document.getElementById('r-certs') && document.getElementById('r-certs').value) || '';
             const showSig = !(document.getElementById('r-sig-line')) || document.getElementById('r-sig-line').checked;
+            const fontPref = (document.getElementById('r-font') && document.getElementById('r-font').value === 'serif') ? 'Georgia, "Noto Sans Gujarati", "Noto Sans Devanagari", serif' : '"Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif';
+
+            function drawSkillPills(cx, cy, maxW, list, bgCol, textCol, brdCol) {
+                let x = cx, yPos = cy;
+                ctx.font = `700 17px ${fontPref}`;
+                for (const raw of list) {
+                    const label = raw.trim();
+                    if (!label) continue;
+                    const pw = Math.min(maxW, Math.round(ctx.measureText(label).width) + 22);
+                    if (x + pw > cx + maxW) { x = cx; yPos += 36; }
+                    if (yPos > H - 90) break;
+                    ctx.fillStyle = bgCol;
+                    ctx.beginPath();
+                    if (ctx.roundRect) ctx.roundRect(x, yPos - 21, pw, 28, 7);
+                    else ctx.rect(x, yPos - 21, pw, 28);
+                    ctx.fill();
+                    if (brdCol) { ctx.strokeStyle = brdCol; ctx.lineWidth = 1.5; ctx.stroke(); }
+                    ctx.fillStyle = textCol;
+                    ctx.textAlign = 'left';
+                    ctx.fillText(label, x + 11, yPos - 2, maxW - 14);
+                    x += pw + 8;
+                }
+                return yPos + 28;
+            }
+
+            if (tpl === 'swiss') {
+                const pad = 72;
+                ctx.fillStyle = resAccent;
+                ctx.fillRect(0, 0, W, 18);
+                let y = 78;
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#0f172a';
+                ctx.font = `800 48px ${fontPref}`;
+                ctx.fillText(name.toUpperCase(), pad, y, W - pad * 2 - (photoImg ? 175 : 0));
+                y += 42;
+                ctx.fillStyle = resAccent;
+                ctx.font = `700 24px ${fontPref}`;
+                ctx.fillText(role, pad, y, W - pad * 2 - (photoImg ? 175 : 0));
+                y += 38;
+                ctx.fillStyle = '#475569';
+                ctx.font = `600 18px ${fontPref}`;
+                ctx.fillText(`${phone}   |   ${email}   |   ${city}`, pad, y, W - pad * 2 - (photoImg ? 175 : 0));
+                if (resumeLevel === 'pro' && links) {
+                    y += 28;
+                    ctx.fillStyle = resAccent;
+                    ctx.fillText(links, pad, y, W - pad * 2 - (photoImg ? 175 : 0));
+                }
+                if (photoImg) {
+                    const pw = 140, ph = 170;
+                    const px = W - pad - pw, py = 46;
+                    ctx.strokeStyle = resAccent; ctx.lineWidth = 3;
+                    ctx.strokeRect(px - 3, py - 3, pw + 6, ph + 6);
+                    const aspect = pw / ph, srcAsp = photoImg.naturalWidth / photoImg.naturalHeight;
+                    let sx = 0, sy = 0, sw = photoImg.naturalWidth, sh = photoImg.naturalHeight;
+                    if (srcAsp > aspect) { sw = sh * aspect; sx = (photoImg.naturalWidth - sw) / 2; }
+                    else { sh = sw / aspect; sy = (photoImg.naturalHeight - sh) / 2; }
+                    ctx.drawImage(photoImg, sx, sy, sw, sh, px, py, pw, ph);
+                }
+                y = Math.max(y + 42, 245);
+                ctx.strokeStyle = resAccent; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W - pad, y); ctx.stroke();
+                y += 46;
+
+                const leftColW = 240;
+                const rightX = pad + leftColW + 30;
+                const rightW = W - rightX - pad;
+
+                function drawSwissRow(label, body, isSkills) {
+                    if (!body || !body.trim() || y > H - 100) return;
+                    ctx.fillStyle = resAccent;
+                    ctx.font = `800 18px ${fontPref}`;
+                    ctx.textAlign = 'left';
+                    ctx.fillText(label, pad, y);
+                    if (isSkills) {
+                        y = drawSkillPills(rightX, y + 2, rightW, body.split(','), '#f1f5f9', '#0f172a', '#cbd5e1') + 12;
+                    } else {
+                        ctx.fillStyle = '#1e293b';
+                        ctx.font = `600 20px ${fontPref}`;
+                        for (const l of wrapLeftLines(ctx, body, rightW)) {
+                            if (y > H - 85) break;
+                            ctx.fillText(l, rightX, y);
+                            y += 30;
+                        }
+                        y += 22;
+                    }
+                    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.5;
+                    ctx.beginPath(); ctx.moveTo(pad, y - 10); ctx.lineTo(W - pad, y - 10); ctx.stroke();
+                    y += 22;
+                }
+
+                drawSwissRow('SUMMARY', obj, false);
+                drawSwissRow('EDUCATION', edu, false);
+                drawSwissRow('SKILLS', skills, true);
+                drawSwissRow('EXPERIENCE', proj, false);
+                if (resumeLevel === 'pro' && certs.trim()) drawSwissRow('AWARDS', certs, false);
+                drawSwissRow('LANGUAGES', langs, false);
+
+                if (showSig) {
+                    ctx.fillStyle = '#64748b'; ctx.font = `600 16px ${fontPref}`;
+                    ctx.fillText('Declaration: I hereby affirm all details above are true.', pad, H - 55);
+                    ctx.fillStyle = '#0f172a'; ctx.font = `700 18px ${fontPref}`;
+                    ctx.textAlign = 'right';
+                    ctx.fillText(`Signature: _________________ (${name})`, W - pad, H - 40);
+                }
+                return;
+            }
 
             if (tpl === 'exec') {
                 const sideW = Math.round(W * 0.34);
@@ -424,8 +547,16 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
                 }
 
                 drawSideBlock('CONTACT', [phone, email, city, ...(resumeLevel === 'pro' && links ? [links] : [])].filter(Boolean));
-                const skillArr = skills.split(',').map(s => s.trim()).filter(Boolean);
-                drawSideBlock('KEY SKILLS', skillArr.map(s => '• ' + s));
+                if (sy < H - 140) {
+                    ctx.fillStyle = '#93c5fd';
+                    ctx.font = `800 18px ${fontPref}`;
+                    ctx.fillText('KEY SKILLS', sp, sy);
+                    sy += 10;
+                    ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(sp, sy); ctx.lineTo(sideW - sp, sy); ctx.stroke();
+                    sy += 34;
+                    sy = drawSkillPills(sp, sy, sMaxW, skills.split(','), 'rgba(255,255,255,0.16)', '#ffffff', 'rgba(255,255,255,0.3)') + 16;
+                }
                 drawSideBlock('LANGUAGES', langs.split(',').map(s => '• ' + s.trim()).filter(Boolean));
 
                 // Right Main Column
@@ -563,8 +694,23 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
             }
         }
 
+        const DRAFT_KEY = 'formphoto_resume_draft_v1';
+        const DRAFT_IDS = ['r-name', 'r-role', 'r-phone', 'r-email', 'r-city', 'r-obj', 'r-edu', 'r-skills', 'r-proj', 'r-langs', 'r-links', 'r-certs'];
+
+        function saveResumeDraft() {
+            const data = {};
+            DRAFT_IDS.forEach(id => { const el = document.getElementById(id); if (el) data[id] = el.value; });
+            localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+        }
+
+        function resetResumeDraft() {
+            localStorage.removeItem(DRAFT_KEY);
+            window.location.reload();
+        }
+
         document.querySelectorAll('.r-in, .r-in-chk').forEach(el => {
             el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => {
+                saveResumeDraft();
                 clearTimeout(debTimer);
                 debTimer = setTimeout(() => drawResume(canvas, 1240, 1754), 120);
             });
@@ -598,6 +744,10 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
         window.downloadResume = downloadResume;
 
         window.addEventListener('DOMContentLoaded', () => {
+            try {
+                const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+                if (saved) DRAFT_IDS.forEach(id => { const el = document.getElementById(id); if (el && saved[id] !== undefined) el.value = saved[id]; });
+            } catch (e) {}
             changeLanguage(currentLang);
             setResumeLevel(resumeLevel);
             if (typeof lucide !== 'undefined') lucide.createIcons();

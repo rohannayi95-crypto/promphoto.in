@@ -134,7 +134,7 @@
                         <div class="pt-3 border-t border-slate-100 space-y-2">
                             <label class="flex items-center gap-2 text-xs font-extrabold text-slate-800 cursor-pointer">
                                 <input type="checkbox" id="kyc-wm-chk" onchange="rebuildBaked(); exportMaskedBlob();" class="accent-blue-600">
-                                <span>🛡️ KYC Watermark લગાવો (Only for KYC + Date)</span>
+                                <span data-i18n="kyc_wm_lbl">🛡️ KYC Watermark લગાવો (Only for KYC + Date)</span>
                             </label>
                             <input type="text" id="kyc-wm-text" value="ONLY FOR EXAM / KYC • " oninput="if(document.getElementById('kyc-wm-chk').checked){rebuildBaked(); exportMaskedBlob();}" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold">
                         </div>
@@ -148,10 +148,10 @@
                     <div class="grid grid-cols-2 gap-2.5">
                         <button id="mask-dl-btn" disabled onclick="downloadMasked('jpg')" class="clay-action-btn py-3.5 px-4 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer">
                             <i data-lucide="download" class="w-4 h-4"></i>
-                            <span>JPG ડાઉનલોડ</span>
+                            <span data-i18n="btn_dl_jpg">JPG ડાઉનલોડ</span>
                         </button>
                         <button id="mask-dl-pdf" disabled onclick="downloadMasked('pdf')" class="py-3.5 px-4 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer transition">
-                            📄 <span>PDF ડાઉનલોડ</span>
+                            📄 <span data-i18n="btn_dl_pdf">PDF ડાઉનલોડ</span>
                         </button>
                     </div>
                 </div>
@@ -187,6 +187,7 @@
                 lbl_paint: "નંબર છુપાવવા ફોટા પર બોક્સ ખેંચો / બ્રશ ફેરવો:", btn_chg: "બીજો ફોટો", lbl_mode: "છુપાવવાની રીત:",
                 lbl_shape: "ડ્રોઇંગ મોડ:", sh_box: "▭ Box Drag", sh_brush: "🖌️ Free Brush", lbl_bsize: "બ્રશ સાઇઝ:",
                 btn_undo: "↩️ Undo", btn_reset: "Reset All", lbl_out: "તૈયાર સાઇઝ:", btn_dl: "સુરક્ષિત Masked JPG ડાઉનલોડ કરો",
+                kyc_wm_lbl: "🛡️ KYC Watermark લગાવો (Only for KYC + Date)", btn_dl_jpg: "JPG ડાઉનલોડ", btn_dl_pdf: "PDF ડાઉનલોડ",
                 foot_about: "અમારા વિશે", foot_guides: "પરીક્ષા ગાઇડ્સ", foot_privacy: "પ્રાઇવસી પોલિસી", foot_terms: "નિયમો અને શરતો", foot_contact: "સંપર્ક કરો", foot_safe: "🔒 ૧૦૦% સેફ & પ્રાઇવેટ",
                 footer_sub: "ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી."
             },
@@ -197,6 +198,7 @@
                 lbl_paint: "नंबर छुपाने के लिए बॉक्स खींचें / ब्रश चलाएं:", btn_chg: "दूसरी फोटो", lbl_mode: "छुपाने का तरीका:",
                 lbl_shape: "ड्रॉइंग मोड:", sh_box: "▭ Box Drag", sh_brush: "🖌️ Free Brush", lbl_bsize: "ब्रश साइज़:",
                 btn_undo: "↩️ Undo", btn_reset: "Reset All", lbl_out: "तैयार साइज़:", btn_dl: "सुरक्षित Masked JPG डाउनलोड करें",
+                kyc_wm_lbl: "🛡️ KYC Watermark लगाएं (Only for KYC + Date)", btn_dl_jpg: "JPG डाउनलोड", btn_dl_pdf: "PDF डाउनलोड",
                 foot_about: "हमारे बारे में", foot_guides: "परीक्षा गाइड", foot_privacy: "प्राइवेसी पॉलिसी", foot_terms: "नियम और शर्तें", foot_contact: "संपर्क करें", foot_safe: "🔒 100% सुरक्षित और प्राइवेट",
                 footer_sub: "अस्वीकरण: FormPhoto.in एक स्वतंत्र छात्र सहायता उपकरण है और किसी भी सरकारी भर्ती बोर्ड से संबद्ध नहीं है।"
             },
@@ -207,6 +209,7 @@
                 lbl_paint: "Drag a box or brush over sensitive text:", btn_chg: "Change Photo", lbl_mode: "Redaction Style:",
                 lbl_shape: "Drawing Tool:", sh_box: "▭ Box Drag", sh_brush: "🖌️ Free Brush", lbl_bsize: "Brush / Block Size:",
                 btn_undo: "↩️ Undo", btn_reset: "Reset All", lbl_out: "Ready Size:", btn_dl: "Download Masked JPG",
+                kyc_wm_lbl: "🛡️ Add KYC Watermark (Purpose + Date)", btn_dl_jpg: "Download JPG", btn_dl_pdf: "Download PDF",
                 foot_about: "About Us", foot_guides: "Exam Guides", foot_privacy: "Privacy Policy", foot_terms: "Terms of Service", foot_contact: "Contact Us", foot_safe: "🔒 100% Secure & Private",
                 footer_sub: "Disclaimer: FormPhoto.in is an independent student assistance tool and is not affiliated with any government board."
             }

@@ -123,8 +123,17 @@
                                 <div id="pdf-prog-bar" class="h-full bg-red-600 transition-all" style="width: 0%"></div>
                             </div>
                         </div>
-                        <div class="flex justify-center bg-white rounded-xl border border-slate-200 p-2">
-                            <canvas id="pdf-preview-canvas" class="max-w-full max-h-[240px] rounded shadow-sm"></canvas>
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between text-[11px] font-bold">
+                                <span id="pdf-prev-mode-lbl" class="text-slate-600">Page 1 Preview</span>
+                                <div class="pro-only-flex gap-1">
+                                    <button type="button" id="pdf-cmp-orig" onclick="showPdfPreviewSide('orig')" class="px-2 py-0.5 rounded bg-slate-200 text-slate-800 cursor-pointer" data-i18n="cmp_orig">મૂળ</button>
+                                    <button type="button" id="pdf-cmp-comp" onclick="showPdfPreviewSide('comp')" class="hidden px-2 py-0.5 rounded bg-red-600 text-white cursor-pointer" data-i18n="cmp_comp">કમ્પ્રેસ્ડ</button>
+                                </div>
+                            </div>
+                            <div class="flex justify-center bg-white rounded-xl border border-slate-200 p-2">
+                                <canvas id="pdf-preview-canvas" class="max-w-full max-h-[240px] rounded shadow-sm"></canvas>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -154,7 +163,7 @@
                         </div>
                         <label class="pro-only flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer pt-1">
                             <input type="checkbox" id="pdf-bw-mode" onchange="invalidatePdfCache()" class="w-4 h-4 accent-slate-800 cursor-pointer">
-                            <span>⬛⬜ Crisp Grayscale Scan (Pro — નાના KB માટે બેસ્ટ)</span>
+                            <span data-i18n="lbl_bw_pro">ક્રિસ્પ ગ્રેસ્કેલ સ્કેન (પ્રો — નાના KB માટે)</span>
                         </label>
                     </div>
 
@@ -203,6 +212,8 @@
                 drop_t: "તમારી PDF ફાઇલ પસંદ કરો", drop_s: "કોઈ ફાઇલ સર્વર પર જતી નથી — ૧૦૦% બ્રાઉઝર પ્રોસેસિંગ", btn_chg: "બીજી PDF",
                 lbl_pages: "પેજ (Pages)", lbl_orig: "મૂળ સાઇઝ", lbl_new: "નવી સાઇઝ", lbl_kb: "મહત્તમ PDF સાઇઝ (Target KB):",
                 lbl_dpi: "પેજ સ્પષ્ટતા (Readability):", btn_run: "PDF કમ્પ્રેસ કરો (Compress Now)", btn_dl: "કમ્પ્રેસ PDF ડાઉનલોડ કરો (.pdf)",
+                lbl_bw_pro: "ક્રિસ્પ ગ્રેસ્કેલ સ્કેન (પ્રો — નાના KB માટે)", cmp_orig: "મૂળ પેજ", cmp_comp: "કમ્પ્રેસ્ડ પેજ",
+                st_ready: "ટાર્ગેટ KB પસંદ કરો અથવા કમ્પ્રેસ દબાવો", st_done: "તૈયાર! ({pct}% બચત)",
                 foot_about: "અમારા વિશે", foot_guides: "પરીક્ષા ગાઇડ્સ", foot_privacy: "પ્રાઇવસી પોલિસી", foot_terms: "નિયમો અને શરતો", foot_contact: "સંપર્ક કરો", foot_safe: "🔒 ૧૦૦% સેફ & પ્રાઇવેટ",
                 footer_sub: "ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી."
             },
@@ -212,6 +223,8 @@
                 drop_t: "अपनी PDF फ़ाइल चुनें", drop_s: "कोई फ़ाइल सर्वर पर नहीं जाती — 100% प्राइवेट", btn_chg: "दूसरी PDF",
                 lbl_pages: "पेज (Pages)", lbl_orig: "मूल साइज़", lbl_new: "नया साइज़", lbl_kb: "अधिकतम PDF साइज़ (Target KB):",
                 lbl_dpi: "पेज स्पष्टता (Readability):", btn_run: "PDF कंप्रेस करें", btn_dl: "कंप्रेस PDF डाउनलोड करें (.pdf)",
+                lbl_bw_pro: "क्रिस्प ग्रेस्केल स्कैन (प्रो — छोटे KB हेतु)", cmp_orig: "मूल पेज", cmp_comp: "कंप्रेस्ड पेज",
+                st_ready: "टारगेट KB चुनें या कंप्रेस दबाएँ", st_done: "तैयार! ({pct}% बचत)",
                 foot_about: "हमारे बारे में", foot_guides: "परीक्षा गाइड", foot_privacy: "प्राइवेसी पॉलिसी", foot_terms: "नियम और शर्तें", foot_contact: "संपर्क करें", foot_safe: "🔒 100% सुरक्षित और प्राइवेट",
                 footer_sub: "अस्वीकरण: FormPhoto.in एक स्वतंत्र छात्र सहायता उपकरण है और किसी भी सरकारी भर्ती बोर्ड से संबद्ध नहीं है।"
             },
@@ -221,6 +234,8 @@
                 drop_t: "Select Your PDF File", drop_s: "Zero server upload — 100% local browser compression", btn_chg: "Change PDF",
                 lbl_pages: "Pages", lbl_orig: "Original", lbl_new: "Compressed", lbl_kb: "Target Max Size (KB):",
                 lbl_dpi: "Page Readability:", btn_run: "Compress PDF Now", btn_dl: "Download Compressed PDF (.pdf)",
+                lbl_bw_pro: "Crisp Grayscale Scan (Pro — Tiny KB)", cmp_orig: "Original", cmp_comp: "Compressed",
+                st_ready: "Pick Target KB or click Compress Now", st_done: "Ready! ({pct}% saved)",
                 foot_about: "About Us", foot_guides: "Exam Guides", foot_privacy: "Privacy Policy", foot_terms: "Terms of Service", foot_contact: "Contact Us", foot_safe: "🔒 100% Secure & Private",
                 footer_sub: "Disclaimer: FormPhoto.in is an independent student assistance tool and is not affiliated with any government board."
             }
@@ -233,7 +248,29 @@
         let cachedPageCanvases = null;
         let cachedKey = '';
         let isCompressingPdf = false;
+        let lastPage1CompJpeg = null;
+        let origPage1Canvas = document.createElement('canvas');
         window.lastCompressedPdfBytes = 0;
+
+        function showPdfPreviewSide(side) {
+            const prevCanvas = document.getElementById('pdf-preview-canvas');
+            const pctx = prevCanvas.getContext('2d');
+            if (side === 'orig' && origPage1Canvas.width) {
+                prevCanvas.width = origPage1Canvas.width;
+                prevCanvas.height = origPage1Canvas.height;
+                pctx.drawImage(origPage1Canvas, 0, 0);
+            } else if (side === 'comp' && lastPage1CompJpeg) {
+                const u = URL.createObjectURL(new Blob([lastPage1CompJpeg], { type: 'image/jpeg' }));
+                const img = new Image();
+                img.onload = () => {
+                    URL.revokeObjectURL(u);
+                    prevCanvas.width = Math.min(420, img.naturalWidth);
+                    prevCanvas.height = Math.round(prevCanvas.width * (img.naturalHeight / img.naturalWidth));
+                    pctx.drawImage(img, 0, 0, prevCanvas.width, prevCanvas.height);
+                };
+                img.src = u;
+            }
+        }
 
         function invalidatePdfCache() {
             cachedPageCanvases = null;
@@ -290,12 +327,19 @@
             prevCanvas.width = Math.round(vp.width);
             prevCanvas.height = Math.round(vp.height);
             await p1.render({ canvasContext: prevCanvas.getContext('2d'), viewport: vp }).promise;
+            origPage1Canvas.width = prevCanvas.width;
+            origPage1Canvas.height = prevCanvas.height;
+            origPage1Canvas.getContext('2d').drawImage(prevCanvas, 0, 0);
+            lastPage1CompJpeg = null;
+            const cmpBtn = document.getElementById('pdf-cmp-comp');
+            if (cmpBtn) cmpBtn.classList.add('hidden');
 
             // Show non-blocking ready progress without freezing mobile right after PDF selection
             document.getElementById('pdf-prog-wrap').classList.remove('hidden');
             document.getElementById('pdf-prog-bar').style.width = '100%';
             document.getElementById('pdf-prog-pct').textContent = 'Ready';
-            document.getElementById('pdf-prog-lbl').textContent = 'Target KB પસંદ કરો અથવા Compress દબાવો';
+            const dict = I18N[currentLang] || I18N.gu;
+            document.getElementById('pdf-prog-lbl').textContent = dict.st_ready;
         });
 
         async function compressPdf() {
@@ -365,6 +409,7 @@
                         encoded.push({ jpeg: ab, w: target.width, h: target.height });
                         await rafYield();
                     }
+                    if (encoded[0]) lastPage1CompJpeg = encoded[0].jpeg;
                     return FormPhotoUtils.assemblePdfFromJpegs(encoded);
                 }
 
@@ -399,9 +444,16 @@
                 window.lastCompressedPdfBytes = bestBlob.size;
                 bar.style.width = '100%';
                 pct.textContent = '100%';
-                lbl.textContent = 'Ready!';
+                const savedPct = Math.max(0, Math.round(((rawPdfBytes.length - bestBlob.size) / Math.max(1, rawPdfBytes.length)) * 100));
+                const dictDone = I18N[currentLang] || I18N.gu;
+                lbl.textContent = dictDone.st_done.replace('{pct}', savedPct);
                 document.getElementById('pdf-new-val').textContent = `${(bestBlob.size / 1024).toFixed(1)} KB`;
                 document.getElementById('dl-btn').disabled = false;
+                const cmpBtn = document.getElementById('pdf-cmp-comp');
+                if (cmpBtn && lastPage1CompJpeg) {
+                    cmpBtn.classList.remove('hidden');
+                    if (window.FormPhotoMode && window.FormPhotoMode.isPro()) showPdfPreviewSide('comp');
+                }
                 return bestBlob;
             } finally {
                 isCompressingPdf = false;

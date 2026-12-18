@@ -139,7 +139,7 @@
     <!-- Main Tool Container (Clay Surface) -->
     <main class="max-w-5xl mx-auto px-3 sm:px-4 py-6 sm:py-8 flex-grow w-full space-y-8">
         <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
-            <div class="inline-flex items-center gap-1.5 clay-pill bg-white px-3.5 py-1 text-xs font-bold text-amber-800 mb-2">
+            <div class="inline-flex items-center gap-1.5 clay-pill bg-white px-3.5 py-1 text-xs font-bold text-amber-800 mb-2" data-i18n="hero_pill">
                 <span>🏛️</span> SSC CGL, CHSL, MTS, GD Constable સ્પેશિયલ
             </div>
             <h1 class="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-i18n="hero_title">
@@ -183,12 +183,12 @@
                                 <canvas id="output-canvas" class="max-h-[260px] sm:max-h-[300px] max-w-full w-auto object-contain cursor-grab active:cursor-grabbing select-none" style="touch-action: none;"></canvas>
                                 <!-- Interactive Help Pill Overlay -->
                                 <div class="absolute bottom-2 inset-x-0 mx-auto w-max bg-slate-900/80 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full pointer-events-none shadow flex items-center gap-1">
-                                    <span>👆 આંગળીથી ફોટો ઉપર-નીચે ખસેડો (Drag to Move Face)</span>
+                                    <span data-i18n="lbl_drag_face">👆 આંગળીથી ફોટો ઉપર-નીચે ખસેડો (Drag to Move Face)</span>
                                 </div>
                             </div>
                             <button type="button" onclick="document.getElementById('image-input').click()" class="mt-2 text-xs font-bold text-amber-600 hover:text-amber-800 clay-pill px-3 py-1 flex items-center gap-1 cursor-pointer">
                                 <i data-lucide="refresh-cw" class="w-3 h-3"></i>
-                                <span>બીજો ફોટો પસંદ કરો (Change Photo)</span>
+                                <span data-i18n="btn_change_photo">બીજો ફોટો પસંદ કરો (Change Photo)</span>
                             </button>
                         </div>
                     </div>
@@ -211,7 +211,7 @@
                             <div class="flex justify-between items-center text-xs font-bold text-slate-800">
                                 <span class="flex items-center gap-1.5 text-indigo-900">
                                     <i data-lucide="move-vertical" class="w-4 h-4 text-indigo-600"></i>
-                                    <span>↕️ ચહેરો ઉપર / નીચે લાવો (Move Up/Down):</span>
+                                    <span data-i18n="lbl_move_y">↕️ ચહેરો ઉપર / નીચે લાવો (Move Up/Down):</span>
                                 </span>
                                 <span id="pos-y-val" class="bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-lg border border-indigo-200 font-bold">0</span>
                             </div>
@@ -220,12 +220,12 @@
 
                         <!-- Quick Presets -->
                         <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100">
-                            <span class="text-[11px] font-bold text-slate-500">ઝડપી સેટિંગ:</span>
+                            <span class="text-[11px] font-bold text-slate-500" data-i18n="lbl_quick_set">ઝડપી સેટિંગ:</span>
                             <div class="flex items-center gap-1.5">
-                                <button type="button" onclick="setFacePreset('top')" class="px-2.5 py-1 text-[11px] font-bold clay-pill bg-amber-50 text-amber-700 hover:bg-amber-100 transition cursor-pointer">
+                                <button type="button" onclick="setFacePreset('top')" data-i18n="btn_face_preset" class="px-2.5 py-1 text-[11px] font-bold clay-pill bg-amber-50 text-amber-700 hover:bg-amber-100 transition cursor-pointer">
                                     👤 ચહેરો સેટ કરો (Face)
                                 </button>
-                                <button type="button" onclick="setFacePreset('center')" class="px-2.5 py-1 text-[11px] font-bold clay-pill text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                                <button type="button" onclick="setFacePreset('center')" data-i18n="btn_center_preset" class="px-2.5 py-1 text-[11px] font-bold clay-pill text-slate-600 hover:text-slate-900 transition cursor-pointer">
                                     🔄 સેન્ટર (Center)
                                 </button>
                             </div>
@@ -284,7 +284,7 @@
                                 </li>
                                 <li class="flex justify-between border-b border-slate-100 pb-1.5">
                                     <span data-i18n="lbl_target_limit">જરૂરી સાઇઝ:</span>
-                                    <strong class="text-amber-800 bg-amber-50 px-2 py-0.5 rounded-lg">20 KB થી 50 KB વચ્ચે</strong>
+                                    <strong class="text-amber-800 bg-amber-50 px-2 py-0.5 rounded-lg" data-i18n="spec_kb_range">20 KB થી 50 KB વચ્ચે</strong>
                                 </li>
                                 <li class="flex justify-between">
                                     <span data-i18n="lbl_format">માન્ય ફોર્મેટ:</span>
@@ -302,7 +302,7 @@
                             <input type="range" id="target-kb-slider" min="20" max="50" value="38" step="1" class="w-full cursor-pointer accent-amber-600">
                             <div class="flex justify-between text-[10px] text-slate-400">
                                 <span>20 KB</span>
-                                <span>38 KB (પરફેક્ટ)</span>
+                                <span data-i18n="lbl_kb_mid">38 KB (પરફેક્ટ)</span>
                                 <span>50 KB</span>
                             </div>
                         </div>
@@ -433,7 +433,16 @@
                 drop_title: "અહીં ક્લિક કરો અથવા ફોટો ખેંચીને લાવો",
                 drop_subtitle: "ગમે તેટલી સાઇઝનો ફોટો ચાલશે",
                 btn_choose: "ફોટો પસંદ કરો",
+                hero_pill: "🏛️ SSC CGL, CHSL, MTS, GD Constable સ્પેશિયલ",
                 lbl_face_zoom: "🔍 ચહેરો ઝૂમ કરો (Face Zoom):",
+                lbl_drag_face: "👆 આંગળીથી ફોટો ઉપર-નીચે ખસેડો (Drag to Move Face)",
+                btn_change_photo: "બીજો ફોટો પસંદ કરો (Change Photo)",
+                lbl_move_y: "↕️ ચહેરો ઉપર / નીચે લાવો (Move Up/Down):",
+                lbl_quick_set: "ઝડપી સેટિંગ:",
+                btn_face_preset: "👤 ચહેરો સેટ કરો (Face)",
+                btn_center_preset: "🔄 સેન્ટર (Center)",
+                spec_kb_range: "20 KB થી 50 KB વચ્ચે",
+                lbl_kb_mid: "38 KB (પરફેક્ટ)",
                 lbl_dop_stamp: "SSC માન્ય નામ અને તારીખ (DOP Stamp):",
                 lbl_cand_name: "ઉમેદવારનું નામ:",
                 lbl_dop_date: "ફોટો પાડ્યાની તારીખ (DOP):",
@@ -492,7 +501,16 @@
                 drop_title: "यहाँ क्लिक करें या फोटो खींचकर लाएँ",
                 drop_subtitle: "किसी भी साइज़ की फोटो चलेगी",
                 btn_choose: "फोटो चुनें",
+                hero_pill: "🏛️ SSC CGL, CHSL, MTS, GD Constable स्पेशल",
                 lbl_face_zoom: "🔍 चेहरा ज़ूम करें (Face Zoom):",
+                lbl_drag_face: "👆 उंगली से फोटो ऊपर-नीचे खिसकाएं (Drag Face)",
+                btn_change_photo: "दूसरी फोटो चुनें (Change Photo)",
+                lbl_move_y: "↕️ चेहरा ऊपर / नीचे करें (Move Up/Down):",
+                lbl_quick_set: "त्वरित सेटिंग:",
+                btn_face_preset: "👤 चेहरा सेट करें (Face)",
+                btn_center_preset: "🔄 सेंटर (Center)",
+                spec_kb_range: "20 KB से 50 KB",
+                lbl_kb_mid: "38 KB (परफेक्ट)",
                 lbl_dop_stamp: "SSC मान्य नाम और तारीख (DOP Stamp):",
                 lbl_cand_name: "उम्मीदवार का नाम:",
                 lbl_dop_date: "फोटो खींचने की तारीख (DOP):",
@@ -551,7 +569,16 @@
                 drop_title: "Click here or drag and drop your photo",
                 drop_subtitle: "Any photo resolution or size accepted",
                 btn_choose: "Choose Photo",
+                hero_pill: "🏛️ SSC CGL, CHSL, MTS, GD Constable Special",
                 lbl_face_zoom: "🔍 Face Zoom:",
+                lbl_drag_face: "👆 Drag photo up/down to align face",
+                btn_change_photo: "Change Photo",
+                lbl_move_y: "↕️ Move Face Up / Down:",
+                lbl_quick_set: "Quick Preset:",
+                btn_face_preset: "👤 Fit Face",
+                btn_center_preset: "🔄 Center",
+                spec_kb_range: "20 KB to 50 KB",
+                lbl_kb_mid: "38 KB (Optimal)",
                 lbl_dop_stamp: "Candidate Name & Date of Photo (DOP Stamp):",
                 lbl_cand_name: "Candidate Name:",
                 lbl_dop_date: "Date of Photo (DOP):",
