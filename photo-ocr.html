@@ -327,15 +327,23 @@
             img.src = u;
         });
 
-        function ensureTesseract() {
-            if (window.Tesseract) return Promise.resolve(window.Tesseract);
+        function loadScriptUrl(src) {
             return new Promise((resolve, reject) => {
                 const s = document.createElement('script');
-                s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+                s.src = src;
                 s.onload = () => resolve(window.Tesseract);
                 s.onerror = reject;
                 document.head.appendChild(s);
             });
+        }
+
+        async function ensureTesseract() {
+            if (window.Tesseract) return window.Tesseract;
+            try {
+                return await loadScriptUrl('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+            } catch (e) {
+                return await loadScriptUrl('https://unpkg.com/tesseract.js@5/dist/tesseract.min.js');
+            }
         }
 
         async function runOcr() {
@@ -347,21 +355,42 @@
             const btn = document.getElementById('run-ocr-btn');
             btn.disabled = true;
 
+            const logger = m => {
+                if (m.status) statusEl.textContent = m.status;
+                if (typeof m.progress === 'number') {
+                    const p = Math.round(m.progress * 100);
+                    pctEl.textContent = `${p}%`;
+                    barEl.style.width = `${p}%`;
+                }
+            };
+
             try {
                 statusEl.textContent = 'Loading OCR engine...';
                 const Tesseract = await ensureTesseract();
                 const lang = document.getElementById('ocr-lang').value || 'eng';
-                const res = await Tesseract.recognize(ocrCanvas, lang, {
-                    logger: m => {
-                        if (m.status) statusEl.textContent = m.status;
-                        if (typeof m.progress === 'number') {
-                            const p = Math.round(m.progress * 100);
-                            pctEl.textContent = `${p}%`;
-                            barEl.style.width = `${p}%`;
+                const cdns = [
+                    { workerPath: 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/worker.min.js', corePath: 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/tesseract-core.wasm.js' },
+                    { workerPath: 'https://unpkg.com/tesseract.js@5/dist/worker.min.js', corePath: 'https://unpkg.com/tesseract.js-core@5/tesseract-core.wasm.js' }
+                ];
+                let text = '';
+                let lastErr = null;
+                for (const cdn of cdns) {
+                    let worker = null;
+                    try {
+                        worker = await Tesseract.createWorker(lang, 1, { workerPath: cdn.workerPath, corePath: cdn.corePath, logger });
+                        const res = await worker.recognize(ocrCanvas);
+                        text = (res && res.data && res.data.text) ? res.data.text.trim() : '';
+                        lastErr = null;
+                        break;
+                    } catch (e) {
+                        lastErr = e;
+                    } finally {
+                        if (worker && typeof worker.terminate === 'function') {
+                            try { await worker.terminate(); } catch (_) {}
                         }
                     }
-                });
-                const text = (res && res.data && res.data.text) ? res.data.text.trim() : '';
+                }
+                if (lastErr) throw lastErr;
                 document.getElementById('ocr-output').value = text;
                 window.lastOcrLength = text.length;
                 updateOcrCounts();
@@ -370,7 +399,7 @@
                 barEl.style.width = '100%';
                 return text;
             } catch (err) {
-                statusEl.textContent = 'Error loading OCR engine';
+                statusEl.textContent = 'Error loading OCR engine — please check connection & retry';
                 return '';
             } finally {
                 btn.disabled = false;

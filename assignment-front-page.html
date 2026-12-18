@@ -103,16 +103,17 @@
                             <button type="button" onclick="setTheme('royal', this)" class="th-btn clay-preset-btn py-2 font-bold text-slate-700 cursor-pointer" data-i18n="th_royal">રોયલ ગોલ્ડ</button>
                         </div>
 
-                        <div id="afp-pro-bar" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-2">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="font-extrabold text-slate-700" data-i18n="lbl_accent">પ્રો એક્સેન્ટ કલર:</span>
-                                <div class="flex items-center gap-1.5">
-                                    <button type="button" onclick="setCoverAccent('#1e3a8a', this)" class="ca-btn w-6 h-6 rounded-full bg-blue-900 ring-2 ring-offset-1 ring-blue-600 cursor-pointer"></button>
-                                    <button type="button" onclick="setCoverAccent('#7f1d1d', this)" class="ca-btn w-6 h-6 rounded-full bg-red-900 cursor-pointer"></button>
-                                    <button type="button" onclick="setCoverAccent('#065f46', this)" class="ca-btn w-6 h-6 rounded-full bg-emerald-800 cursor-pointer"></button>
-                                    <button type="button" onclick="setCoverAccent('#0f172a', this)" class="ca-btn w-6 h-6 rounded-full bg-slate-900 cursor-pointer"></button>
-                                </div>
+                        <div id="afp-color-bar" class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                            <span class="font-extrabold text-slate-700" data-i18n="lbl_accent">થીમ કલર (Accent Color):</span>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="setCoverAccent('#1e3a8a', this)" class="ca-btn w-6 h-6 rounded-full bg-blue-900 ring-2 ring-offset-1 ring-blue-600 cursor-pointer"></button>
+                                <button type="button" onclick="setCoverAccent('#7f1d1d', this)" class="ca-btn w-6 h-6 rounded-full bg-red-900 cursor-pointer"></button>
+                                <button type="button" onclick="setCoverAccent('#065f46', this)" class="ca-btn w-6 h-6 rounded-full bg-emerald-800 cursor-pointer"></button>
+                                <button type="button" onclick="setCoverAccent('#0f172a', this)" class="ca-btn w-6 h-6 rounded-full bg-slate-900 cursor-pointer"></button>
                             </div>
+                        </div>
+
+                        <div id="afp-pro-bar" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-2">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                 <input type="text" id="fp-univ" placeholder="Affiliated University" value="Gujarat Technological University (GTU)" class="fp-field w-full p-1.5 border border-slate-300 rounded-lg bg-white font-bold text-slate-800">
                                 <input type="text" id="fp-batch" placeholder="Batch / Div" value="Div: A • Batch: A1" class="fp-field w-full p-1.5 border border-slate-300 rounded-lg bg-white font-bold text-slate-800">
@@ -470,45 +471,60 @@
         }
 
         function drawPageFrame(ctx, W, H, m) {
+            if (theme === 'royal') {
+                ctx.fillStyle = '#fffdf5';
+                ctx.fillRect(0, 0, W, H);
+            }
             if (theme === 'classic') {
                 ctx.strokeStyle = coverAccent;
-                ctx.lineWidth = Math.max(4, Math.round(W * 0.006));
+                ctx.lineWidth = Math.max(8, Math.round(W * 0.007));
                 ctx.strokeRect(m, m, W - m * 2, H - m * 2);
-                ctx.lineWidth = Math.max(2, Math.round(W * 0.002));
-                ctx.strokeRect(m + 14, m + 14, W - (m + 14) * 2, H - (m + 14) * 2);
+                ctx.lineWidth = Math.max(3, Math.round(W * 0.003));
+                ctx.strokeRect(m + 20, m + 20, W - (m + 20) * 2, H - (m + 20) * 2);
             } else if (theme === 'ribbon') {
+                // Distinct Modern Side Spine + Bold Top Header Band
                 ctx.fillStyle = coverAccent;
-                ctx.fillRect(0, 0, W, Math.round(H * 0.025));
-                ctx.fillRect(0, H - Math.round(H * 0.02), W, Math.round(H * 0.02));
-                ctx.strokeStyle = '#94a3b8';
-                ctx.lineWidth = 3;
-                ctx.strokeRect(m, m, W - m * 2, H - m * 2);
+                ctx.fillRect(0, 0, 56, H);
+                ctx.fillRect(56, 0, W - 56, 36);
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.12)';
+                ctx.fillRect(56, 36, W - 56, 8);
+                ctx.fillStyle = coverAccent;
+                ctx.fillRect(56, H - 24, W - 56, 24);
+            } else if (theme === 'minimal') {
+                // Completely borderless modern Swiss layout with accent header bar & bottom hairline
+                ctx.fillStyle = coverAccent;
+                ctx.fillRect(m + 10, m + 28, 16, 175);
+                ctx.fillStyle = '#cbd5e1';
+                ctx.fillRect(m + 10, H - m - 22, W - (m + 10) * 2, 3);
             } else if (theme === 'crest') {
                 ctx.strokeStyle = coverAccent;
-                ctx.lineWidth = 7;
+                ctx.lineWidth = 12;
                 ctx.strokeRect(m, m, W - m * 2, H - m * 2);
-                ctx.lineWidth = 2;
-                ctx.strokeRect(m + 16, m + 16, W - (m + 16) * 2, H - (m + 16) * 2);
-                const cs = 46;
+                ctx.lineWidth = 3;
+                ctx.strokeRect(m + 22, m + 22, W - (m + 22) * 2, H - (m + 22) * 2);
+                const cs = 78, ct = 16;
                 ctx.fillStyle = coverAccent;
-                [[m - 3, m - 3], [W - m - cs + 3, m - 3], [m - 3, H - m - 10], [W - m - cs + 3, H - m - 10]].forEach(([bx, by]) => ctx.fillRect(bx, by, cs, 10));
+                ctx.fillRect(m - 6, m - 6, cs, ct); ctx.fillRect(m - 6, m - 6, ct, cs);
+                ctx.fillRect(W - m - cs + 6, m - 6, cs, ct); ctx.fillRect(W - m - ct + 6, m - 6, ct, cs);
+                ctx.fillRect(m - 6, H - m - ct + 6, cs, ct); ctx.fillRect(m - 6, H - m - cs + 6, ct, cs);
+                ctx.fillRect(W - m - cs + 6, H - m - ct + 6, cs, ct); ctx.fillRect(W - m - ct + 6, H - m - cs + 6, ct, cs);
             } else if (theme === 'royal') {
                 ctx.fillStyle = coverAccent;
-                ctx.fillRect(0, 0, W, Math.round(H * 0.018));
-                ctx.fillRect(0, H - Math.round(H * 0.018), W, Math.round(H * 0.018));
-                ctx.fillStyle = '#d97706';
-                ctx.fillRect(m, Math.round(H * 0.022), W - m * 2, 4);
-                ctx.fillRect(m, H - Math.round(H * 0.025), W - m * 2, 4);
-                ctx.strokeStyle = '#b45309';
-                ctx.lineWidth = 3;
-                ctx.strokeRect(m, m, W - m * 2, H - m * 2);
+                ctx.fillRect(0, 0, W, 38);
+                ctx.fillRect(0, H - 38, W, 38);
+                ctx.strokeStyle = '#d97706';
+                ctx.lineWidth = 7;
+                ctx.strokeRect(m, m + 16, W - m * 2, H - (m + 16) * 2);
                 ctx.strokeStyle = coverAccent;
-                ctx.lineWidth = 2;
-                ctx.strokeRect(m + 12, m + 12, W - (m + 12) * 2, H - (m + 12) * 2);
-            } else {
-                ctx.strokeStyle = '#0f172a';
-                ctx.lineWidth = 4;
-                ctx.strokeRect(m, m, W - m * 2, H - m * 2);
+                ctx.lineWidth = 3;
+                ctx.strokeRect(m + 18, m + 34, W - (m + 18) * 2, H - (m + 34) * 2);
+                // Gold diamond medallions at 4 corners
+                ctx.fillStyle = '#d97706';
+                [[m, m + 16], [W - m, m + 16], [m, H - m - 16], [W - m, H - m - 16]].forEach(([dx, dy]) => {
+                    ctx.beginPath();
+                    ctx.moveTo(dx, dy - 18); ctx.lineTo(dx + 18, dy); ctx.lineTo(dx, dy + 18); ctx.lineTo(dx - 18, dy);
+                    ctx.closePath(); ctx.fill();
+                });
             }
         }
 

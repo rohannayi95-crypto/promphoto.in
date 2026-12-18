@@ -97,16 +97,17 @@
                             <button type="button" onclick="setTemplate('swiss', this)" class="rt-btn clay-preset-btn py-2 font-bold text-slate-700 cursor-pointer" data-i18n="tpl_swiss">સ્વિસ પ્રો</button>
                         </div>
 
-                        <div id="res-pro-bar" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-2">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="text-[11px] font-extrabold text-slate-700" data-i18n="lbl_accent">પ્રો થીમ કલર:</span>
-                                <div class="flex items-center gap-1.5">
-                                    <button type="button" onclick="setResumeAccent('#1e3a8a', this)" class="ra-btn w-6 h-6 rounded-full bg-blue-900 ring-2 ring-offset-1 ring-blue-600 cursor-pointer"></button>
-                                    <button type="button" onclick="setResumeAccent('#0f172a', this)" class="ra-btn w-6 h-6 rounded-full bg-slate-900 cursor-pointer"></button>
-                                    <button type="button" onclick="setResumeAccent('#065f46', this)" class="ra-btn w-6 h-6 rounded-full bg-emerald-800 cursor-pointer"></button>
-                                    <button type="button" onclick="setResumeAccent('#881337', this)" class="ra-btn w-6 h-6 rounded-full bg-rose-900 cursor-pointer"></button>
-                                </div>
+                        <div id="res-color-bar" class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                            <span class="text-[11px] font-extrabold text-slate-700" data-i18n="lbl_accent">થીમ કલર (Accent Color):</span>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="setResumeAccent('#1e3a8a', this)" class="ra-btn w-6 h-6 rounded-full bg-blue-900 ring-2 ring-offset-1 ring-blue-600 cursor-pointer"></button>
+                                <button type="button" onclick="setResumeAccent('#0f172a', this)" class="ra-btn w-6 h-6 rounded-full bg-slate-900 cursor-pointer"></button>
+                                <button type="button" onclick="setResumeAccent('#065f46', this)" class="ra-btn w-6 h-6 rounded-full bg-emerald-800 cursor-pointer"></button>
+                                <button type="button" onclick="setResumeAccent('#881337', this)" class="ra-btn w-6 h-6 rounded-full bg-rose-900 cursor-pointer"></button>
                             </div>
+                        </div>
+
+                        <div id="res-pro-bar" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-2">
                             <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200/70">
                                 <select id="r-font" onchange="drawResume(canvas, 1240, 1754); saveResumeDraft();" class="p-1.5 border border-slate-300 rounded-lg bg-white text-[11px] font-bold text-slate-800 cursor-pointer">
                                     <option value="sans" data-i18n="f_sans">મોડર્ન સેન્સ ફોન્ટ</option>
@@ -742,63 +743,91 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
             if (tpl === 'modern') {
                 ctx.fillStyle = resAccent;
                 ctx.fillRect(0, 0, W, 240);
+                const textRightLimit = photoImg ? W - pad - 180 : W - pad;
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#ffffff';
+                ctx.font = `800 44px ${fontPref}`;
+                ctx.fillText(name, pad, y + 36, textRightLimit - pad);
+                ctx.fillStyle = '#dbeafe';
+                ctx.font = `700 24px ${fontPref}`;
+                ctx.fillText(role, pad, y + 78, textRightLimit - pad);
+                ctx.fillStyle = '#eff6ff';
+                ctx.font = `600 20px ${fontPref}`;
+                ctx.fillText(`${phone}  •  ${email}`, pad, y + 118, textRightLimit - pad);
+                ctx.fillText(resumeLevel === 'pro' && links ? `${city}  •  ${links}` : city, pad, y + 148, textRightLimit - pad);
+            } else {
+                // Classic ATS: Crisp Formal Center-Aligned Single Column Typography
+                const cx = photoImg ? Math.round((W - 150) / 2) : W / 2;
+                const lim = photoImg ? W - pad * 2 - 170 : W - pad * 2;
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#0f172a';
+                ctx.font = `800 44px ${fontPref}`;
+                ctx.fillText(name.toUpperCase(), cx, y + 32, lim);
+                ctx.fillStyle = resAccent;
+                ctx.font = `700 23px ${fontPref}`;
+                ctx.fillText(role, cx, y + 74, lim);
+                ctx.fillStyle = '#475569';
+                ctx.font = `600 19px ${fontPref}`;
+                ctx.fillText(`${phone}  |  ${email}  |  ${city}`, cx, y + 114, lim);
+                if (resumeLevel === 'pro' && links) ctx.fillText(links, cx, y + 144, lim);
+                ctx.textAlign = 'left';
             }
-
-            const textRightLimit = photoImg ? W - pad - 180 : W - pad;
-            ctx.textAlign = 'left';
-            ctx.fillStyle = tpl === 'modern' ? '#ffffff' : '#0f172a';
-            ctx.font = `800 44px ${fontPref}`;
-            ctx.fillText(name, pad, y + 36, textRightLimit - pad);
-
-            ctx.fillStyle = tpl === 'modern' ? '#dbeafe' : resAccent;
-            ctx.font = `700 24px ${fontPref}`;
-            ctx.fillText(role, pad, y + 78, textRightLimit - pad);
-
-            ctx.fillStyle = tpl === 'modern' ? '#eff6ff' : '#475569';
-            ctx.font = `600 20px ${fontPref}`;
-            ctx.fillText(`${phone}  •  ${email}`, pad, y + 118, textRightLimit - pad);
-            ctx.fillText(resumeLevel === 'pro' && links ? `${city}  •  ${links}` : city, pad, y + 148, textRightLimit - pad);
 
             if (photoImg) {
                 drawPortraitPhoto(ctx, photoImg, W - pad - 135, 42, 135, 165, tpl === 'modern' ? '#ffffff' : resAccent, photoShape);
             }
 
-            y = tpl === 'modern' ? 285 : 265;
+            y = tpl === 'modern' ? 285 : 258;
             if (tpl !== 'modern') {
                 ctx.strokeStyle = '#0f172a';
-                ctx.lineWidth = 3;
-                ctx.beginPath(); ctx.moveTo(pad, y - 20); ctx.lineTo(W - pad, y - 20); ctx.stroke();
+                ctx.lineWidth = 4;
+                ctx.beginPath(); ctx.moveTo(pad, y - 24); ctx.lineTo(W - pad, y - 24); ctx.stroke();
+                ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.moveTo(pad, y - 16); ctx.lineTo(W - pad, y - 16); ctx.stroke();
+                y += 14;
             }
 
-            function drawSection(title, bodyText) {
+            function drawSection(title, bodyText, isSkillsBar) {
                 if (!bodyText.trim() || y > H - 90) { if (bodyText.trim()) textOverflowed = true; return; }
-                ctx.fillStyle = accent;
-                ctx.font = `800 22px ${fontPref}`;
-                ctx.fillText(title, pad, y);
+                if (tpl === 'modern') {
+                    ctx.fillStyle = resAccent;
+                    ctx.fillRect(pad, y - 21, 9, 25);
+                    ctx.fillStyle = accent;
+                    ctx.font = `800 22px ${fontPref}`;
+                    ctx.fillText(title, pad + 18, y);
+                } else {
+                    ctx.fillStyle = accent;
+                    ctx.font = `800 22px ${fontPref}`;
+                    ctx.fillText(title, pad, y);
+                }
                 y += 10;
-                ctx.strokeStyle = '#cbd5e1';
+                ctx.strokeStyle = tpl === 'modern' ? '#cbd5e1' : '#94a3b8';
                 ctx.lineWidth = 2;
                 ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W - pad, y); ctx.stroke();
                 y += 32;
 
-                ctx.fillStyle = '#1e293b';
-                ctx.font = `600 21px ${fontPref}`;
-                const lines = wrapLeftLines(ctx, bodyText, W - pad * 2);
-                for (const l of lines) {
-                    if (y > H - 75) { textOverflowed = true; break; }
-                    ctx.fillText(l, pad, y);
-                    y += 31;
+                if (isSkillsBar && tpl === 'modern') {
+                    y = drawSkillPills(pad, y, W - pad * 2, bodyText.split(','), '#eff6ff', '#1e3a8a', '#bfdbfe') + 12;
+                } else {
+                    ctx.fillStyle = '#1e293b';
+                    ctx.font = `600 21px ${fontPref}`;
+                    const lines = wrapLeftLines(ctx, bodyText, W - pad * 2);
+                    for (const l of lines) {
+                        if (y > H - 75) { textOverflowed = true; break; }
+                        ctx.fillText(l, pad, y);
+                        y += 31;
+                    }
+                    y += 22;
                 }
-                y += 22;
             }
 
-            drawSection('CAREER OBJECTIVE', obj);
-            drawSection('EDUCATION', edu);
-            drawSection('TECHNICAL & SOFT SKILLS', skills);
-            drawSection('PROJECTS & ACTIVITIES', proj);
-            if (resumeLevel === 'pro' && certs.trim()) drawSection('CERTIFICATIONS & ACHIEVEMENTS', certs);
-            if (customBody.trim()) drawSection(customTitle, customBody);
-            drawSection('LANGUAGES KNOWN', langs);
+            drawSection('CAREER OBJECTIVE', obj, false);
+            drawSection('EDUCATION', edu, false);
+            drawSection('TECHNICAL & SOFT SKILLS', skills, true);
+            drawSection('PROJECTS & ACTIVITIES', proj, false);
+            if (resumeLevel === 'pro' && certs.trim()) drawSection('CERTIFICATIONS & ACHIEVEMENTS', certs, false);
+            if (customBody.trim()) drawSection(customTitle, customBody, false);
+            drawSection('LANGUAGES KNOWN', langs, false);
 
             if (showSig && y < H - 70) {
                 ctx.textAlign = 'left';
