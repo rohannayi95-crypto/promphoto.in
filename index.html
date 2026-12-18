@@ -260,6 +260,9 @@
                 <a href="govt-forms-hub.html" class="clay-pill px-3.5 py-1.5 text-xs font-bold text-amber-700 hover:text-amber-800 transition flex items-center gap-1.5 whitespace-nowrap">
                     📅 <span data-i18n="tab_hub">Forms Hub</span>
                 </a>
+                <a href="pdf-password-unlock.html" class="clay-pill px-3.5 py-1.5 text-xs font-bold text-blue-700 hover:text-blue-800 transition flex items-center gap-1.5 whitespace-nowrap">
+                    🔓 <span data-i18n="tab_unlock">PDF Unlock</span>
+                </a>
                 <a href="image-compressor.html" class="clay-pill px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:text-rose-600 transition flex items-center gap-1.5 whitespace-nowrap">
                     🗜️ <span data-i18n="tab_compressor">MB to KB</span>
                 </a>
@@ -284,21 +287,21 @@
             <div class="max-w-3xl mx-auto relative z-10">
                 <div class="inline-flex items-center gap-2 clay-pill bg-blue-50/90 text-blue-700 px-3.5 py-1.5 text-[11px] sm:text-xs font-bold mb-4">
                     <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
-                    <span data-i18n="hero_pill">૩૫ ફ્રી ટૂલ્સ • GPSC, OJAS, SSC, Bank &amp; સ્ટુડન્ટ્સ માટે ૧૦૦% પ્રાઇવેટ</span>
+                    <span data-i18n="hero_pill">૩૦ ફ્રી ટૂલ્સ • GPSC, OJAS, SSC, Bank &amp; સ્ટુડન્ટ્સ માટે ૧૦૦% પ્રાઇવેટ</span>
                 </div>
 
                 <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug" data-i18n="hero_title">
                     સરકારી ફોર્મ, PDF અને સ્ટુડન્ટ કામ માટે <span class="text-blue-600">બધું જ એક જગ્યાએ</span>
                 </h1>
                 <p class="mt-2.5 text-xs sm:text-base text-slate-600 max-w-xl mx-auto font-medium" data-i18n="hero_sub">
-                    ફોટો રીસાઇઝર, PDF મેકર, અસાઇનમેન્ટ ફ્રન્ટ પેજ, નોટ્સ અને રિઝ્યુમ — કોઈ એપ કે લોગિન વગર ૧૦૦% મફત.
+                    ફોટો રીસાઇઝર, e-Aadhaar PDF અનલોક, ડોક્યુમેન્ટ સ્કેનર, અસાઇનમેન્ટ ફ્રન્ટ પેજ અને રિઝ્યુમ — ૧૦૦% મફત અને પ્રાઇવેટ.
                 </p>
 
                 <!-- Smart Search Bar -->
                 <div class="mt-6 max-w-xl mx-auto space-y-3">
                     <div class="relative flex items-center">
                         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 pointer-events-none"></i>
-                        <input type="text" id="exam-search" oninput="filterTools()" placeholder="ટૂલ કે પરીક્ષા શોધો (દા.ત. OJAS, SSC, GTU, Notes, PDF, Aadhaar)..." data-i18n-ph="search_ph" class="w-full pl-11 pr-20 py-3.5 rounded-2xl bg-slate-50/80 border border-slate-200 shadow-inner text-xs sm:text-sm font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                        <input type="text" id="exam-search" oninput="filterTools()" placeholder="ટૂલ કે પરીક્ષા શોધો (દા.ત. OJAS, SSC, Unlock PDF, Notes, Aadhaar)..." data-i18n-ph="search_ph" class="w-full pl-11 pr-20 py-3.5 rounded-2xl bg-slate-50/80 border border-slate-200 shadow-inner text-xs sm:text-sm font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
                         <button type="button" id="search-clear" onclick="clearSearch()" class="hidden absolute right-3 text-[11px] font-bold px-2.5 py-1 rounded-xl bg-slate-200 text-slate-700 hover:bg-slate-300 cursor-pointer">Clear</button>
                     </div>
 
@@ -306,7 +309,7 @@
                     <div class="flex flex-wrap justify-center gap-1.5 text-[11px] font-bold">
                         <button type="button" onclick="quickSearch('OJAS Talati')" class="clay-pill px-3 py-1 text-slate-600 hover:text-blue-600 cursor-pointer">🎯 OJAS / Talati</button>
                         <button type="button" onclick="quickSearch('SSC GD')" class="clay-pill px-3 py-1 text-slate-600 hover:text-blue-600 cursor-pointer">🏛️ SSC Photo</button>
-                        <button type="button" onclick="quickSearch('GTU')" class="clay-pill px-3 py-1 text-slate-600 hover:text-blue-600 cursor-pointer">🧮 GTU CGPA / 75%</button>
+                        <button type="button" onclick="quickSearch('unlock password')" class="clay-pill px-3 py-1 text-slate-600 hover:text-blue-600 cursor-pointer">🔓 e-Aadhaar Unlock</button>
                         <button type="button" onclick="quickSearch('MYSY')" class="clay-pill px-3 py-1 text-slate-600 hover:text-blue-600 cursor-pointer">🎒 Scholarship Kit</button>
                         <button type="button" onclick="quickSearch('PDF')" class="clay-pill px-3 py-1 text-slate-600 hover:text-blue-600 cursor-pointer">📄 PDF Tools</button>
                         <button type="button" id="pwa-install-btn" onclick="installApp()" class="hidden clay-pill px-3 py-1 bg-blue-50 text-blue-700 border border-blue-200 cursor-pointer">📲 <span data-i18n="btn_install">એપ ઇન્સ્ટોલ કરો</span></button>
@@ -318,7 +321,7 @@
                 <!-- Compact Trust Stats Row -->
                 <div class="mt-6 pt-5 border-t border-slate-100 grid grid-cols-3 gap-2 max-w-lg mx-auto text-[11px] sm:text-xs font-bold text-slate-600">
                     <div class="flex flex-col sm:flex-row items-center justify-center gap-1">
-                        <span class="text-blue-600 text-sm sm:text-base font-black">35</span>
+                        <span class="text-blue-600 text-sm sm:text-base font-black">30</span>
                         <span data-i18n="stat_tools">પ્રો ટૂલ્સ</span>
                     </div>
                     <div class="flex flex-col sm:flex-row items-center justify-center gap-1 border-x border-slate-200/80 px-2">
@@ -349,7 +352,7 @@
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:justify-center">
                 <button type="button" onclick="selectCategory('all')" id="cat-all" class="cat-tab cat-tab-active flex-shrink-0 px-4 py-2.5 rounded-2xl text-xs font-extrabold cursor-pointer flex items-center gap-1.5">
                     <span>🌟</span>
-                    <span data-i18n="cat_all">બધા ટૂલ્સ (35)</span>
+                    <span data-i18n="cat_all">બધા ટૂલ્સ (30)</span>
                 </button>
                 <button type="button" onclick="selectCategory('exams')" id="cat-exams" class="cat-tab flex-shrink-0 px-4 py-2.5 rounded-2xl text-xs font-extrabold cursor-pointer flex items-center gap-1.5">
                     <span>🎯</span>
@@ -357,15 +360,15 @@
                 </button>
                 <button type="button" onclick="selectCategory('student')" id="cat-student" class="cat-tab flex-shrink-0 px-4 py-2.5 rounded-2xl text-xs font-extrabold cursor-pointer flex items-center gap-1.5">
                     <span>🎓</span>
-                    <span data-i18n="cat_student">સ્કૂલ &amp; કૉલેજ (7)</span>
+                    <span data-i18n="cat_student">સ્કૂલ &amp; કૉલેજ (4)</span>
                 </button>
                 <button type="button" onclick="selectCategory('pdf')" id="cat-pdf" class="cat-tab flex-shrink-0 px-4 py-2.5 rounded-2xl text-xs font-extrabold cursor-pointer flex items-center gap-1.5">
                     <span>📄</span>
-                    <span data-i18n="cat_pdf">PDF &amp; સ્કેનર (8)</span>
+                    <span data-i18n="cat_pdf">PDF &amp; સ્કેનર (9)</span>
                 </button>
                 <button type="button" onclick="selectCategory('photo')" id="cat-photo" class="cat-tab flex-shrink-0 px-4 py-2.5 rounded-2xl text-xs font-extrabold cursor-pointer flex items-center gap-1.5">
                     <span>✨</span>
-                    <span data-i18n="cat_photo">ફોટો, OCR &amp; પ્રાઇવસી (10)</span>
+                    <span data-i18n="cat_photo">ફોટો, OCR &amp; પ્રાઇવસી (7)</span>
                 </button>
             </div>
 
@@ -580,7 +583,7 @@
                             <p class="text-[11px] sm:text-xs text-slate-500 font-medium" data-i18n="sec_student_s">અસાઇનમેન્ટ, નોટ્સ PDF, ફ્રેશર રિઝ્યુમ, CGPA/75% હાજરી અને સ્કોલરશિપ કિટ</p>
                         </div>
                     </div>
-                    <span class="clay-pill px-3 py-1 text-[11px] font-extrabold text-indigo-700">7 Tools</span>
+                    <span class="clay-pill px-3 py-1 text-[11px] font-extrabold text-indigo-700">4 Tools</span>
                 </div>
 
                 <!-- CARD 27: Assignment & Practical Front Page Maker -->
@@ -631,22 +634,6 @@
                     </div>
                 </a>
 
-                <!-- CARD 30: CGPA/SPI Percentage & 75% Attendance Calculator -->
-                <a href="student-calculators.html" data-cat="student" data-keywords="gtu cgpa spi sgpa percentage 75 attendance bunk planner school board marks grade calculator" class="group clay-card p-5 flex flex-col justify-between h-full border border-sky-200/70">
-                    <div>
-                        <div class="flex items-center justify-between mb-3.5">
-                            <div class="w-11 h-11 clay-icon-bubble bg-gradient-to-tr from-sky-600 to-blue-600 text-white flex items-center justify-center text-xl group-hover:scale-110 transition duration-300">🧮</div>
-                            <span class="clay-badge bg-sky-50 text-sky-700 font-extrabold text-[11px] px-2.5 py-1">CGPA + 75%</span>
-                        </div>
-                        <h3 class="text-base font-bold text-slate-900 group-hover:text-sky-600 transition" data-i18n="card30_title">CGPA, 75% Attendance &amp; Marks</h3>
-                        <p class="text-xs text-slate-500 mt-1.5 font-medium leading-relaxed" data-i18n="card30_desc">GTU/યુનિવર્સિટી CGPA ટકાવારી, 75% હાજરી લેક્ચર પ્લાનર અને બોર્ડ માર્ક્સ ગ્રેડ કેલ્ક્યુલેટર.</p>
-                    </div>
-                    <div class="mt-4 pt-1 flex items-center justify-between text-sky-600 font-bold text-xs group-hover:translate-x-1 transition">
-                        <span data-i18n="card30_btn">ગણતરી કરો</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </div>
-                </a>
-
                 <!-- CARD 31: Digital Gujarat / MYSY / Admission Doc Kit -->
                 <a href="scholarship-doc-kit.html" data-cat="student" data-keywords="digital gujarat mysy nsp scholarship gcas acpc college admission income caste lc fee receipt pdf kb" class="group clay-card p-5 flex flex-col justify-between h-full border border-teal-200/70">
                     <div>
@@ -663,49 +650,33 @@
                     </div>
                 </a>
 
-                <!-- CARD 33: Exam Timetable & Lecture Lockscreen Wallpaper Maker -->
-                <a href="timetable-wallpaper.html" data-cat="student" data-keywords="exam timetable lecture schedule lockscreen wallpaper png pdf college gtu school" class="group clay-card p-5 flex flex-col justify-between h-full border border-violet-200/80">
-                    <div>
-                        <div class="flex items-center justify-between mb-3.5">
-                            <div class="w-11 h-11 clay-icon-bubble bg-gradient-to-tr from-violet-600 to-indigo-600 text-white flex items-center justify-center text-xl group-hover:scale-110 transition duration-300">📱</div>
-                            <span class="clay-badge bg-violet-50 text-violet-700 font-extrabold text-[11px] px-2.5 py-1">Lockscreen HD</span>
-                        </div>
-                        <h3 class="text-base font-bold text-slate-900 group-hover:text-violet-600 transition" data-i18n="card33_title">Exam Timetable Wallpaper</h3>
-                        <p class="text-xs text-slate-500 mt-1.5 font-medium leading-relaxed" data-i18n="card33_desc">પરીક્ષાની તારીખ કે કૉલેજ શેડ્યૂલનું HD મોબાઇલ લૉક-સ્ક્રીન વૉલપેપર PNG અથવા A4 PDF બનાવો.</p>
-                    </div>
-                    <div class="mt-4 pt-1 flex items-center justify-between text-violet-600 font-bold text-xs group-hover:translate-x-1 transition">
-                        <span data-i18n="card33_btn">વૉલપેપર બનાવો</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </div>
-                </a>
-
-                <!-- CARD 34: School / College Application & Letter PDF Maker -->
-                <a href="student-letter-maker.html" data-cat="student" data-keywords="leave application letter bonafide lc tc transfer fee concession scholarship gujarati english pdf" class="group clay-card p-5 flex flex-col justify-between h-full border border-emerald-200/80">
-                    <div>
-                        <div class="flex items-center justify-between mb-3.5">
-                            <div class="w-11 h-11 clay-icon-bubble bg-gradient-to-tr from-emerald-600 to-teal-600 text-white flex items-center justify-center text-xl group-hover:scale-110 transition duration-300">✍️</div>
-                            <span class="clay-badge bg-emerald-50 text-emerald-700 font-extrabold text-[11px] px-2.5 py-1">Guj / Eng Letter</span>
-                        </div>
-                        <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-600 transition" data-i18n="card34_title">Leave, Bonafide &amp; LC Letter PDF</h3>
-                        <p class="text-xs text-slate-500 mt-1.5 font-medium leading-relaxed" data-i18n="card34_desc">ગુજરાતી કે અંગ્રેજીમાં રજા ચિઠ્ઠી, બોનાફાઇડ, LC/TC અને ફી માફીની પ્રિન્ટ-રેડી A4 અરજી બનાવો.</p>
-                    </div>
-                    <div class="mt-4 pt-1 flex items-center justify-between text-emerald-600 font-bold text-xs group-hover:translate-x-1 transition">
-                        <span data-i18n="card34_btn">અરજી PDF બનાવો</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </div>
-                </a>
-
                 <!-- SECTION 3 HEADER: PDF & Document Tools -->
                 <div data-section="pdf" class="col-span-full flex flex-wrap items-center justify-between gap-2 px-1 pt-5 mt-2 border-t border-slate-200/70">
                     <div class="flex items-center gap-2.5">
                         <span class="w-9 h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center text-base shadow-sm">📄</span>
                         <div>
                             <h2 class="text-base sm:text-lg font-extrabold text-slate-900" data-i18n="sec_pdf_t">PDF, સ્કેનર &amp; ડોક્યુમેન્ટ ટૂલ્સ</h2>
-                            <p class="text-[11px] sm:text-xs text-slate-500 font-medium" data-i18n="sec_pdf_s">ફોટામાંથી PDF, સાઇઝ કમ્પ્રેશન, ડિજિટલ સહી, ID કાર્ડ અને કેમ-સ્કેનર</p>
+                            <p class="text-[11px] sm:text-xs text-slate-500 font-medium" data-i18n="sec_pdf_s">e-Aadhaar અનલોક, PDF કમ્પ્રેશન, મર્જ/સ્પ્લિટ, ડિજિટલ સહી અને ડોક્યુમેન્ટ સ્કેનર</p>
                         </div>
                     </div>
-                    <span class="clay-pill px-3 py-1 text-[11px] font-extrabold text-rose-700">8 Tools</span>
+                    <span class="clay-pill px-3 py-1 text-[11px] font-extrabold text-rose-700">9 Tools</span>
                 </div>
+
+                <!-- CARD 36: e-Aadhaar & PDF Password Unlock -->
+                <a href="pdf-password-unlock.html" data-cat="pdf" data-keywords="aadhaar e-aadhaar pdf password unlock remove decrypt encrypted portal upload 200kb" class="group clay-card p-5 flex flex-col justify-between h-full border border-blue-200/80">
+                    <div>
+                        <div class="flex items-center justify-between mb-3.5">
+                            <div class="w-11 h-11 clay-icon-bubble bg-gradient-to-tr from-blue-600 to-cyan-600 text-white flex items-center justify-center text-xl group-hover:scale-110 transition duration-300">🔓</div>
+                            <span class="clay-badge bg-blue-50 text-blue-700 font-extrabold text-[11px] px-2.5 py-1">e-Aadhaar Fix</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-600 transition" data-i18n="card36_title">e-Aadhaar &amp; PDF Password Unlock</h3>
+                        <p class="text-xs text-slate-500 mt-1.5 font-medium leading-relaxed" data-i18n="card36_desc">પાસવર્ડવાળી આધાર/માર્કશીટ PDF માં પાસવર્ડ નાખી તરત Upload-Ready Unlocked PDF બનાવો.</p>
+                    </div>
+                    <div class="mt-4 pt-1 flex items-center justify-between text-blue-600 font-bold text-xs group-hover:translate-x-1 transition">
+                        <span data-i18n="card36_btn">PDF અનલોક કરો</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </a>
 
                 <!-- CARD 8: Image to PDF & KB Compressor -->
                 <a href="image-to-pdf.html" data-cat="pdf" data-keywords="image to pdf marksheet certificate multi page 100kb 200kb 300kb" class="group clay-card p-5 flex flex-col justify-between h-full">
@@ -848,7 +819,7 @@
                             <p class="text-[11px] sm:text-xs text-slate-500 font-medium" data-i18n="sec_photo_s">MB થી KB, બેકગ્રાઉન્ડ ચેન્જ, પ્રિન્ટ શીટ, Photo OCR, શેડો રિમૂવર અને આધાર સુરક્ષા</p>
                         </div>
                     </div>
-                    <span class="clay-pill px-3 py-1 text-[11px] font-extrabold text-violet-700">10 Tools</span>
+                    <span class="clay-pill px-3 py-1 text-[11px] font-extrabold text-violet-700">7 Tools</span>
                 </div>
 
                 <!-- CARD 7: Photo Compressor (MB to KB) -->
@@ -955,66 +926,18 @@
                     </div>
                 </a>
 
-                <!-- CARD 26: Auto Shadow Remover & Enhance Pro -->
-                <a href="shadow-remover.html" data-cat="photo" data-keywords="shadow remover lighting fix enhance document marksheet dark photo flash glare cleaner" class="group clay-card p-5 flex flex-col justify-between h-full">
-                    <div>
-                        <div class="flex items-center justify-between mb-3.5">
-                            <div class="w-11 h-11 clay-icon-bubble bg-gradient-to-tr from-amber-500 to-orange-600 text-white flex items-center justify-center text-xl group-hover:scale-110 transition duration-300">✨</div>
-                            <span class="clay-badge bg-amber-50 text-amber-700 font-extrabold text-[11px] px-2.5 py-1">Shadow Clean</span>
-                        </div>
-                        <h3 class="text-base font-bold text-slate-900 group-hover:text-amber-600 transition" data-i18n="card26_title">Auto Shadow Remover Pro</h3>
-                        <p class="text-xs text-slate-500 mt-1.5 font-medium leading-relaxed" data-i18n="card26_desc">મોબાઇલ ફોટો કે ડોક્યુમેન્ટ પર પડેલો કાળો પડછાયો ૧ ક્લિકમાં દૂર કરી HD બનાવો.</p>
-                    </div>
-                    <div class="mt-4 pt-1 flex items-center justify-between text-amber-600 font-bold text-xs group-hover:translate-x-1 transition">
-                        <span data-i18n="card26_btn">પડછાયો હટાવો</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </div>
-                </a>
-
-                <!-- CARD 19: Aadhaar / ID Privacy Watermark -->
-                <a href="id-watermark.html" data-cat="photo" data-keywords="aadhaar aadhar pan id watermark kyc self attested privacy stamp" class="group clay-card p-5 flex flex-col justify-between h-full">
-                    <div>
-                        <div class="flex items-center justify-between mb-3.5">
-                            <div class="w-11 h-11 clay-icon-bubble bg-gradient-to-tr from-blue-600 to-indigo-500 text-white flex items-center justify-center text-xl group-hover:scale-110 transition duration-300">🛡️</div>
-                            <span class="clay-badge bg-blue-50 text-blue-700 font-extrabold text-[11px] px-2.5 py-1">KYC Safe</span>
-                        </div>
-                        <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-600 transition" data-i18n="card19_title">Aadhaar / ID Privacy Watermark</h3>
-                        <p class="text-xs text-slate-500 mt-1.5 font-medium leading-relaxed" data-i18n="card19_desc">આધાર કે PAN કાર્ડ પર તારીખ સાથે 'Only for KYC' જેવો સુરક્ષિત વોટરમાર્ક લગાવો.</p>
-                    </div>
-                    <div class="mt-4 pt-1 flex items-center justify-between text-blue-600 font-bold text-xs group-hover:translate-x-1 transition">
-                        <span data-i18n="card19_btn">વોટરમાર્ક લગાવો</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </div>
-                </a>
-
-                <!-- CARD 25: Aadhaar Mask & Privacy Blur Tool -->
-                <a href="privacy-blur-mask.html" data-cat="photo" data-keywords="aadhaar mask masked aadhar pixelate blur redact hide phone number face screenshot privacy" class="group clay-card p-5 flex flex-col justify-between h-full">
+                <!-- CARD 25: Aadhaar Mask, Privacy Blur & KYC Watermark Tool -->
+                <a href="privacy-blur-mask.html" data-cat="photo" data-keywords="aadhaar mask masked aadhar pixelate blur redact hide watermark kyc self attested privacy stamp" class="group clay-card p-5 flex flex-col justify-between h-full">
                     <div>
                         <div class="flex items-center justify-between mb-3.5">
                             <div class="w-11 h-11 clay-icon-bubble bg-gradient-to-tr from-slate-900 to-slate-700 text-white flex items-center justify-center text-xl group-hover:scale-110 transition duration-300">🕶️</div>
-                            <span class="clay-badge bg-slate-100 text-slate-800 font-extrabold text-[11px] px-2.5 py-1">Mask / Blur</span>
+                            <span class="clay-badge bg-slate-100 text-slate-800 font-extrabold text-[11px] px-2.5 py-1">Mask + KYC</span>
                         </div>
-                        <h3 class="text-base font-bold text-slate-900 group-hover:text-slate-700 transition" data-i18n="card25_title">Aadhaar Mask &amp; Privacy Blur</h3>
-                        <p class="text-xs text-slate-500 mt-1.5 font-medium leading-relaxed" data-i18n="card25_desc">આધાર નંબર, મોબાઇલ નંબર કે ચહેરાને Pixelate / Blur કે Black Mask થી સુરક્ષિત છુપાવો.</p>
+                        <h3 class="text-base font-bold text-slate-900 group-hover:text-slate-700 transition" data-i18n="card25_title">Aadhaar Mask, Blur &amp; KYC Stamp</h3>
+                        <p class="text-xs text-slate-500 mt-1.5 font-medium leading-relaxed" data-i18n="card25_desc">આધાર નંબર છુપાવો (Mask/Blur) + તારીખ સાથે 'Only for KYC' વોટરમાર્ક લગાવી JPG/PDF સેવ કરો.</p>
                     </div>
                     <div class="mt-4 pt-1 flex items-center justify-between text-slate-800 font-bold text-xs group-hover:translate-x-1 transition">
                         <span data-i18n="card25_btn">ભાગ છુપાવો</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </div>
-                </a>
-
-                <!-- CARD 20: Photo EXIF Privacy Cleaner & B&W -->
-                <a href="exif-cleaner.html" data-cat="photo" data-keywords="exif metadata gps cleaner privacy remove black white grayscale converter" class="group clay-card p-5 flex flex-col justify-between h-full">
-                    <div>
-                        <div class="flex items-center justify-between mb-3.5">
-                            <div class="w-11 h-11 clay-icon-bubble bg-gradient-to-tr from-slate-800 to-slate-600 text-white flex items-center justify-center text-xl group-hover:scale-110 transition duration-300">🧹</div>
-                            <span class="clay-badge bg-slate-100 text-slate-700 font-extrabold text-[11px] px-2.5 py-1">EXIF + B&amp;W</span>
-                        </div>
-                        <h3 class="text-base font-bold text-slate-900 group-hover:text-slate-700 transition" data-i18n="card20_title">EXIF Privacy Cleaner &amp; B&amp;W</h3>
-                        <p class="text-xs text-slate-500 mt-1.5 font-medium leading-relaxed" data-i18n="card20_desc">ફોટોમાં છુપાયેલી GPS / કેમેરા માહિતી સાફ કરો અથવા ફોટોને Black &amp; White બનાવો.</p>
-                    </div>
-                    <div class="mt-4 pt-1 flex items-center justify-between text-slate-800 font-bold text-xs group-hover:translate-x-1 transition">
-                        <span data-i18n="card20_btn">ફોટો સાફ કરો</span>
                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </div>
                 </a>
@@ -1197,27 +1120,28 @@
                 tab_notes: "Notes PDF",
                 tab_pack: "1-Click Pack",
                 tab_hub: "Forms Hub",
+                tab_unlock: "PDF Unlock",
                 personal_title: "તમારા પિન કરેલા & તાજેતરના ટૂલ્સ",
                 fav_clear: "Clear",
-                hero_pill: "૩૫ ફ્રી ટૂલ્સ • GPSC, OJAS, SSC, Bank & સ્ટુડન્ટ્સ માટે ૧૦૦% પ્રાઇવેટ",
+                hero_pill: "૩૦ ફ્રી ટૂલ્સ • GPSC, OJAS, SSC, Bank & સ્ટુડન્ટ્સ માટે ૧૦૦% પ્રાઇવેટ",
                 hero_title: "સરકારી ફોર્મ, PDF અને સ્ટુડન્ટ કામ માટે બધું જ એક જગ્યાએ",
-                hero_sub: "ફોટો રીસાઇઝર, PDF મેકર, અસાઇનમેન્ટ ફ્રન્ટ પેજ, નોટ્સ અને રિઝ્યુમ — કોઈ એપ કે લોગિન વગર ૧૦૦% મફત.",
+                hero_sub: "ફોટો રીસાઇઝર, e-Aadhaar PDF અનલોક, ડોક્યુમેન્ટ સ્કેનર, અસાઇનમેન્ટ ફ્રન્ટ પેજ અને રિઝ્યુમ — ૧૦૦% મફત અને પ્રાઇવેટ.",
                 stat_tools: "પ્રો ટૂલ્સ",
                 stat_private: "ઓફલાઇન પ્રાઇવેટ",
                 stat_free: "સંપૂર્ણ મફત",
-                cat_all: "બધા ટૂલ્સ (35)",
+                cat_all: "બધા ટૂલ્સ (30)",
                 cat_exams: "સરકારી ભરતી (10)",
-                cat_student: "સ્કૂલ & કૉલેજ (7)",
-                cat_pdf: "PDF & સ્કેનર (8)",
-                cat_photo: "ફોટો, OCR & પ્રાઇવસી (10)",
+                cat_student: "સ્કૂલ & કૉલેજ (4)",
+                cat_pdf: "PDF & સ્કેનર (9)",
+                cat_photo: "ફોટો, OCR & પ્રાઇવસી (7)",
                 sec_exams_t: "સરકારી પરીક્ષા ફોટો & સહી (OJAS, SSC, Bank, UPSC)",
                 sec_exams_s: "તમામ ભરતી બોર્ડના સત્તાવાર માપ અને KB લિમિટ પહેલેથી સેટ",
                 sec_student_t: "સ્કૂલ & કૉલેજ સ્ટુડન્ટ ટૂલ્સ",
-                sec_student_s: "અસાઇનમેન્ટ, નોટ્સ PDF, ફ્રેશર રિઝ્યુમ, CGPA/75% હાજરી અને સ્કોલરશિપ કિટ",
+                sec_student_s: "અસાઇનમેન્ટ ફ્રન્ટ પેજ, નોટ્સ PDF, ફ્રેશર રિઝ્યુમ અને સ્કોલરશિપ કિટ",
                 sec_pdf_t: "PDF, સ્કેનર & ડોક્યુમેન્ટ ટૂલ્સ",
-                sec_pdf_s: "ફોટામાંથી PDF, સાઇઝ કમ્પ્રેશન, ડિજિટલ સહી, ID મર્જર અને ડોક્યુમેન્ટ સ્કેનર",
+                sec_pdf_s: "e-Aadhaar અનલોક, PDF કમ્પ્રેશન, મર્જ/સ્પ્લિટ, ડિજિટલ સહી અને ડોક્યુમેન્ટ સ્કેનર",
                 sec_photo_t: "ફોટો કમ્પ્રેસર, OCR & પ્રાઇવસી ટૂલ્સ",
-                sec_photo_s: "MB થી KB, બેકગ્રાઉન્ડ ચેન્જ, પ્રિન્ટ શીટ, Photo OCR, શેડો રિમૂવર અને આધાર સુરક્ષા",
+                sec_photo_s: "MB થી KB, B&W & EXIF ક્લીન, બેકગ્રાઉન્ડ ચેન્જ, પ્રિન્ટ શીટ, Photo OCR અને આધાર KYC સુરક્ષા",
                 card1_title: "OJAS Photo Resizer",
                 card1_desc: "GPSC, તલાટી, જુનિયર ક્લાર્ક, ફોરેસ્ટ અને પોલીસ ભરતી માટે પરફેક્ટ માપ.",
                 card1_spec1: "5×3.6 cm (300×400)",
@@ -1297,23 +1221,18 @@
                 card16_title: "PDF Merge & Split Pages", card16_desc: "અલગ-અલગ PDF ફાઇલોને એકમાં જોડો અથવા કોઈ મોટી PDF માંથી તમારા કામના પેજ અલગ કાઢો.", card16_btn: "PDF ટૂલ ખોલો",
                 card17_title: "PDF Compressor (MB to KB)", card17_desc: "DigiLocker કે પહેલેથી તૈયાર મોટી PDF ફાઇલની સાઇઝ ઘટાડી 100, 200 કે 300 KB માં બનાવો.", card17_btn: "PDF કમ્પ્રેસ કરો",
                 card18_title: "Document Perspective Scanner", card18_desc: "ત્રાસી પાડેલી માર્કશીટ કે પ્રમાણપત્રના ૪ ખૂણા સીધા કરી Magic Color કે B&W સ્કેન બનાવો.", card18_btn: "ડોક્યુમેન્ટ સ્કેન કરો",
-                card19_title: "Aadhaar / ID Privacy Watermark", card19_desc: "આધાર કે PAN કાર્ડ પર તારીખ સાથે 'Only for KYC' જેવો સુરક્ષિત વોટરમાર્ક લગાવો.", card19_btn: "વોટરમાર્ક લગાવો",
-                card20_title: "EXIF Privacy Cleaner & B&W", card20_desc: "ફોટોમાં છુપાયેલી GPS / કેમેરા માહિતી સાફ કરો અથવા ફોટોને Black & White બનાવો.", card20_btn: "ફોટો સાફ કરો",
                 card21_title: "Exam Rules & Live Photo Checker", card21_desc: "૧૪ સરકારી પરીક્ષાઓના નિયમો અને તમારો ફોટો પાસ થશે કે રિજેક્ટ તેની લાઇવ તપાસ કરો.", card21_btn: "ફોટો ચેક કરો",
                 card22_title: "Live Sign PDF & Date Stamp", card22_desc: "પ્રિન્ટ કાઢ્યા વગર સ્ક્રીન પર આંગળીથી લાઇવ સહી કરી Self-Attested સ્ટેમ્પ સાથે PDF ડાઉનલોડ કરો.", card22_btn: "PDF પર સહી કરો",
                 card23_title: "PDF Organizer & PDF to JPG", card23_desc: "PDF ના પેજ ક્રમ મુજબ ગોઠવો, Rotate/Delete કરો અથવા બધા પેજ HD JPG ZIP માં ફેરવો.", card23_btn: "પેજ ગોઠવો",
                 card24_title: "Photo to Text (Smart OCR)", card24_desc: "ફોટામાંથી ગુજરાતી, હિન્દી કે અંગ્રેજી લખાણ ટાઇપ કર્યા વગર Copy કરવા બહાર કાઢો.", card24_btn: "લખાણ કાઢો",
-                card25_title: "Aadhaar Mask & Privacy Blur", card25_desc: "આધાર નંબર, મોબાઇલ નંબર કે ચહેરાને Pixelate / Blur કે Black Mask થી સુરક્ષિત છુપાવો.", card25_btn: "ભાગ છુપાવો",
-                card26_title: "Auto Shadow Remover Pro", card26_desc: "મોબાઇલ ફોટો કે ડોક્યુમેન્ટ પર પડેલો કાળો પડછાયો ૧ ક્લિકમાં દૂર કરી HD બનાવો.", card26_btn: "પડછાયો હટાવો",
+                card25_title: "Aadhaar Mask, Blur & KYC Stamp", card25_desc: "આધાર નંબર છુપાવો (Mask/Blur) + તારીખ સાથે 'Only for KYC' વોટરમાર્ક લગાવી JPG/PDF સેવ કરો.", card25_btn: "ભાગ છુપાવો",
                 card27_title: "Assignment & Practical Front Page", card27_desc: "કોલેજ/સ્કૂલ લોગો, વિષય, રોલ નંબર અને ગાઇડ નામ સાથે ૧ ક્લિકમાં પ્રિન્ટ-રેડી A4 PDF ફ્રન્ટ પેજ બનાવો.", card27_btn: "ફ્રન્ટ પેજ બનાવો",
                 card28_title: "Notebook & Board → Clean PDF", card28_desc: "ચોપડા કે બોર્ડના ફોટાનો પીળો પડછાયો સાફ કરી પેજ નંબર સાથે ચોખ્ખી Study Notes PDF બનાવો.", card28_btn: "નોટ્સ PDF બનાવો",
                 card29_title: "Student Resume & Bio-Data PDF", card29_desc: "ઇન્ટર્નશિપ અને કેમ્પસ પ્લેસમેન્ટ માટે પાસપોર્ટ ફોટા સાથે 1-Page A4 Resume / Bio-Data PDF.", card29_btn: "Resume બનાવો",
-                card30_title: "CGPA, 75% Attendance & Marks", card30_desc: "GTU/યુનિવર્સિટી CGPA ટકાવારી, 75% હાજરી લેક્ચર પ્લાનર અને બોર્ડ માર્ક્સ ગ્રેડ કેલ્ક્યુલેટર.", card30_btn: "ગણતરી કરો",
                 card31_title: "Scholarship & Admission Kit", card31_desc: "Digital Gujarat, MYSY, NSP અને GCAS એડમિશન માટે દસ્તાવેજ Checklist + 1-ક્લિક Exact KB PDF.", card31_btn: "કિટ ખોલો",
                 card32_title: "1-Click Complete Exam Pack", card32_desc: "OJAS, SSC કે IBPS માટે ફોટો, સહી અને થમ્બ એક જ વખતે બનાવી Ready ZIP ડાઉનલોડ કરો.", card32_btn: "Exam Pack બનાવો",
-                card33_title: "Exam Timetable Wallpaper", card33_desc: "પરીક્ષાની તારીખ કે કૉલેજ શેડ્યૂલનું HD મોબાઇલ લૉક-સ્ક્રીન વૉલપેપર PNG અથવા A4 PDF બનાવો.", card33_btn: "વૉલપેપર બનાવો",
-                card34_title: "Leave, Bonafide & LC Letter PDF", card34_desc: "ગુજરાતી કે અંગ્રેજીમાં રજા ચિઠ્ઠી, બોનાફાઇડ, LC/TC અને ફી માફીની પ્રિન્ટ-રેડી A4 અરજી બનાવો.", card34_btn: "અરજી PDF બનાવો",
                 card35_title: "Govt Forms & Scholarship Hub", card35_desc: "OJAS, Police, SSC, Bank, MYSY અને GCAS ના બધા માપ + ૧-ક્લિક ટૂલ લિંક્સ એક જ જગ્યાએ.", card35_btn: "હબ ખોલો",
+                card36_title: "e-Aadhaar & PDF Password Unlock", card36_desc: "પાસવર્ડવાળી આધાર/માર્કશીટ PDF માં પાસવર્ડ નાખી તરત Upload-Ready Unlocked PDF બનાવો.", card36_btn: "PDF અનલોક કરો",
                 home_guide_title: "સરકારી ફોર્મમાં ફોટો અને સહી કેમ રિજેક્ટ થાય છે? (અને તેનું સમાધાન)",
                 home_guide_sub: "દર વર્ષે હજારો વિદ્યાર્થીઓની અરજી નાની ટેકનિકલ ભૂલોને કારણે અટકી જાય છે. આ ૪ બાબતોનું ખાસ ધ્યાન રાખો:",
                 home_guide_btn: "સંપૂર્ણ પરીક્ષા ગાઇડ વાંચો →",
@@ -1350,27 +1269,28 @@
                 tab_notes: "Notes PDF",
                 tab_pack: "1-Click Pack",
                 tab_hub: "Forms Hub",
+                tab_unlock: "PDF Unlock",
                 personal_title: "आपके पिन किए हुए व हाल के टूल्स",
                 fav_clear: "Clear",
-                hero_pill: "35 मुफ़्त टूल • GPSC, OJAS, SSC, Bank और छात्रों के लिए 100% प्राइवेट",
+                hero_pill: "30 मुफ़्त टूल • GPSC, OJAS, SSC, Bank और छात्रों के लिए 100% प्राइवेट",
                 hero_title: "सरकारी फॉर्म, PDF और छात्र काम के लिए सब कुछ एक जगह",
-                hero_sub: "फोटो रिसाइज़र, PDF मेकर, फ्रंट पेज, नोट्स और रिज्यूमे — बिना किसी ऐप या लॉगिन के 100% मुफ़्त।",
+                hero_sub: "फोटो रिसाइज़र, e-Aadhaar PDF अनलॉक, स्कैनर, फ्रंट पेज और रिज्यूमे — बिना किसी ऐप के 100% मुफ़्त।",
                 stat_tools: "प्रो टूल्स",
                 stat_private: "ऑफ़लाइन प्राइवेट",
                 stat_free: "बिल्कुल मुफ़्त",
-                cat_all: "सभी टूल्स (35)",
+                cat_all: "सभी टूल्स (30)",
                 cat_exams: "सरकारी भर्ती (10)",
-                cat_student: "स्कूल व कॉलेज (7)",
-                cat_pdf: "PDF व स्कैनर (8)",
-                cat_photo: "फोटो, OCR व प्राइवेसी (10)",
+                cat_student: "स्कूल व कॉलेज (4)",
+                cat_pdf: "PDF व स्कैनर (9)",
+                cat_photo: "फोटो, OCR व प्राइवेसी (7)",
                 sec_exams_t: "सरकारी परीक्षा फोटो व हस्ताक्षर (OJAS, SSC, Bank, UPSC)",
                 sec_exams_s: "सभी भर्ती बोर्ड के आधिकारिक माप और KB सीमा पहले से सेट",
                 sec_student_t: "स्कूल व कॉलेज छात्र टूल्स",
-                sec_student_s: "असाइनमेंट फ्रंट पेज, नोट्स PDF, फ्रेशर रिज्यूमे, CGPA/75% उपस्थिति और स्कॉलरशिप किट",
+                sec_student_s: "असाइनमेंट फ्रंट पेज, नोट्स PDF, फ्रेशर रिज्यूमे और स्कॉलरशिप किट",
                 sec_pdf_t: "PDF, स्कैनर व डॉक्यूमेंट टूल्स",
-                sec_pdf_s: "इमेज से PDF, साइज़ कम करें, डिजिटल हस्ताक्षर, ID मर्जर और डॉक्यूमेंट स्कैनर",
+                sec_pdf_s: "e-Aadhaar अनलॉक, PDF साइज़ कम करें, मर्ज/स्प्लिट, डिजिटल हस्ताक्षर और स्कैनर",
                 sec_photo_t: "फोटो कंप्रेसर, OCR व प्राइवेसी टूल्स",
-                sec_photo_s: "MB से KB, बैकग्राउंड बदलें, प्रिंट शीट, Photo OCR, शैडो रिमूवर और आधार मास्क",
+                sec_photo_s: "MB से KB (B&W/EXIF साफ), बैकग्राउंड बदलें, प्रिंट शीट, OCR और आधार KYC मास्क",
                 card1_title: "OJAS फोटो रिसाइज़र",
                 card1_desc: "GPSC, तलाटी, क्लर्क, फॉरेस्ट और पुलिस भर्ती के लिए सटीक आकार।",
                 card1_spec1: "5×3.6 cm (300×400)",
@@ -1450,23 +1370,18 @@
                 card16_title: "PDF Merge & Split Pages", card16_desc: "अलग-अलग PDF को एक में जोड़ें या बड़ी PDF से ज़रूरी पेज अलग निकालें।", card16_btn: "PDF टूल खोलें",
                 card17_title: "PDF Compressor (MB से KB)", card17_desc: "DigiLocker या पहले से बनी बड़ी PDF फ़ाइल का साइज़ घटाकर 100, 200 या 300 KB में लाएं।", card17_btn: "PDF कंप्रेस करें",
                 card18_title: "Document Perspective Scanner", card18_desc: "तिरछी खींची गई मार्कशीट या सर्टिफिकेट के 4 कोने सीधे करके Magic Color या B&W स्कैन बनाएं।", card18_btn: "डॉक्यूमेंट स्कैन करें",
-                card19_title: "Aadhaar / ID Privacy Watermark", card19_desc: "आधार या PAN कार्ड पर तारीख के साथ 'Only for KYC' जैसा सुरक्षित वॉटरमार्क लगाएं।", card19_btn: "वॉटरमार्क लगाएं",
-                card20_title: "EXIF Privacy Cleaner & B&W", card20_desc: "फोटो से छिपा GPS / कैमरा डेटा साफ करें या फोटो को Black & White बनाएं।", card20_btn: "फोटो साफ करें",
-                card21_title: "Exam Rules & Live Photo Checker", card21_desc: "14 परीक्षाओं के नियम देखें और जांचें कि आपकी फोटो पास होगी या रिजेक्ट।", card21_btn: "फोटो चेक करें",
-                card22_title: "Live Sign PDF & Date Stamp", card22_desc: "बिना प्रिंट किए स्क्रीन पर उंगली से लाइव हस्ताक्षर और Self-Attested स्टैंप के साथ PDF डाउनलोड करें।", card22_btn: "PDF पर हस्ताक्षर करें",
-                card23_title: "PDF Organizer & PDF to JPG", card23_desc: "PDF पेज क्रम से व्यवस्थित करें, Rotate/Delete करें या सभी पेज HD JPG ZIP में बदलें।", card23_btn: "पेज व्यवस्थित करें",
+                card21_title: "Exam Rules & Live Photo Checker", card21_desc: "14 सरकारी परीक्षाओं के नियम और आपका फोटो पास होगा या रिजेक्ट इसकी लाइव जांच करें।", card21_btn: "फोटो चेक करें",
+                card22_title: "Live Sign PDF & Date Stamp", card22_desc: "बिना प्रिंट निकाले स्क्रीन पर उंगली से लाइव हस्ताक्षर और Self-Attested स्टैंप के साथ PDF डाउनलोड करें।", card22_btn: "PDF पर साइन करें",
+                card23_title: "PDF Organizer & PDF to JPG", card23_desc: "PDF के पेज क्रम से लगाएं, Rotate/Delete करें या सभी पेज HD JPG ZIP में बदलें।", card23_btn: "पेज व्यवस्थित करें",
                 card24_title: "Photo to Text (Smart OCR)", card24_desc: "फोटो से गुजराती, हिंदी या अंग्रेज़ी टेक्स्ट बिना टाइप किए सीधे Copy करने हेतु निकालें।", card24_btn: "टेक्स्ट निकालें",
-                card25_title: "Aadhaar Mask & Privacy Blur", card25_desc: "आधार नंबर, फोन नंबर या चेहरे को Pixelate / Blur या Black Mask से सुरक्षित छुपाएं।", card25_btn: "हिस्सा छुपाएं",
-                card26_title: "Auto Shadow Remover Pro", card26_desc: "फोटो या डॉक्यूमेंट पर आई काली परछाई 1 क्लिक में हटाकर HD बनाएं।", card26_btn: "परछाई हटाएं",
+                card25_title: "Aadhaar Mask, Blur & KYC Stamp", card25_desc: "आधार नंबर छिपाएं (Mask/Blur) और तारीख के साथ 'Only for KYC' वॉटरमार्क लगाकर JPG/PDF सेव करें।", card25_btn: "हिस्सा छुपाएं",
                 card27_title: "Assignment & Practical Front Page", card27_desc: "कॉलेज/स्कूल लोगो, विषय और रोल नंबर के साथ 1 क्लिक में A4 PDF फ्रंट पेज बनाएं।", card27_btn: "फ्रंट पेज बनाएं",
                 card28_title: "Notebook & Board → Clean PDF", card28_desc: "नोटबुक या बोर्ड फोटो की परछाई साफ कर पेज नंबर वाली Study Notes PDF बनाएं।", card28_btn: "नोट्स PDF बनाएं",
                 card29_title: "Student Resume & Bio-Data PDF", card29_desc: "इंटर्नशिप व प्लेसमेंट के लिए पासपोर्ट फोटो सहित 1-Page A4 Resume PDF बनाएं।", card29_btn: "Resume बनाएं",
-                card30_title: "CGPA, 75% Attendance & Marks", card30_desc: "GTU/यूनिवर्सिटी CGPA प्रतिशत, 75% अटेंडेंस प्लानर व बोर्ड मार्क्स कैलकुलेटर।", card30_btn: "गणना करें",
                 card31_title: "Scholarship & Admission Kit", card31_desc: "Digital Gujarat, MYSY, NSP व एडमिशन के दस्तावेज़ Checklist + Exact KB PDF।", card31_btn: "किट खोलें",
                 card32_title: "1-Click Complete Exam Pack", card32_desc: "OJAS, SSC या IBPS के लिए फोटो, हस्ताक्षर व थम्ब एक साथ बनाकर Ready ZIP डाउनलोड करें।", card32_btn: "Exam Pack बनाएँ",
-                card33_title: "Exam Timetable Wallpaper", card33_desc: "परीक्षा की तारीख या कॉलेज शेड्यूल का HD लॉकस्क्रीन वॉलपेपर PNG या A4 PDF बनाएँ।", card33_btn: "वॉलपेपर बनाएँ",
-                card34_title: "Leave, Bonafide & LC Letter PDF", card34_desc: "गुजराती या अंग्रेजी में अवकाश पत्र, बोनाफाइड, LC/TC व फीस माफी आवेदन PDF बनाएँ।", card34_btn: "आवेदन PDF बनाएँ",
                 card35_title: "Govt Forms & Scholarship Hub", card35_desc: "OJAS, पुलिस, SSC, बैंक, MYSY व GCAS के नियम + 1-क्लिक टूल लिंक एक ही जगह।", card35_btn: "हब खोलें",
+                card36_title: "e-Aadhaar & PDF Password Unlock", card36_desc: "पासवर्ड वाली आधार/मार्कशीट PDF का पासवर्ड डालकर तुरंत Upload-Ready Unlocked PDF बनाएँ।", card36_btn: "PDF अनलॉक करें",
                 home_guide_title: "सरकारी फॉर्म में फोटो और हस्ताक्षर रिजेक्ट क्यों होते हैं? (और समाधान)",
                 home_guide_sub: "हर साल हजारों उम्मीदवारों के आवेदन छोटी तकनीकी गलतियों के कारण अटक जाते हैं। इन 4 बातों का ध्यान रखें:",
                 home_guide_btn: "पूरी परीक्षा गाइड पढ़ें →",
@@ -1503,27 +1418,28 @@
                 tab_notes: "Notes PDF",
                 tab_pack: "1-Click Pack",
                 tab_hub: "Forms Hub",
+                tab_unlock: "PDF Unlock",
                 personal_title: "Your Pinned & Recent Tools",
                 fav_clear: "Clear",
-                hero_pill: "35 Free Tools • Official GPSC, OJAS, SSC, Bank & Student Utilities",
-                hero_title: "Everything You Need for Exam Forms, PDFs & College Work",
-                hero_sub: "Photo resizers, PDF compressors, assignment cover pages, study notes & student calculators — 100% free & private in your browser.",
+                hero_pill: "30 Free Tools • Official GPSC, OJAS, SSC, Bank & Student Utilities",
+                hero_title: "Everything You Need for Exam Forms, PDFs & College Docs",
+                hero_sub: "Photo resizers, e-Aadhaar PDF unlock, document scanner, assignment cover pages & resume maker — 100% free & private.",
                 stat_tools: "Pro Tools",
                 stat_private: "Client-Side Private",
                 stat_free: "Forever Free",
-                cat_all: "All Tools (35)",
+                cat_all: "All Tools (30)",
                 cat_exams: "Govt Exams (10)",
-                cat_student: "School & College (7)",
-                cat_pdf: "PDF & Scanner (8)",
-                cat_photo: "Photo, OCR & Privacy (10)",
+                cat_student: "School & College (4)",
+                cat_pdf: "PDF & Scanner (9)",
+                cat_photo: "Photo, OCR & Privacy (7)",
                 sec_exams_t: "Government Exam Photo & Signature Tools",
                 sec_exams_s: "Exact official dimensions and KB limits pre-configured for major recruitment boards",
-                sec_student_t: "School & College Student Suite",
-                sec_student_s: "Assignment front pages, study notes PDF, fresher resume, CGPA/75% planner & scholarship doc kit",
-                sec_pdf_t: "PDF, Scanner & Document Utilities",
-                sec_pdf_s: "Compress PDFs to exact KB, merge/split, draw live signature, ID card merger & perspective scanner",
+                sec_student_t: "School & College Document Suite",
+                sec_student_s: "Assignment front pages, study notes PDF, fresher resume & scholarship doc kit",
+                sec_pdf_t: "PDF, Scanner & e-Aadhaar Utilities",
+                sec_pdf_s: "Unlock password PDFs, compress to exact KB, merge/split, draw live signature & scan documents",
                 sec_photo_t: "Photo Compressor, OCR & Privacy Suite",
-                sec_photo_s: "MB to KB, passport background cleaner, print sheet, Gujarati/Hindi OCR, shadow removal & Aadhaar mask",
+                sec_photo_s: "MB to KB (with B&W & EXIF clean), passport background cleaner, print sheet, OCR & Aadhaar KYC mask",
                 card1_title: "OJAS Photo Resizer",
                 card1_desc: "Perfect dimensions for GPSC, Talati, Clerk, Forest & Police exam forms.",
                 card1_spec1: "5×3.6 cm (300×400)",
@@ -1603,23 +1519,18 @@
                 card16_title: "PDF Merge & Split Pages", card16_desc: "Merge multiple PDFs into one file or extract specific page ranges locally in browser.", card16_btn: "Open PDF Tools",
                 card17_title: "PDF Compressor (MB to KB)", card17_desc: "Shrink large existing PDFs cleanly to 100 KB, 200 KB, or 300 KB directly inside your browser.", card17_btn: "Compress PDF",
                 card18_title: "Document Perspective Scanner", card18_desc: "Drag 4 corners to straighten skewed marksheets or certificates with Magic Color and B&W filters.", card18_btn: "Scan Document",
-                card19_title: "Aadhaar / ID Privacy Watermark", card19_desc: "Add protective diagonal 'Only for KYC' watermark with today's date across ID scans.", card19_btn: "Add Watermark",
-                card20_title: "EXIF Privacy Cleaner & B&W", card20_desc: "Strip hidden GPS/camera metadata from photos or convert images to crisp Black & White.", card20_btn: "Clean EXIF / B&W",
-                card21_title: "Exam Rules & Live Photo Checker", card21_desc: "Browse 14 official exam photo rules and instantly test whether your photo passes.", card21_btn: "Check Eligibility",
-                card22_title: "Live Sign PDF & Date Stamp", card22_desc: "Draw signature on screen, add Self-Attested date stamp, place anywhere, and save Signed PDF.", card22_btn: "Sign PDF Now",
-                card23_title: "PDF Organizer & PDF to JPG", card23_desc: "Reorder, rotate, delete PDF pages visually or batch export every page as HD JPG in ZIP.", card23_btn: "Organize PDF",
+                card21_title: "Exam Rules & Live Photo Checker", card21_desc: "Check photo/signature rules for 14 govt exams and test your photo live before upload.", card21_btn: "Check Photo",
+                card22_title: "Live Sign PDF & Date Stamp", card22_desc: "Draw signature on screen and apply a dated Self-Attested stamp directly on any PDF.", card22_btn: "Sign PDF Now",
+                card23_title: "PDF Organizer & PDF to JPG", card23_desc: "Reorder, rotate, or delete PDF pages and export every page cleanly as HD JPG ZIP.", card23_btn: "Organize Pages",
                 card24_title: "Photo to Text (Smart OCR)", card24_desc: "Extract editable Gujarati, Hindi, and English text from photos or screenshots locally.", card24_btn: "Extract Text",
-                card25_title: "Aadhaar Mask & Privacy Blur", card25_desc: "Pixelate, blur, or blackout Aadhaar numbers, phones, or faces safely inside browser.", card25_btn: "Mask Photo",
-                card26_title: "Auto Shadow Remover Pro", card26_desc: "Remove dark mobile shadows from documents and photos in 1 click inside browser.", card26_btn: "Remove Shadow",
+                card25_title: "Aadhaar Mask, Blur & KYC Stamp", card25_desc: "Mask Aadhaar digits or blur faces AND add a dated 'Only for KYC' watermark as JPG or PDF.", card25_btn: "Mask Photo",
                 card27_title: "Assignment & Practical Front Page", card27_desc: "Design a college/school cover page with optional logo and download print-ready A4 PDF.", card27_btn: "Create Cover Page",
                 card28_title: "Notebook & Board → Clean PDF", card28_desc: "Whiten dark notebook & classroom board photos into numbered multi-page Study PDF.", card28_btn: "Make Notes PDF",
                 card29_title: "Student Resume & Bio-Data PDF", card29_desc: "Build a crisp 1-page internship CV or student bio-data with passport photo as A4 PDF.", card29_btn: "Create Resume",
-                card30_title: "CGPA, 75% Attendance & Marks", card30_desc: "Convert GTU/UGC CGPA to %, plan 75% lecture attendance, and calculate marks/grades.", card30_btn: "Open Calculators",
                 card31_title: "Scholarship & Admission Kit", card31_desc: "Portal checklists & 1-click KB PDF/JPG builder for Digital Gujarat, MYSY, NSP & GCAS.", card31_btn: "Open Doc Kit",
                 card32_title: "1-Click Complete Exam Pack", card32_desc: "Build Photo, Signature & Thumb for OJAS, SSC or IBPS together in 1 click as a ready ZIP.", card32_btn: "Build Exam Pack",
-                card33_title: "Exam Timetable Wallpaper", card33_desc: "Create custom 1080×1920 phone lockscreen wallpapers or A4 desk PDFs for your exams.", card33_btn: "Make Wallpaper",
-                card34_title: "Leave, Bonafide & LC Letter PDF", card34_desc: "Write Leave, Bonafide, LC/TC, or Fee Concession letters in Gujarati/English as A4 PDF.", card34_btn: "Create Letter PDF",
                 card35_title: "Govt Forms & Scholarship Hub", card35_desc: "One-stop directory of OJAS, Police, SSC, Bank, MYSY & GCAS rules with 1-click tools.", card35_btn: "Open Forms Hub",
+                card36_title: "e-Aadhaar & PDF Password Unlock", card36_desc: "Remove password protection from your own e-Aadhaar or marksheet PDF inside browser.", card36_btn: "Unlock PDF Now",
                 home_guide_title: "Why Exam Photos & Signatures Get Rejected (And How to Fix Them)",
                 home_guide_sub: "Thousands of candidate forms fail validation every year due to minor file errors. Avoid these 4 mistakes:",
                 home_guide_btn: "Read Full Exam Guides →",

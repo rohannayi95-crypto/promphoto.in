@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formphoto-v7';
+const CACHE_NAME = 'formphoto-v8';
 const STATIC_ASSETS = [
     '/',
     '/favicon.svg',

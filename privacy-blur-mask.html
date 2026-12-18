@@ -16,6 +16,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="zip-pdf-utils.js"></script>
     <style>
         body { font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; background-color: #edf2f9; color: #1e293b; }
         .clay-surface { background: #ffffff; border-radius: 28px; box-shadow: 12px 16px 32px rgba(165, 180, 205, 0.35), -8px -8px 24px rgba(255, 255, 255, 0.95); border: 1px solid rgba(255, 255, 255, 0.85); }
@@ -59,10 +60,10 @@
         </div>
         <div class="max-w-6xl mx-auto mt-2 px-1 sm:px-2 overflow-x-auto no-scrollbar">
             <div class="flex space-x-2 py-1 text-xs min-w-max">
-                <a href="privacy-blur-mask.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold bg-slate-900 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap">🕶️ <span data-i18n="tab_blur">Privacy Blur &amp; Mask</span></a>
-                <a href="id-watermark.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🛡️ <span>ID Watermark</span></a>
-                <a href="exif-cleaner.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🧹 <span>EXIF Cleaner</span></a>
-                <a href="shadow-remover.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">✨ <span>Shadow Remover</span></a>
+                <a href="privacy-blur-mask.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold bg-slate-900 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap">🕶️ <span data-i18n="tab_blur">Aadhaar Mask &amp; KYC</span></a>
+                <a href="id-card-merger.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">💳 <span>ID Card Merger</span></a>
+                <a href="pdf-password-unlock.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🔓 <span>PDF Unlock</span></a>
+                <a href="doc-scanner.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">📸 <span>Doc Scanner</span></a>
                 <a href="pdf-sign-stamp.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">✍️ <span>Sign PDF</span></a>
             </div>
         </div>
@@ -127,6 +128,15 @@
                             <button type="button" onclick="undoMask()" class="flex-1 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer" data-i18n="btn_undo">↩️ Undo</button>
                             <button type="button" onclick="resetMaskAll()" class="flex-1 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer" data-i18n="btn_reset">Reset All</button>
                         </div>
+
+                        <!-- Merged KYC Watermark Stamp -->
+                        <div class="pt-3 border-t border-slate-100 space-y-2">
+                            <label class="flex items-center gap-2 text-xs font-extrabold text-slate-800 cursor-pointer">
+                                <input type="checkbox" id="kyc-wm-chk" onchange="rebuildBaked(); exportMaskedBlob();" class="accent-blue-600">
+                                <span>🛡️ KYC Watermark લગાવો (Only for KYC + Date)</span>
+                            </label>
+                            <input type="text" id="kyc-wm-text" value="ONLY FOR EXAM / KYC • " oninput="if(document.getElementById('kyc-wm-chk').checked){rebuildBaked(); exportMaskedBlob();}" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold">
+                        </div>
                     </div>
 
                     <div class="clay-box p-3 text-xs font-bold text-slate-600 flex justify-between">
@@ -134,10 +144,15 @@
                         <span id="mask-kb" class="text-slate-900 font-extrabold">0 KB</span>
                     </div>
 
-                    <button id="mask-dl-btn" disabled onclick="downloadMasked()" class="w-full clay-action-btn py-3.5 px-6 text-sm font-extrabold flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer">
-                        <i data-lucide="download" class="w-5 h-5"></i>
-                        <span data-i18n="btn_dl">સુરક્ષિત Masked JPG ડાઉનલોડ કરો</span>
-                    </button>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button id="mask-dl-btn" disabled onclick="downloadMasked('jpg')" class="clay-action-btn py-3.5 px-4 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>JPG ડાઉનલોડ</span>
+                        </button>
+                        <button id="mask-dl-pdf" disabled onclick="downloadMasked('pdf')" class="py-3.5 px-4 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer transition">
+                            📄 <span>PDF ડાઉનલોડ</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -294,6 +309,20 @@
             bctx.clearRect(0, 0, bakedCanvas.width, bakedCanvas.height);
             bctx.drawImage(baseImg, 0, 0, bakedCanvas.width, bakedCanvas.height);
             for (const op of operations) applySingleOpToCtx(bctx, bakedCanvas, op);
+            if (document.getElementById('kyc-wm-chk') && document.getElementById('kyc-wm-chk').checked) {
+                const txt = (document.getElementById('kyc-wm-text').value || 'ONLY FOR KYC').trim();
+                bctx.save();
+                bctx.translate(bakedCanvas.width / 2, bakedCanvas.height / 2);
+                bctx.rotate(-0.42);
+                bctx.fillStyle = 'rgba(30, 64, 175, 0.24)';
+                const fsz = Math.max(16, Math.round(bakedCanvas.width * 0.042));
+                bctx.font = `800 ${fsz}px "Plus Jakarta Sans", sans-serif`;
+                bctx.textAlign = 'center';
+                for (let row = -2; row <= 2; row++) {
+                    bctx.fillText(txt, 0, row * fsz * 3.1);
+                }
+                bctx.restore();
+            }
             mctx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
             mctx.drawImage(bakedCanvas, 0, 0);
         }
@@ -321,6 +350,8 @@
                 window.maskedBytes = b.size;
                 document.getElementById('mask-kb').textContent = `${(b.size / 1024).toFixed(1)} KB`;
                 document.getElementById('mask-dl-btn').disabled = false;
+                const pBtn = document.getElementById('mask-dl-pdf');
+                if (pBtn) pBtn.disabled = false;
             }
         }
 
@@ -400,12 +431,19 @@
             img.src = u;
         });
 
-        function downloadMasked() {
+        async function downloadMasked(fmt = 'jpg') {
             if (!cleanBlob) return;
-            const u = URL.createObjectURL(cleanBlob);
+            let blob = cleanBlob;
+            let fname = 'masked-private-photo.jpg';
+            if (fmt === 'pdf' && window.FormPhotoUtils) {
+                const u8 = new Uint8Array(await cleanBlob.arrayBuffer());
+                blob = window.FormPhotoUtils.assemblePdfFromJpegs([{ jpeg: u8, w: maskCanvas.width, h: maskCanvas.height }]);
+                fname = 'masked-kyc-document.pdf';
+            }
+            const u = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = u;
-            a.download = 'masked-private-photo.jpg';
+            a.download = fname;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -414,7 +452,10 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             changeLanguage(currentLang);
-            lucide.createIcons();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+            const d = new Date();
+            const wmIn = document.getElementById('kyc-wm-text');
+            if (wmIn) wmIn.value += `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
         });
     </script>
 </body>

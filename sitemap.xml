@@ -91,14 +91,9 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://photoresizer-wine.vercel.app/id-watermark</loc>
+    <loc>https://photoresizer-wine.vercel.app/pdf-password-unlock</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://photoresizer-wine.vercel.app/exif-cleaner</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://photoresizer-wine.vercel.app/exam-rules-checker</loc>
@@ -123,12 +118,7 @@
   <url>
     <loc>https://photoresizer-wine.vercel.app/privacy-blur-mask</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://photoresizer-wine.vercel.app/shadow-remover</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://photoresizer-wine.vercel.app/assignment-front-page</loc>
@@ -146,27 +136,12 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://photoresizer-wine.vercel.app/student-calculators</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://photoresizer-wine.vercel.app/scholarship-doc-kit</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://photoresizer-wine.vercel.app/exam-pack-bundle</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://photoresizer-wine.vercel.app/timetable-wallpaper</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://photoresizer-wine.vercel.app/student-letter-maker</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>

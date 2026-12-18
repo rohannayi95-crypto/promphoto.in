@@ -434,6 +434,13 @@
                                     </select>
                                 </div>
                             </div>
+                            <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                                <label class="flex items-center gap-2 font-bold text-slate-700 cursor-pointer">
+                                    <input type="checkbox" id="bw-toggle" onchange="queueCompression()" class="w-4 h-4 accent-slate-800 cursor-pointer">
+                                    <span>⬛⬜ Black &amp; White (Grayscale / B&amp;W)</span>
+                                </label>
+                                <span class="text-emerald-700 font-bold">🧹 Auto EXIF/GPS Clean ON</span>
+                            </div>
                         </div>
 
                         <!-- Anti-Blur Sharpness Notice -->
@@ -1111,12 +1118,16 @@
             if (!currentImage) return;
             const source = getDownsampledCanvas(currentImage, targetW, targetH);
             const isSmall = targetW * targetH <= 2500000;
-            if (isSmall) ctx.filter = "contrast(105%) saturate(102%)";
+            const bwOn = document.getElementById('bw-toggle') && document.getElementById('bw-toggle').checked;
+            const parts = [];
+            if (isSmall) parts.push('contrast(105%) saturate(102%)');
+            if (bwOn) parts.push('grayscale(100%) contrast(108%)');
+            if (parts.length) ctx.filter = parts.join(' ');
             ctx.drawImage(source, 0, 0, targetW, targetH);
-            if (isSmall) {
+            if (parts.length) {
                 ctx.filter = "none";
                 // Apply needle-sharp edge sharpening directly on all canvases <= 2.5MP
-                applyUnsharpMask(ctx, targetW, targetH, 0.48);
+                if (isSmall) applyUnsharpMask(ctx, targetW, targetH, 0.48);
             }
         }
 
@@ -1476,7 +1487,7 @@
             }
             const activeNavPill = document.querySelector('header .overflow-x-auto a.text-white');
             if (activeNavPill) activeNavPill.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
-            lucide.createIcons();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
         });
     </script>
 </body>
