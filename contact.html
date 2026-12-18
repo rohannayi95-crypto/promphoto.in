@@ -259,7 +259,7 @@
             }
         };
 
-        const WEB3FORMS_KEY = '';
+        const WEB3FORMS_KEY = 'ccb297bc-5230-42a6-b8ea-f193afcfbca4';
 
         async function handleContactSubmit(event) {
             event.preventDefault();
@@ -291,6 +291,7 @@
                         signal: ctrl ? ctrl.signal : undefined,
                         body: JSON.stringify({
                             access_key: WEB3FORMS_KEY,
+                            from_name: 'FormPhoto.in Contact Form',
                             name,
                             email,
                             subject: `FormPhoto.in Contact from ${name}`,
