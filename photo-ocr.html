@@ -89,9 +89,12 @@
                     </div>
 
                     <div id="ocr-prev-box" class="hidden clay-box p-3 bg-slate-50 space-y-2">
-                        <div class="flex justify-between text-xs font-bold text-slate-700">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-700">
                             <span id="ocr-dims">0 × 0</span>
-                            <button type="button" onclick="document.getElementById('ocr-input').click()" class="text-violet-700 hover:underline cursor-pointer" data-i18n="btn_chg">બીજો ફોટો</button>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="rotateOcrSource()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-800 hover:bg-violet-50 hover:text-violet-700 cursor-pointer transition" data-i18n="btn_rot">↻ 90° ફેરવો</button>
+                                <button type="button" onclick="document.getElementById('ocr-input').click()" class="text-violet-700 hover:underline cursor-pointer" data-i18n="btn_chg">બીજો ફોટો</button>
+                            </div>
                         </div>
                         <div class="bg-white rounded-xl border border-slate-200 p-2 flex justify-center">
                             <canvas id="ocr-canvas" class="max-w-full max-h-[240px] rounded"></canvas>
@@ -111,12 +114,21 @@
                             <input type="checkbox" id="ocr-boost" checked class="w-4 h-4 accent-violet-600 cursor-pointer">
                             <span data-i18n="lbl_boost">ચોક્કસ OCR માટે Contrast વધારો</span>
                         </label>
+                        <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                            <input type="checkbox" id="ocr-bw" onchange="drawOcrSource()" class="w-4 h-4 accent-violet-600 cursor-pointer">
+                            <span data-i18n="lbl_bw">કાળું-સફેદ Threshold ક્લીનર (પડછાયો હટાવો)</span>
+                        </label>
                     </div>
 
                     <button id="run-ocr-btn" disabled onclick="runOcr()" class="w-full clay-action-btn py-3.5 px-6 text-sm font-extrabold flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer">
                         <i data-lucide="sparkles" class="w-4 h-4"></i>
                         <span data-i18n="btn_ocr">ફોટામાંથી લખાણ કાઢો (Extract Text)</span>
                     </button>
+
+                    <div class="clay-box p-3.5 bg-violet-50/60 border-violet-200/80 text-[11px] text-violet-950 space-y-1">
+                        <div class="font-extrabold" data-i18n="ocr_tip_t">💡 પૂરું લખાણ ન વંચાય તો શું કરવું?</div>
+                        <p data-i18n="ocr_tip_d">૧) ફોટો ઊંધો કે આડો હોય તો 90° ફેરવો બટન વાપરો. ૨) પડછાયાવાળા ફોટા માટે Threshold ક્લીનર ચાલુ કરો. ૩) નીચેના બોક્સમાં કોઈ શબ્દ જાતે સુધારી .TXT સેવ કરો.</p>
+                    </div>
                 </div>
 
                 <div class="lg:col-span-7 space-y-3">
@@ -132,13 +144,17 @@
 
                     <div class="clay-box p-4 space-y-3">
                         <div class="flex flex-wrap justify-between items-center gap-2">
-                            <span class="text-xs font-extrabold text-slate-800" data-i18n="lbl_out">કાઢેલું લખાણ (Extracted Text):</span>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-extrabold text-slate-800" data-i18n="lbl_out">કાઢેલું લખાણ (Extracted Text):</span>
+                                <span id="ocr-count-pill" class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-violet-50 text-violet-700">0 words</span>
+                            </div>
                             <div class="flex gap-2">
+                                <button type="button" onclick="clearOcrText()" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-600 text-xs font-bold cursor-pointer" data-i18n="btn_clear">Clear</button>
                                 <button type="button" id="copy-ocr-btn" onclick="copyOcrText()" class="px-3 py-1 rounded-xl bg-violet-600 text-white text-xs font-bold cursor-pointer">Copy Text</button>
                                 <button type="button" onclick="downloadTxt()" class="px-3 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">.TXT</button>
                             </div>
                         </div>
-                        <textarea id="ocr-output" rows="12" placeholder="ફોટો અપલોડ કરીને 'Extract Text' દબાવ્યા પછી અહીં બધું લખાણ દેખાશે..." class="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 text-xs sm:text-sm font-medium text-slate-800 leading-relaxed focus:outline-violet-600"></textarea>
+                        <textarea id="ocr-output" oninput="updateOcrCounts()" rows="12" placeholder="ફોટો અપલોડ કરીને 'Extract Text' દબાવ્યા પછી અહીં બધું લખાણ દેખાશે..." data-i18n-ph="ph_out" class="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 text-xs sm:text-sm font-medium text-slate-800 leading-relaxed focus:outline-violet-600"></textarea>
                     </div>
                 </div>
             </div>
@@ -169,8 +185,11 @@
             gu: {
                 nav_home: "હોમ પેજ", tab_ocr: "Photo OCR", hero_pill: "ફોટામાંથી ગુજરાતી, હિન્દી & અંગ્રેજી લખાણ કાઢો (OCR)",
                 hero_title: "Photo to Text OCR Extractor", hero_sub: "દસ્તાવેજ, નોટિફિકેશન કે બુક પેજ અપલોડ કરો — ટાઇપ કર્યા વગર Copy કરી શકાય તેવું Text મળી જશે.",
-                drop_t: "લખાણ વાળો ફોટો પસંદ કરો", drop_s: "JPG, PNG, Screenshot — ૧૦૦% બ્રાઉઝરમાં", btn_chg: "બીજો ફોટો",
-                lbl_lang: "ફોટાની ભાષા (Language):", lbl_boost: "ચોક્કસ OCR માટે Contrast વધારો", btn_ocr: "ફોટામાંથી લખાણ કાઢો (Extract Text)",
+                drop_t: "લખાણ વાળો ફોટો પસંદ કરો", drop_s: "JPG, PNG, Screenshot — ૧૦૦% બ્રાઉઝરમાં", btn_chg: "બીજો ફોટો", btn_rot: "↻ 90° ફેરવો",
+                lbl_lang: "ફોટાની ભાષા (Language):", lbl_boost: "ચોક્કસ OCR માટે Contrast વધારો", lbl_bw: "કાળું-સફેદ Threshold ક્લીનર (પડછાયો હટાવો)",
+                btn_ocr: "ફોટામાંથી લખાણ કાઢો (Extract Text)", ocr_tip_t: "💡 પૂરું લખાણ ન વંચાય તો શું કરવું?",
+                ocr_tip_d: "૧) ફોટો ઊંધો કે આડો હોય તો 90° ફેરવો બટન વાપરો. ૨) પડછાયાવાળા ફોટા માટે Threshold ક્લીનર ચાલુ કરો. ૩) નીચેના બોક્સમાં કોઈ શબ્દ જાતે સુધારી .TXT સેવ કરો.",
+                btn_clear: "સાફ કરો", ph_out: "ફોટો અપલોડ કરીને 'Extract Text' દબાવ્યા પછી અહીં બધું લખાણ દેખાશે...",
                 lbl_out: "કાઢેલું લખાણ (Extracted Text):", foot_about: "અમારા વિશે", foot_guides: "પરીક્ષા ગાઇડ્સ",
                 foot_privacy: "પ્રાઇવસી પોલિસી", foot_terms: "નિયમો અને શરતો", foot_contact: "સંપર્ક કરો", foot_safe: "🔒 ૧૦૦% સેફ & પ્રાઇવેટ",
                 footer_sub: "ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી."
@@ -178,8 +197,11 @@
             hi: {
                 nav_home: "होम पेज", tab_ocr: "Photo OCR", hero_pill: "फोटो से गुजराती, हिंदी और अंग्रेज़ी टेक्स्ट निकालें (OCR)",
                 hero_title: "Photo to Text OCR Extractor", hero_sub: "दस्तावेज़, नोटिस या किताब का पेज अपलोड करें — बिना टाइप किए सीधे Copy करने योग्य टेक्स्ट पाएं।",
-                drop_t: "टेक्स्ट वाली फोटो चुनें", drop_s: "JPG, PNG, Screenshot — 100% ब्राउज़र में", btn_chg: "दूसरी फोटो",
-                lbl_lang: "फोटो की भाषा (Language):", lbl_boost: "सटीक OCR के लिए कंट्रास्ट बढ़ाएं", btn_ocr: "फोटो से टेक्स्ट निकालें (Extract)",
+                drop_t: "टेक्स्ट वाली फोटो चुनें", drop_s: "JPG, PNG, Screenshot — 100% ब्राउज़र में", btn_chg: "दूसरी फोटो", btn_rot: "↻ 90° घुमाएँ",
+                lbl_lang: "फोटो की भाषा (Language):", lbl_boost: "सटीक OCR के लिए कंट्रास्ट बढ़ाएं", lbl_bw: "ब्लैक-व्हाइट Threshold क्लीनर (परछाई हटाएँ)",
+                btn_ocr: "फोटो से टेक्स्ट निकालें (Extract)", ocr_tip_t: "💡 अगर पूरा टेक्स्ट साफ न निकले तो क्या करें?",
+                ocr_tip_d: "1) फोटो टेढ़ी हो तो 90° घुमाएँ बटन उपयोग करें। 2) धुंधली या परछाई वाली फोटो के लिए Threshold क्लीनर चालू करें। 3) नीचे के बॉक्स में सीधे शब्द सुधारें।",
+                btn_clear: "साफ करें", ph_out: "फोटो अपलोड करके 'Extract Text' दबाने के बाद यहाँ सारा टेक्स्ट दिखेगा...",
                 lbl_out: "निकाला गया टेक्स्ट (Extracted Text):", foot_about: "हमारे बारे में", foot_guides: "परीक्षा गाइड",
                 foot_privacy: "प्राइवेसी पॉलिसी", foot_terms: "नियम और शर्तें", foot_contact: "संपर्क करें", foot_safe: "🔒 100% सुरक्षित और प्राइवेट",
                 footer_sub: "अस्वीकरण: FormPhoto.in एक स्वतंत्र छात्र सहायता उपकरण है और किसी भी सरकारी भर्ती बोर्ड से संबद्ध नहीं है।"
@@ -187,8 +209,11 @@
             en: {
                 nav_home: "Home", tab_ocr: "Photo OCR", hero_pill: "Extract Gujarati, Hindi & English Text from Photos",
                 hero_title: "Photo to Text OCR Extractor", hero_sub: "Upload any document, book page, or screenshot to extract editable text inside your browser without typing.",
-                drop_t: "Select Image Containing Text", drop_s: "JPG, PNG, Screenshot — runs locally on demand", btn_chg: "Change Photo",
-                lbl_lang: "Document Language:", lbl_boost: "Boost contrast for sharper OCR", btn_ocr: "Extract Text from Photo",
+                drop_t: "Select Image Containing Text", drop_s: "JPG, PNG, Screenshot — runs locally on demand", btn_chg: "Change Photo", btn_rot: "↻ Rotate 90°",
+                lbl_lang: "Document Language:", lbl_boost: "Boost contrast for sharper OCR", lbl_bw: "Clean B&W Threshold (Remove shadows/yellow paper)",
+                btn_ocr: "Extract Text from Photo", ocr_tip_t: "💡 Tips if OCR misses or misreads words:",
+                ocr_tip_d: "1) Use Rotate 90° if your photo is sideways. 2) Enable Clean B&W Threshold for dim/yellow scans. 3) Edit minor words directly in the text box before copying.",
+                btn_clear: "Clear", ph_out: "Upload an image and click 'Extract Text' to view and edit recognized text here...",
                 lbl_out: "Extracted Text:", foot_about: "About Us", foot_guides: "Exam Guides",
                 foot_privacy: "Privacy Policy", foot_terms: "Terms of Service", foot_contact: "Contact Us", foot_safe: "🔒 100% Secure & Private",
                 footer_sub: "Disclaimer: FormPhoto.in is an independent student assistance tool and is not affiliated with any government board."
@@ -197,6 +222,7 @@
 
         let currentLang = localStorage.getItem('formphoto_lang') || 'gu';
         let srcImg = null;
+        let ocrRotDeg = 0;
         const ocrCanvas = document.getElementById('ocr-canvas');
         const octx = ocrCanvas.getContext('2d', { willReadFrequently: true });
 
@@ -211,25 +237,71 @@
                 const k = el.getAttribute('data-i18n');
                 if (I18N[lang] && I18N[lang][k]) el.textContent = I18N[lang][k];
             });
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+                const k = el.getAttribute('data-i18n-ph');
+                if (I18N[lang] && I18N[lang][k]) el.placeholder = I18N[lang][k];
+            });
+        }
+
+        function rotateOcrSource() {
+            if (!srcImg) return;
+            ocrRotDeg = (ocrRotDeg + 90) % 360;
+            drawOcrSource();
+        }
+        window.rotateOcrSource = rotateOcrSource;
+
+        function updateOcrCounts() {
+            const val = (document.getElementById('ocr-output').value || '').trim();
+            const words = val ? val.split(/\s+/).length : 0;
+            document.getElementById('ocr-count-pill').textContent = `${words} words • ${val.length} chars`;
+        }
+
+        function clearOcrText() {
+            document.getElementById('ocr-output').value = '';
+            updateOcrCounts();
         }
 
         function drawOcrSource() {
             if (!srcImg) return;
-            const maxD = 1600;
-            const sc = Math.min(1, maxD / Math.max(srcImg.naturalWidth, srcImg.naturalHeight));
-            const w = Math.max(60, Math.round(srcImg.naturalWidth * sc));
-            const h = Math.max(60, Math.round(srcImg.naturalHeight * sc));
+            const maxDim = Math.max(srcImg.naturalWidth, srcImg.naturalHeight);
+            const targetMax = maxDim < 1000 ? Math.min(2000, maxDim * 2) : Math.min(2000, maxDim);
+            const sc = targetMax / Math.max(1, maxDim);
+            const baseW = Math.max(80, Math.round(srcImg.naturalWidth * sc));
+            const baseH = Math.max(80, Math.round(srcImg.naturalHeight * sc));
+            const sideways = ocrRotDeg === 90 || ocrRotDeg === 270;
+            const w = sideways ? baseH : baseW;
+            const h = sideways ? baseW : baseH;
             ocrCanvas.width = w;
             ocrCanvas.height = h;
+            octx.save();
             octx.fillStyle = '#ffffff';
             octx.fillRect(0, 0, w, h);
-            octx.drawImage(srcImg, 0, 0, w, h);
-            if (document.getElementById('ocr-boost').checked) {
+            octx.translate(w / 2, h / 2);
+            octx.rotate((ocrRotDeg * Math.PI) / 180);
+            octx.imageSmoothingEnabled = true;
+            octx.imageSmoothingQuality = 'high';
+            octx.drawImage(srcImg, -baseW / 2, -baseH / 2, baseW, baseH);
+            octx.restore();
+            document.getElementById('ocr-dims').textContent = `${w} × ${h} px`;
+
+            const boostOn = document.getElementById('ocr-boost').checked;
+            const bwOn = document.getElementById('ocr-bw') && document.getElementById('ocr-bw').checked;
+            if (boostOn || bwOn) {
                 const imgData = octx.getImageData(0, 0, w, h);
                 const d = imgData.data;
+                let thresh = 148;
+                if (bwOn) {
+                    let sum = 0, cnt = 0;
+                    for (let i = 0; i < d.length; i += 16) {
+                        sum += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+                        cnt++;
+                    }
+                    thresh = Math.max(95, Math.min(200, Math.round((sum / Math.max(1, cnt)) * 0.78)));
+                }
                 for (let i = 0; i < d.length; i += 4) {
                     const lum = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
-                    const c = Math.min(255, Math.max(0, Math.round((lum - 128) * 1.35 + 128)));
+                    let c = boostOn ? Math.min(255, Math.max(0, Math.round((lum - 128) * 1.4 + 128))) : lum;
+                    if (bwOn) c = c < thresh ? 0 : 255;
                     d[i] = d[i + 1] = d[i + 2] = c;
                 }
                 octx.putImageData(imgData, 0, 0);
@@ -292,6 +364,7 @@
                 const text = (res && res.data && res.data.text) ? res.data.text.trim() : '';
                 document.getElementById('ocr-output').value = text;
                 window.lastOcrLength = text.length;
+                updateOcrCounts();
                 statusEl.textContent = 'Done!';
                 pctEl.textContent = '100%';
                 barEl.style.width = '100%';

@@ -84,7 +84,10 @@
                 <div class="lg:col-span-6 space-y-4">
                     <div class="clay-box p-4 space-y-3 text-xs">
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
-                            <span class="font-extrabold text-slate-800" data-i18n="lbl_mode_afp">મોડ:</span>
+                            <div class="inline-flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 gap-1">
+                                <button type="button" id="afp-view-front" onclick="setPageSide('front')" class="px-3 py-1 rounded-lg text-[11px] font-extrabold bg-blue-600 text-white shadow-sm cursor-pointer" data-i18n="pg_front">📄 ફ્રન્ટ પેજ</button>
+                                <button type="button" id="afp-view-back" onclick="setPageSide('back')" class="px-3 py-1 rounded-lg text-[11px] font-extrabold text-slate-600 cursor-pointer" data-i18n="pg_back">📑 બેક પેજ (Certificate/Index)</button>
+                            </div>
                             <div class="inline-flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 gap-1">
                                 <button type="button" id="afp-mode-simple" onclick="setFrontLevel('simple')" class="px-3 py-1 rounded-lg text-[11px] font-extrabold bg-white text-slate-900 shadow-sm cursor-pointer" data-i18n="m_simple">સાદું</button>
                                 <button type="button" id="afp-mode-pro" onclick="setFrontLevel('pro')" class="px-3 py-1 rounded-lg text-[11px] font-extrabold text-slate-600 cursor-pointer" data-i18n="m_pro">પ્રો યુનિવર્સિટી</button>
@@ -92,11 +95,12 @@
                         </div>
 
                         <span class="font-extrabold text-slate-800 block" data-i18n="lbl_theme">બોર્ડર ડિઝાઇન:</span>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
                             <button type="button" onclick="setTheme('classic', this)" class="th-btn clay-preset-btn active py-2 font-bold cursor-pointer" data-i18n="th_classic">ક્લાસિક ડબલ</button>
                             <button type="button" onclick="setTheme('ribbon', this)" class="th-btn clay-preset-btn py-2 font-bold text-slate-700 cursor-pointer" data-i18n="th_ribbon">મોડર્ન રિબન</button>
                             <button type="button" onclick="setTheme('minimal', this)" class="th-btn clay-preset-btn py-2 font-bold text-slate-700 cursor-pointer" data-i18n="th_minimal">સાદું બોક્સ</button>
                             <button type="button" onclick="setTheme('crest', this)" class="th-btn clay-preset-btn py-2 font-bold text-slate-700 cursor-pointer" data-i18n="th_crest">પ્રો ક્રેસ્ટ સીલ</button>
+                            <button type="button" onclick="setTheme('royal', this)" class="th-btn clay-preset-btn py-2 font-bold text-slate-700 cursor-pointer" data-i18n="th_royal">રોયલ ગોલ્ડ</button>
                         </div>
 
                         <div id="afp-pro-bar" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-2">
@@ -118,10 +122,58 @@
                                     <input type="checkbox" id="fp-eval-box" checked class="fp-field-chk w-4 h-4 accent-blue-600 cursor-pointer">
                                     <span data-i18n="lbl_eval">નીચે પરીક્ષક ગુણ અને સહી બોક્સ ઉમેરો</span>
                                 </label>
-                                <select id="fp-font" onchange="drawCover(canvas, 1240, 1754)" class="p-1 border border-slate-300 rounded-lg bg-white text-[11px] font-bold text-slate-800 cursor-pointer">
+                                <select id="fp-font" onchange="renderActivePage(); saveCoverDraft();" class="p-1 border border-slate-300 rounded-lg bg-white text-[11px] font-bold text-slate-800 cursor-pointer">
                                     <option value="sans" data-i18n="f_sans">મોડર્ન સેન્સ</option>
                                     <option value="serif" data-i18n="f_serif">એકેડેમિક સેરિફ</option>
                                 </select>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-slate-200/70">
+                                <div class="flex flex-wrap gap-1">
+                                    <button type="button" onclick="applyAfpPreset('gtu')" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:bg-blue-50 text-[10px] font-bold text-slate-700 cursor-pointer">GTU Engg</button>
+                                    <button type="button" onclick="applyAfpPreset('bsc')" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:bg-blue-50 text-[10px] font-bold text-slate-700 cursor-pointer">BCA / B.Sc</button>
+                                    <button type="button" onclick="applyAfpPreset('school')" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:bg-blue-50 text-[10px] font-bold text-slate-700 cursor-pointer">School</button>
+                                </div>
+                                <button type="button" onclick="resetCoverDraft()" class="px-2 py-0.5 rounded bg-slate-200 hover:bg-rose-100 hover:text-rose-700 text-[10px] font-bold text-slate-700 cursor-pointer" data-i18n="btn_rst">રીસેટ</button>
+                            </div>
+                        </div>
+
+                        <!-- Optional Item Toggles (Show / Hide Blocks) -->
+                        <div class="bg-blue-50/50 border border-blue-100 rounded-xl p-2.5 space-y-1.5">
+                            <span class="font-extrabold text-blue-900 block text-[11px]" data-i18n="lbl_show_items">ફીચર્સ ચાલુ/બંધ કરો (Add / Skip Items):</span>
+                            <div class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-bold text-slate-700">
+                                <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-afp-dept" checked class="fp-field-chk accent-blue-600"><span data-i18n="i_dept">Department</span></label>
+                                <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-afp-box" checked class="fp-field-chk accent-blue-600"><span data-i18n="i_box">Subject Box</span></label>
+                                <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-afp-wm" checked class="fp-field-chk accent-blue-600"><span data-i18n="i_wm">Watermark</span></label>
+                                <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-afp-yr" checked class="fp-field-chk accent-blue-600"><span data-i18n="i_yr">Academic Year</span></label>
+                            </div>
+                        </div>
+
+                        <!-- Back Page Options Panel -->
+                        <div id="afp-back-panel" class="hidden bg-indigo-50/60 border border-indigo-200 rounded-xl p-3 space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="font-extrabold text-indigo-950" data-i18n="lbl_back_type">બેક પેજ પ્રકાર (Back Page Mode):</span>
+                                <select id="fp-back-style" onchange="renderActivePage(); saveCoverDraft();" class="p-1.5 border border-indigo-200 rounded-lg bg-white text-[11px] font-bold text-slate-900 cursor-pointer">
+                                    <option value="cert" data-i18n="bk_cert">Certificate + Viva &amp; Sign</option>
+                                    <option value="index" data-i18n="bk_index">Practical Index Table</option>
+                                    <option value="ack" data-i18n="bk_ack">Acknowledgement + End</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-bold text-slate-700">
+                                <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-bk-hod" checked class="fp-field-chk accent-indigo-600"><span data-i18n="i_hod">HOD + Internal Sign</span></label>
+                                <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-bk-seal" checked class="fp-field-chk accent-indigo-600"><span data-i18n="i_seal">Institute Seal Box</span></label>
+                                <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-bk-rubric" checked class="fp-field-chk accent-indigo-600"><span data-i18n="i_rubric">Marks / Remarks</span></label>
+                            </div>
+                            <div>
+                                <label class="block font-bold text-indigo-900 mb-1" data-i18n="lbl_bk_rows">Index / Topics અથવા Acknowledgement નોંધ (1 line per item):</label>
+                                <textarea id="fp-back-rows" rows="3" class="fp-field w-full p-2 border border-indigo-200 rounded-lg bg-white font-semibold text-slate-800">1. Implement Array & Stack operations
+2. Queue & Circular Queue implementation
+3. Singly & Doubly Linked List programs
+4. Binary Search Tree traversal lab
+5. Sorting & Hashing performance study</textarea>
+                            </div>
+                            <div>
+                                <label class="block font-bold text-indigo-900 mb-1" data-i18n="lbl_hod_name">HOD / Principal નામ (Optional):</label>
+                                <input type="text" id="fp-hod" value="Dr. M. N. Patel (Head of Department)" class="fp-field w-full p-2 border border-indigo-200 rounded-lg bg-white font-bold text-slate-900">
                             </div>
                         </div>
 
@@ -180,14 +232,18 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <button type="button" onclick="downloadFrontPage('pdf')" class="clay-action-btn py-3.5 px-5 text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <button type="button" onclick="downloadFrontPage('pdf')" class="clay-action-btn py-3.5 px-3 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer">
                             <i data-lucide="file-text" class="w-4 h-4"></i>
-                            <span data-i18n="btn_pdf">A4 PDF ડાઉનલોડ કરો (.pdf)</span>
+                            <span data-i18n="btn_pdf">A4 PDF (હાલનું પેજ)</span>
                         </button>
-                        <button type="button" onclick="downloadFrontPage('jpg')" class="py-3.5 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer shadow">
+                        <button type="button" onclick="downloadFrontPage('both')" class="py-3.5 px-3 rounded-2xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer shadow">
+                            <i data-lucide="files" class="w-4 h-4"></i>
+                            <span data-i18n="btn_both">Front + Back (2-Page)</span>
+                        </button>
+                        <button type="button" onclick="downloadFrontPage('jpg')" class="py-3.5 px-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer shadow">
                             <i data-lucide="download" class="w-4 h-4"></i>
-                            <span data-i18n="btn_jpg">HD JPG ડાઉનલોડ કરો</span>
+                            <span data-i18n="btn_jpg">HD JPG</span>
                         </button>
                     </div>
                 </div>
@@ -233,7 +289,12 @@
                 nav_home: "હોમ પેજ", tab_afp: "Front Page Maker", hero_pill: "સ્કૂલ અને કોલેજ અસાઇનમેન્ટ / પ્રેક્ટિકલ ફ્રન્ટ પેજ",
                 hero_title: "Assignment & Practical Front Page Maker", hero_sub: "કોલેજ/સ્કૂલનો લોગો, વિષય, રોલ નંબર અને ગાઇડનું નામ ઉમેરી ૧ ક્લિકમાં પ્રિન્ટ-રેડી A4 PDF ફ્રન્ટ પેજ બનાવો.",
                 lbl_theme: "બોર્ડર ડિઝાઇન:", lbl_mode_afp: "મોડ:", m_simple: "સાદું", m_pro: "પ્રો યુનિવર્સિટી",
-                th_classic: "ક્લાસિક ડબલ", th_ribbon: "મોડર્ન રિબન", th_minimal: "સાદું બોક્સ", th_crest: "પ્રો ક્રેસ્ટ સીલ",
+                th_classic: "ક્લાસિક ડબલ", th_ribbon: "મોડર્ન રિબન", th_minimal: "સાદું બોક્સ", th_crest: "પ્રો ક્રેસ્ટ સીલ", th_royal: "રોયલ ગોલ્ડ",
+                pg_front: "📄 ફ્રન્ટ પેજ", pg_back: "📑 બેક પેજ (Certificate/Index)", btn_both: "Front + Back (2-Page)", btn_rst: "રીસેટ",
+                lbl_show_items: "ફીચર્સ ચાલુ/બંધ કરો (Add / Skip):", i_dept: "Department", i_box: "Subject Box", i_wm: "Watermark", i_yr: "Academic Year",
+                lbl_back_type: "બેક પેજ પ્રકાર:", bk_cert: "Certificate + Viva & Sign", bk_index: "Practical Index Table", bk_ack: "Acknowledgement + End",
+                i_hod: "HOD + Sign", i_seal: "Seal Box", i_rubric: "Marks / Remarks",
+                lbl_bk_rows: "Index / Topics અથવા Acknowledgement નોંધ:", lbl_hod_name: "HOD / Principal નામ:",
                 lbl_accent: "પ્રો એક્સેન્ટ કલર:", lbl_eval: "નીચે પરીક્ષક ગુણ અને સહી બોક્સ ઉમેરો", f_sans: "મોડર્ન સેન્સ", f_serif: "એકેડેમિક સેરિફ", btn_rm_logo: "✕ લોગો હટાવો", lbl_inst: "કોલેજ / સ્કૂલનું નામ:", lbl_dept: "વિભાગ / ધોરણ:", lbl_type: "ફાઇલનો પ્રકાર:",
                 lbl_sub: "વિષય (Subject):", lbl_sem: "સેમેસ્ટર / વર્ષ:", lbl_topic: "વિષય/ટૉપિક:", lbl_stu: "વિદ્યાર્થીનું નામ:",
                 lbl_roll: "રોલ / એનરોલમેન્ટ નં.:", lbl_guide: "પ્રોફેસર / શિક્ષક:", lbl_date: "તારીખ:", btn_logo: "🏫 કોલેજ/સ્કૂલ Logo ઉમેરો",
@@ -245,7 +306,12 @@
                 nav_home: "होम पेज", tab_afp: "Front Page Maker", hero_pill: "स्कूल व कॉलेज असाइनमेंट / प्रैक्टिकल फ्रंट पेज",
                 hero_title: "Assignment & Practical Front Page Maker", hero_sub: "कॉलेज/स्कूल का लोगो, विषय, रोल नंबर और गाइड का नाम डालकर 1 क्लिक में A4 PDF फ्रंट पेज डाउनलोड करें।",
                 lbl_theme: "बॉर्डर डिज़ाइन:", lbl_mode_afp: "मोड:", m_simple: "सादा", m_pro: "प्रो यूनिवर्सिटी",
-                th_classic: "क्लासिक डबल", th_ribbon: "मॉडर्न रिबन", th_minimal: "सादा बॉक्स", th_crest: "प्रो क्रेस्ट सील",
+                th_classic: "क्लासिक डबल", th_ribbon: "मॉडर्न रिबन", th_minimal: "सादा बॉक्स", th_crest: "प्रो क्रेस्ट सील", th_royal: "रॉयल गोल्ड",
+                pg_front: "📄 फ्रंट पेज", pg_back: "📑 बैक पेज (Certificate/Index)", btn_both: "Front + Back (2-Page)", btn_rst: "रीसेट",
+                lbl_show_items: "फ़ीचर्स चुनें (Add / Skip):", i_dept: "Department", i_box: "Subject Box", i_wm: "Watermark", i_yr: "Academic Year",
+                lbl_back_type: "बैक पेज प्रकार:", bk_cert: "Certificate + Viva & Sign", bk_index: "Practical Index Table", bk_ack: "Acknowledgement + End",
+                i_hod: "HOD + Sign", i_seal: "Seal Box", i_rubric: "Marks / Remarks",
+                lbl_bk_rows: "Index / Topics या Acknowledgement नोट:", lbl_hod_name: "HOD / Principal नाम:",
                 lbl_accent: "प्रो एक्सेंट कलर:", lbl_eval: "नीचे परीक्षक अंक और हस्ताक्षर बॉक्स जोड़ें", f_sans: "मॉडर्न सैंस", f_serif: "अकादमिक सेरिफ़", btn_rm_logo: "✕ लोगो हटाएँ", lbl_inst: "कॉलेज / स्कूल का नाम:", lbl_dept: "विभाग / कक्षा:", lbl_type: "फ़ाइल का प्रकार:",
                 lbl_sub: "विषय (Subject):", lbl_sem: "सेमेस्टर / वर्ष:", lbl_topic: "टॉपिक / शीर्षक:", lbl_stu: "छात्र का नाम:",
                 lbl_roll: "रोल / एनरोलमेंट नंबर:", lbl_guide: "प्रोफेसर / शिक्षक:", lbl_date: "दिनांक:", btn_logo: "🏫 कॉलेज/स्कूल Logo चुनें",
@@ -257,7 +323,12 @@
                 nav_home: "Home", tab_afp: "Front Page Maker", hero_pill: "College & School Assignment / Practical Cover Page",
                 hero_title: "Assignment & Practical Front Page Maker", hero_sub: "Add your college/school name, optional logo, subject, roll number, and guide to download a print-ready A4 PDF in 1 click.",
                 lbl_theme: "Border Style:", lbl_mode_afp: "Cover Level:", m_simple: "Simple", m_pro: "Pro University",
-                th_classic: "Classic Double", th_ribbon: "Modern Ribbon", th_minimal: "Minimal Box", th_crest: "Pro Crest Seal",
+                th_classic: "Classic Double", th_ribbon: "Modern Ribbon", th_minimal: "Minimal Box", th_crest: "Pro Crest Seal", th_royal: "Royal Gold",
+                pg_front: "📄 Front Page", pg_back: "📑 Back Page (Certificate/Index)", btn_both: "Front + Back (2-Page)", btn_rst: "Reset",
+                lbl_show_items: "Toggle Elements (Show / Hide):", i_dept: "Department", i_box: "Subject Box", i_wm: "Watermark", i_yr: "Academic Year",
+                lbl_back_type: "Back Page Type:", bk_cert: "Certificate + Viva & Sign", bk_index: "Practical Index Table", bk_ack: "Acknowledgement + End",
+                i_hod: "HOD + Sign", i_seal: "Seal Box", i_rubric: "Marks / Remarks",
+                lbl_bk_rows: "Practical Index Rows / Acknowledgement Note:", lbl_hod_name: "HOD / Principal Name:",
                 lbl_accent: "Pro Accent Color:", lbl_eval: "Include Examiner Marks & Signature Box", f_sans: "Modern Sans", f_serif: "Academic Serif", btn_rm_logo: "✕ Remove Logo", lbl_inst: "College / School Name:", lbl_dept: "Department / Standard:", lbl_type: "Document Type:",
                 lbl_sub: "Subject & Code:", lbl_sem: "Semester / Academic Year:", lbl_topic: "Topic / Assignment Title:", lbl_stu: "Student Name:",
                 lbl_roll: "Roll / Enrollment No.:", lbl_guide: "Submitted To (Guide):", lbl_date: "Date:", btn_logo: "🏫 Add College/School Logo",
@@ -269,12 +340,52 @@
 
         let currentLang = localStorage.getItem('formphoto_lang') || 'gu';
         let theme = 'classic';
+        let pageSide = 'front';
         let frontLevel = localStorage.getItem('formphoto_mode') === 'pro' ? 'pro' : 'simple';
         let coverAccent = '#1e3a8a';
         let logoImg = null;
         let renderTimer = null;
         const canvas = document.getElementById('afp-canvas');
         window.lastFrontPdfBytes = 0;
+
+        function setPageSide(side) {
+            pageSide = side === 'back' ? 'back' : 'front';
+            const fb = document.getElementById('afp-view-front');
+            const bb = document.getElementById('afp-view-back');
+            const bp = document.getElementById('afp-back-panel');
+            if (fb && bb) {
+                fb.className = pageSide === 'front' ? 'px-3 py-1 rounded-lg text-[11px] font-extrabold bg-blue-600 text-white shadow-sm cursor-pointer' : 'px-3 py-1 rounded-lg text-[11px] font-extrabold text-slate-600 cursor-pointer';
+                bb.className = pageSide === 'back' ? 'px-3 py-1 rounded-lg text-[11px] font-extrabold bg-indigo-700 text-white shadow-sm cursor-pointer' : 'px-3 py-1 rounded-lg text-[11px] font-extrabold text-slate-600 cursor-pointer';
+            }
+            if (bp) bp.classList.toggle('hidden', pageSide !== 'back');
+            renderActivePage();
+        }
+        window.setPageSide = setPageSide;
+
+        function renderActivePage() {
+            if (pageSide === 'back') drawBackPage(canvas, 1240, 1754);
+            else drawCover(canvas, 1240, 1754);
+        }
+
+        const AFP_PRESETS = {
+            gtu: { inst: 'Government Engineering College', dept: 'Department of Computer Engineering', univ: 'Gujarat Technological University (GTU)', type: 'ASSIGNMENT', sub: 'Data Structures (3130702)', sem: 'Semester - 3 (2026-27)' },
+            bsc: { inst: 'St. Xavier’s Science & BCA College', dept: 'Department of Computer Applications', univ: 'Gujarat University', type: 'PRACTICAL FILE', sub: 'Web Technology & DBMS (BCA-304)', sem: 'TY BCA • Sem 5 (2026-27)' },
+            school: { inst: 'Saraswati Vidyalaya Higher Secondary', dept: 'Class XII — Science Stream', univ: 'GSHSEB Board Project', type: 'PROJECT REPORT', sub: 'Physics Investigatory Project', sem: 'Academic Year 2026-27' }
+        };
+
+        function applyAfpPreset(k) {
+            const p = AFP_PRESETS[k];
+            if (!p) return;
+            document.getElementById('fp-inst').value = p.inst;
+            document.getElementById('fp-dept').value = p.dept;
+            document.getElementById('fp-univ').value = p.univ;
+            document.getElementById('fp-type').value = p.type;
+            document.getElementById('fp-sub').value = p.sub;
+            document.getElementById('fp-sem').value = p.sem;
+            saveCoverDraft();
+            renderActivePage();
+        }
+        window.applyAfpPreset = applyAfpPreset;
 
         function setFrontLevel(lvl) {
             frontLevel = lvl === 'pro' ? 'pro' : 'simple';
@@ -286,13 +397,13 @@
             }
             const proBar = document.getElementById('afp-pro-bar');
             if (proBar) proBar.classList.toggle('hidden', frontLevel !== 'pro');
-            if (frontLevel === 'pro' && theme !== 'crest') {
+            if (frontLevel === 'pro' && theme !== 'crest' && theme !== 'royal') {
                 const crestBtn = document.querySelectorAll('.th-btn')[3];
                 setTheme('crest', crestBtn);
-            } else if (frontLevel === 'simple' && theme === 'crest') {
+            } else if (frontLevel === 'simple' && (theme === 'crest' || theme === 'royal')) {
                 setTheme('classic', document.querySelectorAll('.th-btn')[0]);
             } else {
-                drawCover(canvas, 1240, 1754);
+                renderActivePage();
             }
         }
 
@@ -300,7 +411,7 @@
             coverAccent = col;
             document.querySelectorAll('.ca-btn').forEach(b => b.classList.remove('ring-2', 'ring-offset-1', 'ring-blue-600'));
             if (btn) btn.classList.add('ring-2', 'ring-offset-1', 'ring-blue-600');
-            drawCover(canvas, 1240, 1754);
+            renderActivePage();
         }
 
         function changeLanguage(lang) {
@@ -320,14 +431,14 @@
             theme = t;
             document.querySelectorAll('.th-btn').forEach(b => b.classList.remove('active'));
             if (btn) btn.classList.add('active');
-            drawCover(canvas, 1240, 1754);
+            renderActivePage();
         }
 
         function clearLogo() {
             logoImg = null;
             document.getElementById('logo-input').value = '';
             document.getElementById('clear-logo-btn').classList.add('hidden');
-            drawCover(canvas, 1240, 1754);
+            renderActivePage();
         }
 
         document.getElementById('logo-input').addEventListener('change', e => {
@@ -339,7 +450,7 @@
                 URL.revokeObjectURL(u);
                 logoImg = img;
                 document.getElementById('clear-logo-btn').classList.remove('hidden');
-                drawCover(canvas, 1240, 1754);
+                renderActivePage();
             };
             img.src = u;
         });
@@ -358,15 +469,7 @@
             return lines;
         }
 
-        function drawCover(targetCanvas, W, H) {
-            targetCanvas.width = W;
-            targetCanvas.height = H;
-            const ctx = targetCanvas.getContext('2d');
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, W, H);
-
-            // Border Themes
-            const m = Math.round(W * 0.055);
+        function drawPageFrame(ctx, W, H, m) {
             if (theme === 'classic') {
                 ctx.strokeStyle = coverAccent;
                 ctx.lineWidth = Math.max(4, Math.round(W * 0.006));
@@ -386,18 +489,51 @@
                 ctx.strokeRect(m, m, W - m * 2, H - m * 2);
                 ctx.lineWidth = 2;
                 ctx.strokeRect(m + 16, m + 16, W - (m + 16) * 2, H - (m + 16) * 2);
-                // Pro Corner L-brackets
                 const cs = 46;
                 ctx.fillStyle = coverAccent;
                 [[m - 3, m - 3], [W - m - cs + 3, m - 3], [m - 3, H - m - 10], [W - m - cs + 3, H - m - 10]].forEach(([bx, by]) => ctx.fillRect(bx, by, cs, 10));
+            } else if (theme === 'royal') {
+                ctx.fillStyle = coverAccent;
+                ctx.fillRect(0, 0, W, Math.round(H * 0.018));
+                ctx.fillRect(0, H - Math.round(H * 0.018), W, Math.round(H * 0.018));
+                ctx.fillStyle = '#d97706';
+                ctx.fillRect(m, Math.round(H * 0.022), W - m * 2, 4);
+                ctx.fillRect(m, H - Math.round(H * 0.025), W - m * 2, 4);
+                ctx.strokeStyle = '#b45309';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(m, m, W - m * 2, H - m * 2);
+                ctx.strokeStyle = coverAccent;
+                ctx.lineWidth = 2;
+                ctx.strokeRect(m + 12, m + 12, W - (m + 12) * 2, H - (m + 12) * 2);
             } else {
                 ctx.strokeStyle = '#0f172a';
                 ctx.lineWidth = 4;
                 ctx.strokeRect(m, m, W - m * 2, H - m * 2);
             }
+        }
+
+        function getAfpFont() {
+            return (document.getElementById('fp-font') && document.getElementById('fp-font').value === 'serif')
+                ? 'Georgia, "Noto Sans Gujarati", "Noto Sans Devanagari", serif'
+                : '"Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif';
+        }
+
+        function drawCover(targetCanvas, W, H) {
+            targetCanvas.width = W;
+            targetCanvas.height = H;
+            const ctx = targetCanvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, W, H);
+
+            const m = Math.round(W * 0.055);
+            drawPageFrame(ctx, W, H, m);
 
             const inst = document.getElementById('fp-inst').value || 'Institution Name';
-            const dept = document.getElementById('fp-dept').value || '';
+            const showDept = !document.getElementById('chk-afp-dept') || document.getElementById('chk-afp-dept').checked;
+            const showBox = !document.getElementById('chk-afp-box') || document.getElementById('chk-afp-box').checked;
+            const showWm = !document.getElementById('chk-afp-wm') || document.getElementById('chk-afp-wm').checked;
+            const showYr = !document.getElementById('chk-afp-yr') || document.getElementById('chk-afp-yr').checked;
+            const dept = showDept ? (document.getElementById('fp-dept').value || '') : '';
             const docType = document.getElementById('fp-type').value || 'ASSIGNMENT';
             const sub = document.getElementById('fp-sub').value || '';
             const sem = document.getElementById('fp-sem').value || '';
@@ -409,7 +545,20 @@
             const univ = (document.getElementById('fp-univ') && document.getElementById('fp-univ').value) || '';
             const batch = (document.getElementById('fp-batch') && document.getElementById('fp-batch').value) || '';
             const showEval = frontLevel === 'pro' && document.getElementById('fp-eval-box') && document.getElementById('fp-eval-box').checked;
-            const afpFont = (document.getElementById('fp-font') && document.getElementById('fp-font').value === 'serif') ? 'Georgia, "Noto Sans Gujarati", "Noto Sans Devanagari", serif' : '"Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif';
+            const afpFont = getAfpFont();
+
+            if (showWm) {
+                ctx.save();
+                ctx.globalAlpha = 0.04;
+                ctx.strokeStyle = coverAccent;
+                ctx.lineWidth = 14;
+                ctx.beginPath(); ctx.arc(W / 2, H * 0.54, W * 0.24, 0, Math.PI * 2); ctx.stroke();
+                ctx.font = `900 ${Math.round(W * 0.10)}px ${afpFont}`;
+                ctx.fillStyle = coverAccent;
+                ctx.textAlign = 'center';
+                ctx.fillText((inst.split(' ').map(w => w[0] || '').join('').slice(0, 3) || 'EDU').toUpperCase(), W / 2, H * 0.57);
+                ctx.restore();
+            }
 
             const maxTextW = W - m * 2 - 100;
             let y = m + 115;
@@ -480,31 +629,33 @@
             // Subject + Topic Box
             const boxX = m + 65;
             const boxW = W - (m + 65) * 2;
-            ctx.fillStyle = '#f8fafc';
-            ctx.strokeStyle = '#cbd5e1';
-            ctx.lineWidth = 2;
-            ctx.fillRect(boxX, y, boxW, Math.round(H * 0.21));
-            ctx.strokeRect(boxX, y, boxW, Math.round(H * 0.21));
+            if (showBox) {
+                ctx.fillStyle = '#f8fafc';
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 2;
+                ctx.fillRect(boxX, y, boxW, Math.round(H * 0.21));
+                ctx.strokeRect(boxX, y, boxW, Math.round(H * 0.21));
 
-            let ty = y + 60;
-            ctx.fillStyle = '#475569';
-            ctx.font = `700 ${Math.round(W * 0.020)}px ${afpFont}`;
-            ctx.fillText('SUBJECT & TOPIC', W / 2, ty);
-            ty += 48;
+                let ty = y + 60;
+                ctx.fillStyle = '#475569';
+                ctx.font = `700 ${Math.round(W * 0.020)}px ${afpFont}`;
+                ctx.fillText('SUBJECT & TOPIC', W / 2, ty);
+                ty += 48;
 
-            ctx.fillStyle = '#0f172a';
-            ctx.font = `800 ${Math.round(W * 0.029)}px ${afpFont}`;
-            wrapCenteredLines(ctx, sub, boxW - 50).slice(0, 2).forEach(l => {
-                ctx.fillText(l, W / 2, ty);
-                ty += 42;
-            });
+                ctx.fillStyle = '#0f172a';
+                ctx.font = `800 ${Math.round(W * 0.029)}px ${afpFont}`;
+                wrapCenteredLines(ctx, sub, boxW - 50).slice(0, 2).forEach(l => {
+                    ctx.fillText(l, W / 2, ty);
+                    ty += 42;
+                });
 
-            ctx.fillStyle = '#1e40af';
-            ctx.font = `700 ${Math.round(W * 0.023)}px ${afpFont}`;
-            wrapCenteredLines(ctx, topic, boxW - 50).slice(0, 3).forEach(l => {
-                ctx.fillText(l, W / 2, ty + 8);
-                ty += 36;
-            });
+                ctx.fillStyle = '#1e40af';
+                ctx.font = `700 ${Math.round(W * 0.023)}px ${afpFont}`;
+                wrapCenteredLines(ctx, topic, boxW - 50).slice(0, 3).forEach(l => {
+                    ctx.fillText(l, W / 2, ty + 8);
+                    ty += 36;
+                });
+            }
 
             // Bottom Submitted By / Submitted To Section
             const botY = showEval ? H - m - 390 : H - m - 320;
@@ -543,25 +694,182 @@
                 ctx.moveTo(leftX + exW * 0.67, exY); ctx.lineTo(leftX + exW * 0.67, exY + 92);
                 ctx.stroke();
                 ctx.fillStyle = '#475569';
-                ctx.font = `800 ${Math.round(W * 0.015)}px "Plus Jakarta Sans", sans-serif`;
+                ctx.font = `800 ${Math.round(W * 0.015)}px ${afpFont}`;
                 ctx.fillText('SUBMISSION DATE', leftX + 18, exY + 28);
                 ctx.fillText('GRADE / MARKS', leftX + exW * 0.34 + 18, exY + 28);
                 ctx.fillText('EXAMINER SIGNATURE', leftX + exW * 0.67 + 18, exY + 28);
                 ctx.fillStyle = '#0f172a';
-                ctx.font = `700 ${Math.round(W * 0.017)}px "Plus Jakarta Sans", sans-serif`;
+                ctx.font = `700 ${Math.round(W * 0.017)}px ${afpFont}`;
                 ctx.fillText(dateVal, leftX + 18, exY + 66);
             }
 
-            ctx.textAlign = 'center';
-            ctx.fillStyle = '#64748b';
-            ctx.font = `600 ${Math.round(W * 0.017)}px "Plus Jakarta Sans", sans-serif`;
-            ctx.fillText('Academic Year 2026-27', W / 2, H - m - 48);
+            if (showYr) {
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#64748b';
+                ctx.font = `600 ${Math.round(W * 0.017)}px ${afpFont}`;
+                ctx.fillText('Academic Year 2026-27', W / 2, H - m - 48);
+            }
         }
+
+        function drawBackPage(targetCanvas, W, H) {
+            targetCanvas.width = W;
+            targetCanvas.height = H;
+            const ctx = targetCanvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, W, H);
+            const m = Math.round(W * 0.055);
+            drawPageFrame(ctx, W, H, m);
+
+            const inst = document.getElementById('fp-inst').value || 'Institution Name';
+            const dept = document.getElementById('fp-dept').value || '';
+            const docType = document.getElementById('fp-type').value || 'ASSIGNMENT';
+            const sub = document.getElementById('fp-sub').value || '';
+            const sem = document.getElementById('fp-sem').value || '';
+            const stu = document.getElementById('fp-stu').value || '';
+            const roll = document.getElementById('fp-roll').value || '';
+            const guide = document.getElementById('fp-guide').value || '';
+            const hod = (document.getElementById('fp-hod') && document.getElementById('fp-hod').value) || 'Head of Department';
+            const dateVal = document.getElementById('fp-date').value || '';
+            const bkStyle = (document.getElementById('fp-back-style') && document.getElementById('fp-back-style').value) || 'cert';
+            const rawRows = ((document.getElementById('fp-back-rows') && document.getElementById('fp-back-rows').value) || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+            const showHod = !document.getElementById('chk-bk-hod') || document.getElementById('chk-bk-hod').checked;
+            const showSeal = !document.getElementById('chk-bk-seal') || document.getElementById('chk-bk-seal').checked;
+            const showRubric = !document.getElementById('chk-bk-rubric') || document.getElementById('chk-bk-rubric').checked;
+            const afpFont = getAfpFont();
+            const leftX = m + 65;
+            const boxW = W - leftX * 2;
+            let y = m + 95;
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#0f172a';
+            ctx.font = `800 ${Math.round(W * 0.030)}px ${afpFont}`;
+            wrapCenteredLines(ctx, inst.toUpperCase(), boxW).slice(0, 2).forEach(l => { ctx.fillText(l, W / 2, y); y += 44; });
+            ctx.fillStyle = coverAccent;
+            ctx.font = `700 ${Math.round(W * 0.020)}px ${afpFont}`;
+            if (dept.trim()) { ctx.fillText(dept, W / 2, y); y += 42; }
+
+            const heading = bkStyle === 'index' ? 'PRACTICAL / TOPIC INDEX' : (bkStyle === 'ack' ? 'ACKNOWLEDGEMENT & SUBMISSION' : 'CERTIFICATE OF COMPLETION');
+            const pillW = Math.round(W * 0.58), pillH = 68;
+            ctx.fillStyle = coverAccent;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect((W - pillW) / 2, y, pillW, pillH, 14);
+            else ctx.rect((W - pillW) / 2, y, pillW, pillH);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `800 ${Math.round(W * 0.026)}px ${afpFont}`;
+            ctx.fillText(heading, W / 2, y + 43);
+            y += pillH + 62;
+
+            ctx.textAlign = 'left';
+            if (bkStyle === 'cert') {
+                ctx.fillStyle = '#1e293b';
+                ctx.font = `600 ${Math.round(W * 0.022)}px ${afpFont}`;
+                const certText = `This is to certify that ${stu} (Roll / Enrollment No.: ${roll}) studying in ${sem} has satisfactorily completed the ${docType.toLowerCase()} work for the subject "${sub}" during the Academic Year 2026-27 as prescribed by the institution.`;
+                wrapCenteredLines(ctx, certText, boxW).forEach(l => { ctx.fillText(l, leftX, y); y += 40; });
+                y += 30;
+            } else if (bkStyle === 'ack') {
+                ctx.fillStyle = '#1e293b';
+                ctx.font = `600 ${Math.round(W * 0.022)}px ${afpFont}`;
+                const ackText = `I take this opportunity to express sincere gratitude to my subject faculty ${guide} and Head of Department ${hod} for their continuous guidance, valuable feedback, and encouragement throughout the preparation of this ${docType.toLowerCase()} for ${sub}. Submitted sincerely by ${stu} (${roll}).`;
+                wrapCenteredLines(ctx, ackText, boxW).forEach(l => { ctx.fillText(l, leftX, y); y += 40; });
+                y += 34;
+            }
+
+            if ((bkStyle === 'index' || showRubric) && rawRows.length) {
+                const rowH = 54;
+                ctx.fillStyle = '#f1f5f9';
+                ctx.strokeStyle = coverAccent;
+                ctx.lineWidth = 2;
+                ctx.fillRect(leftX, y, boxW, rowH);
+                ctx.strokeRect(leftX, y, boxW, rowH);
+                ctx.fillStyle = coverAccent;
+                ctx.font = `800 ${Math.round(W * 0.017)}px ${afpFont}`;
+                ctx.fillText('SR.', leftX + 18, y + 34);
+                ctx.fillText('TOPIC / EXPERIMENT / REMARKS', leftX + 90, y + 34);
+                ctx.fillText(bkStyle === 'index' ? 'DATE / SIGN' : 'MARKS', leftX + boxW - 155, y + 34);
+                y += rowH;
+
+                rawRows.slice(0, 8).forEach((line, idx) => {
+                    ctx.strokeStyle = '#cbd5e1';
+                    ctx.strokeRect(leftX, y, boxW, rowH);
+                    ctx.beginPath(); ctx.moveTo(leftX + 75, y); ctx.lineTo(leftX + 75, y + rowH);
+                    ctx.moveTo(leftX + boxW - 170, y); ctx.lineTo(leftX + boxW - 170, y + rowH); ctx.stroke();
+                    ctx.fillStyle = '#0f172a';
+                    ctx.font = `700 ${Math.round(W * 0.018)}px ${afpFont}`;
+                    ctx.fillText(String(idx + 1).padStart(2, '0'), leftX + 20, y + 34);
+                    ctx.font = `600 ${Math.round(W * 0.018)}px ${afpFont}`;
+                    ctx.fillText(line.replace(/^\d+[\.\)]\s*/, ''), leftX + 90, y + 34, boxW - 275);
+                    y += rowH;
+                });
+                y += 45;
+            }
+
+            if (showRubric && bkStyle !== 'index') {
+                const rubY = Math.min(y + 10, H - m - 360);
+                ctx.strokeStyle = coverAccent; ctx.lineWidth = 2;
+                ctx.strokeRect(leftX, rubY, boxW, 110);
+                ctx.beginPath();
+                ctx.moveTo(leftX + boxW * 0.34, rubY); ctx.lineTo(leftX + boxW * 0.34, rubY + 110);
+                ctx.moveTo(leftX + boxW * 0.67, rubY); ctx.lineTo(leftX + boxW * 0.67, rubY + 110);
+                ctx.stroke();
+                ctx.fillStyle = '#475569'; ctx.font = `800 ${Math.round(W * 0.015)}px ${afpFont}`;
+                ctx.fillText('VIVA / PRESENTATION MARKS', leftX + 16, rubY + 32);
+                ctx.fillText('TEACHER REMARKS', leftX + boxW * 0.34 + 16, rubY + 32);
+                ctx.fillText('SUBMISSION DATE', leftX + boxW * 0.67 + 16, rubY + 32);
+                ctx.fillStyle = '#0f172a'; ctx.font = `700 ${Math.round(W * 0.018)}px ${afpFont}`;
+                ctx.fillText(dateVal, leftX + boxW * 0.67 + 16, rubY + 78);
+            }
+
+            if (showSeal) {
+                ctx.strokeStyle = '#94a3b8';
+                ctx.setLineDash([8, 6]);
+                ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.arc(W / 2, H - m - 205, 62, 0, Math.PI * 2); ctx.stroke();
+                ctx.setLineDash([]);
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = `700 ${Math.round(W * 0.014)}px ${afpFont}`;
+                ctx.fillText('INSTITUTE', W / 2, H - m - 210);
+                ctx.fillText('SEAL', W / 2, H - m - 190);
+            }
+
+            if (showHod) {
+                const sigY = H - m - 105;
+                ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(leftX, sigY); ctx.lineTo(leftX + 250, sigY);
+                ctx.moveTo(W - leftX - 250, sigY); ctx.lineTo(W - leftX, sigY);
+                ctx.stroke();
+                ctx.fillStyle = '#0f172a'; ctx.font = `800 ${Math.round(W * 0.018)}px ${afpFont}`;
+                ctx.textAlign = 'left'; ctx.fillText(guide, leftX, sigY + 30, 260);
+                ctx.fillStyle = '#64748b'; ctx.font = `600 ${Math.round(W * 0.015)}px ${afpFont}`;
+                ctx.fillText('Internal Guide Signature', leftX, sigY + 56);
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#0f172a'; ctx.font = `800 ${Math.round(W * 0.018)}px ${afpFont}`;
+                ctx.fillText(hod, W - leftX, sigY + 30, 300);
+                ctx.fillStyle = '#64748b'; ctx.font = `600 ${Math.round(W * 0.015)}px ${afpFont}`;
+                ctx.fillText('Head of Dept. / Examiner', W - leftX, sigY + 56);
+            }
+        }
+
+        const AFP_DRAFT_KEY = 'formphoto_afp_draft_v1';
+        const AFP_DRAFT_IDS = ['fp-inst', 'fp-dept', 'fp-type', 'fp-sub', 'fp-sem', 'fp-topic', 'fp-stu', 'fp-roll', 'fp-guide', 'fp-univ', 'fp-batch', 'fp-hod', 'fp-back-style', 'fp-back-rows', 'fp-font'];
+        function saveCoverDraft() {
+            const d = {};
+            AFP_DRAFT_IDS.forEach(id => { const el = document.getElementById(id); if (el) d[id] = el.value; });
+            ['chk-afp-dept', 'chk-afp-box', 'chk-afp-wm', 'chk-afp-yr', 'chk-bk-hod', 'chk-bk-seal', 'chk-bk-rubric', 'fp-eval-box'].forEach(id => {
+                const c = document.getElementById(id); if (c) d[id] = c.checked;
+            });
+            localStorage.setItem(AFP_DRAFT_KEY, JSON.stringify(d));
+        }
+        function resetCoverDraft() { localStorage.removeItem(AFP_DRAFT_KEY); window.location.reload(); }
+        window.resetCoverDraft = resetCoverDraft;
 
         document.querySelectorAll('.fp-field, .fp-field-chk').forEach(el => {
             el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => {
+                saveCoverDraft();
                 clearTimeout(renderTimer);
-                renderTimer = setTimeout(() => drawCover(canvas, 1240, 1754), 110);
+                renderTimer = setTimeout(renderActivePage, 100);
             });
         });
 
@@ -571,13 +879,34 @@
 
         async function downloadFrontPage(type) {
             const hi = document.createElement('canvas');
-            drawCover(hi, 1240, 1754);
+            if (type === 'both' && window.FormPhotoUtils) {
+                const c2 = document.createElement('canvas');
+                drawCover(hi, 1240, 1754);
+                drawBackPage(c2, 1240, 1754);
+                const [b1, b2] = await Promise.all([
+                    new Promise(r => hi.toBlob(r, 'image/jpeg', 0.93)),
+                    new Promise(r => c2.toBlob(r, 'image/jpeg', 0.93))
+                ]);
+                const [r1, r2] = await Promise.all([b1.arrayBuffer(), b2.arrayBuffer()]);
+                const outBlob = FormPhotoUtils.assemblePdfFromJpegs([
+                    { jpeg: new Uint8Array(r1), w: hi.width, h: hi.height },
+                    { jpeg: new Uint8Array(r2), w: c2.width, h: c2.height }
+                ], { pageW: 595.28, pageH: 841.89 });
+                window.lastFrontPdfBytes = outBlob.size;
+                const u = URL.createObjectURL(outBlob);
+                const a = document.createElement('a'); a.href = u; a.download = 'assignment-front-back.pdf';
+                document.body.appendChild(a); a.click(); document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(u), 2000);
+                return outBlob;
+            }
+            if (pageSide === 'back') drawBackPage(hi, 1240, 1754);
+            else drawCover(hi, 1240, 1754);
             const blob = await new Promise(r => hi.toBlob(r, 'image/jpeg', 0.93));
-            let outBlob = blob, filename = 'assignment-front-page.jpg';
+            let outBlob = blob, filename = pageSide === 'back' ? 'assignment-back-page.jpg' : 'assignment-front-page.jpg';
             if (type === 'pdf' && window.FormPhotoUtils) {
                 const raw = new Uint8Array(await blob.arrayBuffer());
                 outBlob = FormPhotoUtils.assemblePdfFromJpegs([{ jpeg: raw, w: hi.width, h: hi.height }], { pageW: 595.28, pageH: 841.89 });
-                filename = 'assignment-front-page.pdf';
+                filename = pageSide === 'back' ? 'assignment-back-page.pdf' : 'assignment-front-page.pdf';
                 window.lastFrontPdfBytes = outBlob.size;
             }
             const u = URL.createObjectURL(outBlob);
@@ -593,6 +922,15 @@
         window.downloadFrontPage = downloadFrontPage;
 
         window.addEventListener('DOMContentLoaded', () => {
+            try {
+                const saved = JSON.parse(localStorage.getItem(AFP_DRAFT_KEY) || 'null');
+                if (saved) {
+                    AFP_DRAFT_IDS.forEach(id => { const el = document.getElementById(id); if (el && saved[id] !== undefined) el.value = saved[id]; });
+                    ['chk-afp-dept', 'chk-afp-box', 'chk-afp-wm', 'chk-afp-yr', 'chk-bk-hod', 'chk-bk-seal', 'chk-bk-rubric', 'fp-eval-box'].forEach(id => {
+                        const c = document.getElementById(id); if (c && typeof saved[id] === 'boolean') c.checked = saved[id];
+                    });
+                }
+            } catch (e) {}
             const d = new Date();
             document.getElementById('fp-date').value = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
             changeLanguage(currentLang);

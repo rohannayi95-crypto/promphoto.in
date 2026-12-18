@@ -112,7 +112,36 @@
                                     <option value="sans" data-i18n="f_sans">મોડર્ન સેન્સ ફોન્ટ</option>
                                     <option value="serif" data-i18n="f_serif">એક્ઝિક્યુટિવ સેરિફ ફોન્ટ</option>
                                 </select>
+                                <select id="r-photo-shape" onchange="drawResume(canvas, 1240, 1754); saveResumeDraft();" class="p-1.5 border border-slate-300 rounded-lg bg-white text-[11px] font-bold text-slate-800 cursor-pointer">
+                                    <option value="rounded" data-i18n="sh_round">ફોટો: Rounded</option>
+                                    <option value="circle" data-i18n="sh_circle">ફોટો: Circle</option>
+                                    <option value="square" data-i18n="sh_square">ફોટો: Square</option>
+                                </select>
                                 <button type="button" onclick="resetResumeDraft()" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-rose-100 hover:text-rose-700 text-[11px] font-bold text-slate-700 cursor-pointer" data-i18n="btn_rst_draft">મૂળ નમૂનો રીસેટ</button>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-200/70">
+                                <span class="text-[10px] font-extrabold text-slate-500 uppercase" data-i18n="lbl_presets">ક્વિક નમૂના:</span>
+                                <button type="button" onclick="applyCareerPreset('tech')" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:bg-indigo-50 text-[10px] font-bold text-slate-700 cursor-pointer">IT / B.Tech</button>
+                                <button type="button" onclick="applyCareerPreset('mba')" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:bg-indigo-50 text-[10px] font-bold text-slate-700 cursor-pointer">B.Com / MBA</button>
+                                <button type="button" onclick="applyCareerPreset('govt')" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:bg-indigo-50 text-[10px] font-bold text-slate-700 cursor-pointer">Govt / Bank</button>
+                                <button type="button" onclick="applyCareerPreset('med')" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:bg-indigo-50 text-[10px] font-bold text-slate-700 cursor-pointer">Medical / Nursing</button>
+                            </div>
+                        </div>
+
+                        <!-- Optional Section Toggles (Add / Remove Any Block) -->
+                        <div class="bg-indigo-50/50 border border-indigo-100 rounded-xl p-2.5 space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-extrabold text-indigo-900" data-i18n="lbl_toggles">વિભાગ ચાલુ/બંધ કરો (Add / Skip Sections):</span>
+                                <span id="ats-score-pill" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">ATS Score: 95%</span>
+                            </div>
+                            <div class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-bold text-slate-700">
+                                <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-sec-obj" checked class="r-sec-chk accent-indigo-600"><span data-i18n="t_obj">Objective</span></label>
+                                <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-sec-edu" checked class="r-sec-chk accent-indigo-600"><span data-i18n="t_edu">Education</span></label>
+                                <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-sec-skills" checked class="r-sec-chk accent-indigo-600"><span data-i18n="t_skills">Skills</span></label>
+                                <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-sec-proj" checked class="r-sec-chk accent-indigo-600"><span data-i18n="t_proj">Projects</span></label>
+                                <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-sec-langs" checked class="r-sec-chk accent-indigo-600"><span data-i18n="t_langs">Languages</span></label>
+                                <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-sec-certs" checked class="r-sec-chk accent-indigo-600"><span data-i18n="t_certs">Awards</span></label>
+                                <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-sec-custom" class="r-sec-chk accent-indigo-600"><span data-i18n="t_custom">+ Custom</span></label>
                             </div>
                         </div>
 
@@ -137,35 +166,40 @@
                                 <label class="block font-bold text-slate-600 mb-1" data-i18n="lbl_city">શહેર / સરનામું (City / Address):</label>
                                 <input type="text" id="r-city" value="Ahmedabad, Gujarat, India" class="r-in w-full p-2 border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-900">
                             </div>
-                            <div class="sm:col-span-2">
+                            <div id="wrap-sec-obj" class="sm:col-span-2">
                                 <label class="block font-bold text-slate-600 mb-1" data-i18n="lbl_obj">Career Objective:</label>
                                 <textarea id="r-obj" rows="2" class="r-in w-full p-2 border border-slate-300 rounded-xl bg-slate-50 font-semibold text-slate-800">Motivated student seeking an entry-level internship or job opportunity to apply technical skills, learn quickly, and contribute to team projects.</textarea>
                             </div>
-                            <div class="sm:col-span-2">
+                            <div id="wrap-sec-edu" class="sm:col-span-2">
                                 <label class="block font-bold text-slate-600 mb-1" data-i18n="lbl_edu">અભ્યાસ (Education — 1 line per entry):</label>
                                 <textarea id="r-edu" rows="3" class="r-in w-full p-2 border border-slate-300 rounded-xl bg-slate-50 font-semibold text-slate-800">B.E. Computer Engineering (GTU) — 8.4 CGPA (2024–2027)
 Class 12 (GSHSEB Science) — 84.5% (2023)
 Class 10 (GSHSEB) — 88.2% (2021)</textarea>
                             </div>
-                            <div class="sm:col-span-2">
+                            <div id="wrap-sec-skills" class="sm:col-span-2">
                                 <label class="block font-bold text-slate-600 mb-1" data-i18n="lbl_skills">સ્કિલ્સ (Skills):</label>
                                 <input type="text" id="r-skills" value="HTML, CSS, JavaScript, Python, SQL, MS Office, Teamwork" class="r-in w-full p-2 border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-900">
                             </div>
-                            <div class="sm:col-span-2">
+                            <div id="wrap-sec-proj" class="sm:col-span-2">
                                 <label class="block font-bold text-slate-600 mb-1" data-i18n="lbl_proj">પ્રોજેક્ટ્સ / અનુભવ (Projects / Activities):</label>
                                 <textarea id="r-proj" rows="3" class="r-in w-full p-2 border border-slate-300 rounded-xl bg-slate-50 font-semibold text-slate-800">• Student Utility Web Portal — Built client-side PDF & Photo resizer tools.
 • College Tech Fest Volunteer — Coordinated 150+ student registrations.</textarea>
                             </div>
-                            <div class="sm:col-span-2">
+                            <div id="wrap-sec-langs" class="sm:col-span-2">
                                 <label class="block font-bold text-slate-600 mb-1" data-i18n="lbl_langs">ભાષાઓ (Languages Known):</label>
                                 <input type="text" id="r-langs" value="Gujarati, Hindi, English" class="r-in w-full p-2 border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-900">
+                            </div>
+                            <div id="wrap-sec-custom" class="hidden sm:col-span-2 space-y-1.5 bg-amber-50/50 border border-amber-200 rounded-xl p-2.5">
+                                <label class="block font-bold text-amber-900" data-i18n="lbl_custom_sec">કસ્ટમ વિભાગ (મનપસંદ હેડિંગ અને વિગત):</label>
+                                <input type="text" id="r-custom-title" value="INTERNSHIP / HOBBIES" class="r-in w-full p-2 border border-amber-200 rounded-lg bg-white font-extrabold text-slate-900">
+                                <textarea id="r-custom-body" rows="2" class="r-in w-full p-2 border border-amber-200 rounded-lg bg-white font-semibold text-slate-800">• Summer Web Dev Intern — Built responsive UI forms and reports.</textarea>
                             </div>
                             <div id="res-pro-fields" class="hidden sm:col-span-2 grid grid-cols-1 gap-2.5 pt-2 border-t border-slate-200">
                                 <div>
                                     <label class="block font-bold text-indigo-800 mb-1" data-i18n="lbl_links">LinkedIn / GitHub / પોર્ટફોલિયો લિંક:</label>
                                     <input type="text" id="r-links" value="linkedin.com/in/aaravpatel  •  github.com/aarav-dev" class="r-in w-full p-2 border border-indigo-200 rounded-xl bg-indigo-50/40 font-bold text-slate-900">
                                 </div>
-                                <div>
+                                <div id="wrap-sec-certs">
                                     <label class="block font-bold text-indigo-800 mb-1" data-i18n="lbl_certs">સર્ટિફિકેટ્સ અને સિદ્ધિઓ:</label>
                                     <textarea id="r-certs" rows="2" class="r-in w-full p-2 border border-indigo-200 rounded-xl bg-indigo-50/40 font-semibold text-slate-800">• Winner — Smart Gujarat Hackathon 2026
 • Google Cloud &amp; Python Problem Solving Certified</textarea>
@@ -200,7 +234,10 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
                     <div class="clay-box p-3 bg-slate-100 space-y-2">
                         <div class="flex justify-between items-center text-xs font-bold text-slate-700">
                             <span data-i18n="lbl_prev">લાઇવ A4 Resume પ્રિવ્યૂ:</span>
-                            <span class="text-indigo-700">A4 Ready</span>
+                            <div class="flex items-center gap-2">
+                                <span id="res-overflow-warn" class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded bg-amber-100 text-amber-800" data-i18n="warn_fit">⚠️ Text trimmed to fit 1 page</span>
+                                <span class="text-indigo-700">A4 Ready</span>
+                            </div>
                         </div>
                         <div class="bg-slate-200/80 rounded-xl p-2 flex justify-center">
                             <canvas id="res-canvas" class="w-full max-w-[430px] h-auto bg-white shadow-lg rounded"></canvas>
@@ -239,6 +276,9 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
                 lbl_obj: "કરિયર ઉદ્દેશ્ય (Objective):", lbl_edu: "અભ્યાસ (૧ લાઇનમાં ૧ વિગત):", lbl_skills: "સ્કિલ્સ (અલ્પવિરામથી લખો):", lbl_proj: "પ્રોજેક્ટ્સ / અનુભવ:", lbl_langs: "જાણતી ભાષાઓ:", lbl_mode_res: "મોડ:",
                 m_simple: "સાદું", m_pro: "પ્રો એક્ઝિક્યુટિવ", tpl_modern: "મોડર્ન હેડર", tpl_classic: "સાદું ATS", tpl_exec: "એક્ઝિક્યુટિવ 2-કોલમ", tpl_swiss: "સ્વિસ પ્રો",
                 lbl_accent: "પ્રો થીમ કલર:", f_sans: "મોડર્ન સેન્સ ફોન્ટ", f_serif: "એક્ઝિક્યુટિવ સેરિફ ફોન્ટ", btn_rst_draft: "મૂળ નમૂનો રીસેટ",
+                sh_round: "ફોટો: ગોળ ખૂણા", sh_circle: "ફોટો: વર્તુળ (Circle)", sh_square: "ફોટો: ચોરસ", lbl_presets: "ક્વિક નમૂના:",
+                lbl_toggles: "વિભાગ ચાલુ/બંધ કરો (Add / Skip):", t_obj: "Objective", t_edu: "Education", t_skills: "Skills", t_proj: "Projects", t_langs: "Languages", t_certs: "Awards", t_custom: "+ Custom",
+                lbl_custom_sec: "કસ્ટમ વિભાગ (મનપસંદ હેડિંગ અને વિગત):", warn_fit: "⚠️ લખાણ ૧ પેજમાં ફિટ થયું છે",
                 lbl_links: "LinkedIn / GitHub / પોર્ટફોલિયો:", lbl_certs: "સર્ટિફિકેટ્સ અને સિદ્ધિઓ:", lbl_sig_chk: "નીચે ડિક્લેરેશન + સહી લાઇન ઉમેરો", btn_rm_photo: "✕ ફોટો હટાવો",
                 btn_photo: "📷 પાસપોર્ટ ફોટો ઉમેરો (Optional)", btn_pdf: "A4 Resume PDF ડાઉનલોડ કરો", btn_jpg: "HD JPG ડાઉનલોડ કરો", lbl_prev: "લાઇવ A4 પ્રિવ્યૂ:",
                 foot_about: "અમારા વિશે", foot_guides: "પરીક્ષા ગાઇડ્સ", foot_privacy: "પ્રાઇવસી પોલિસી", foot_terms: "નિયમો અને શરતો", foot_contact: "સંપર્ક કરો", foot_safe: "🔒 ૧૦૦% સેફ & પ્રાઇવેટ",
@@ -251,6 +291,9 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
                 lbl_obj: "करियर उद्देश्य (Objective):", lbl_edu: "शिक्षा (1 लाइन में 1 एंट्री):", lbl_skills: "कौशल (कॉमा से अलग लिखें):", lbl_proj: "प्रोजेक्ट्स / अनुभव:", lbl_langs: "भाषाएँ:", lbl_mode_res: "मोड:",
                 m_simple: "सादा", m_pro: "प्रो एग्जीक्यूटिव", tpl_modern: "मॉडर्न हेडर", tpl_classic: "सादा ATS", tpl_exec: "एग्जीक्यूटिव 2-कॉलम", tpl_swiss: "स्विस प्रो",
                 lbl_accent: "प्रो थीम कलर:", f_sans: "मॉडर्न सैंस फ़ॉन्ट", f_serif: "एग्जीक्यूटिव सेरिफ़ फ़ॉन्ट", btn_rst_draft: "डिफ़ॉल्ट रीसेट करें",
+                sh_round: "फोटो: गोल कोने", sh_circle: "फोटो: गोल (Circle)", sh_square: "फोटो: चौकोर", lbl_presets: "क्विक टेम्पलेट:",
+                lbl_toggles: "सेक्शन चुनें (Add / Skip):", t_obj: "Objective", t_edu: "Education", t_skills: "Skills", t_proj: "Projects", t_langs: "Languages", t_certs: "Awards", t_custom: "+ Custom",
+                lbl_custom_sec: "कस्टम सेक्शन (अपना शीर्षक और विवरण):", warn_fit: "⚠️ टेक्स्ट 1 पेज में फिट किया गया",
                 lbl_links: "LinkedIn / GitHub / पोर्टफोलियो:", lbl_certs: "सर्टिफिकेट्स व उपलब्धियाँ:", lbl_sig_chk: "नीचे डिक्लेरेशन + हस्ताक्षर लाइन जोड़ें", btn_rm_photo: "✕ फ़ोटो हटाएँ",
                 btn_photo: "📷 पासपोर्ट फोटो जोड़ें (Optional)", btn_pdf: "A4 Resume PDF डाउनलोड करें", btn_jpg: "HD JPG डाउनलोड करें", lbl_prev: "लाइव A4 प्रीव्यू:",
                 foot_about: "हमारे बारे में", foot_guides: "परीक्षा गाइड", foot_privacy: "प्राइवेसी पॉलिसी", foot_terms: "नियम और शर्तें", foot_contact: "संपर्क करें", foot_safe: "🔒 100% सुरक्षित और प्राइवेट",
@@ -263,6 +306,9 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
                 lbl_obj: "Career Objective:", lbl_edu: "Education (1 line per entry):", lbl_skills: "Skills (comma separated):", lbl_proj: "Projects / Activities:", lbl_langs: "Languages Known:", lbl_mode_res: "Mode:",
                 m_simple: "Simple", m_pro: "Pro Executive", tpl_modern: "Modern Header", tpl_classic: "Simple ATS", tpl_exec: "Executive 2-Col", tpl_swiss: "Swiss Pro",
                 lbl_accent: "Pro Accent Color:", f_sans: "Modern Sans Font", f_serif: "Executive Serif Font", btn_rst_draft: "Reset Sample",
+                sh_round: "Photo: Rounded", sh_circle: "Photo: Circle", sh_square: "Photo: Square", lbl_presets: "Quick Presets:",
+                lbl_toggles: "Toggle Sections (Show / Hide):", t_obj: "Objective", t_edu: "Education", t_skills: "Skills", t_proj: "Projects", t_langs: "Languages", t_certs: "Awards", t_custom: "+ Custom",
+                lbl_custom_sec: "Custom Section (Custom Title & Details):", warn_fit: "⚠️ Some long text clipped at bottom",
                 lbl_links: "LinkedIn / GitHub / Portfolio:", lbl_certs: "Certifications & Achievements:", lbl_sig_chk: "Include Declaration + Date & Signature Line", btn_rm_photo: "✕ Remove Photo",
                 btn_photo: "📷 Add Passport Photo (Optional)", btn_pdf: "Download A4 Resume PDF", btn_jpg: "Download HD JPG", lbl_prev: "Live A4 Preview:",
                 foot_about: "About Us", foot_guides: "Exam Guides", foot_privacy: "Privacy Policy", foot_terms: "Terms of Service", foot_contact: "Contact Us", foot_safe: "🔒 100% Secure & Private",
@@ -368,26 +414,105 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
             return out;
         }
 
+        function drawPortraitPhoto(ctx, img, px, py, pw, ph, brdCol, shape) {
+            ctx.save();
+            ctx.beginPath();
+            if (shape === 'circle') {
+                const rad = Math.min(pw, ph) / 2;
+                ctx.arc(px + pw / 2, py + ph / 2, rad, 0, Math.PI * 2);
+            } else if (shape === 'rounded') {
+                if (ctx.roundRect) ctx.roundRect(px, py, pw, ph, 18);
+                else ctx.rect(px, py, pw, ph);
+            } else {
+                ctx.rect(px, py, pw, ph);
+            }
+            ctx.strokeStyle = brdCol;
+            ctx.lineWidth = 4;
+            ctx.stroke();
+            ctx.clip();
+            const aspect = pw / ph, srcAsp = img.naturalWidth / img.naturalHeight;
+            let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+            if (srcAsp > aspect) { sw = sh * aspect; sx = (img.naturalWidth - sw) / 2; }
+            else { sh = sw / aspect; sy = (img.naturalHeight - sh) / 2; }
+            ctx.drawImage(img, sx, sy, sw, sh, px, py, pw, ph);
+            ctx.restore();
+        }
+
+        function syncSectionWraps() {
+            ['obj', 'edu', 'skills', 'proj', 'langs', 'certs', 'custom'].forEach(k => {
+                const chk = document.getElementById('chk-sec-' + k);
+                const wrap = document.getElementById('wrap-sec-' + k);
+                if (chk && wrap) wrap.classList.toggle('hidden', !chk.checked);
+            });
+        }
+
+        function updateAtsScore() {
+            let pts = 0;
+            const val = id => (document.getElementById(id) && document.getElementById(id).value || '').trim();
+            const on = id => !document.getElementById(id) || document.getElementById(id).checked;
+            if (val('r-name').length >= 3) pts += 12;
+            if (val('r-role').length >= 5) pts += 10;
+            if (val('r-phone').length >= 8 && val('r-email').includes('@')) pts += 14;
+            if (on('chk-sec-obj') && val('r-obj').length >= 45) pts += 14;
+            if (on('chk-sec-edu') && val('r-edu').length >= 15) pts += 16;
+            if (on('chk-sec-skills') && val('r-skills').split(',').filter(s => s.trim()).length >= 4) pts += 14;
+            if (on('chk-sec-proj') && val('r-proj').length >= 25) pts += 12;
+            if ((on('chk-sec-langs') && val('r-langs')) || (resumeLevel === 'pro' && val('r-links'))) pts += 8;
+            const pill = document.getElementById('ats-score-pill');
+            if (pill) {
+                pill.textContent = `ATS Score: ${pts}%`;
+                pill.className = pts >= 80 ? 'text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800' : 'text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
+            }
+        }
+
+        const CAREER_PRESETS = {
+            tech: { role: 'B.Tech / BCA Student | Full-Stack Developer', obj: 'Motivated engineering student seeking a software internship to apply JavaScript, Python, and SQL skills on real production projects.', edu: 'B.E. Computer Engineering (GTU) — 8.4 CGPA (2024–2027)\nClass 12 (Science) — 84.5% (2023)', skills: 'HTML, CSS, JavaScript, React, Python, SQL, Git, VS Code', proj: '• Student Portal Web App — Built browser PDF & image utilities used by 1,000+ peers.\n• Smart Attendance Tracker — Automated QR attendance summary.', certs: '• Smart Gujarat Hackathon Winner 2026\n• Python & Cloud Fundamentals Certified' },
+            mba: { role: 'B.Com / MBA Candidate | Finance & Accounts', obj: 'Detail-oriented commerce graduate seeking an entry-level finance, audit, or operations analyst role to deliver accurate reporting.', edu: 'MBA Finance & Marketing (2025–2027)\nB.Com Honors — 78.6% (2024)', skills: 'Tally Prime, GST Filing, MS Excel, Financial Modeling, Power BI, Communication', proj: '• Summer Audit Internship — Reconciled monthly GST & vendor ledgers.\n• College Finance Club Treasurer — Managed annual budget of Rs. 2.5L.', certs: '• NISM Equity Derivatives Certified\n• Advanced Excel & GST Practitioner' },
+            govt: { role: 'Govt Exam Candidate | Graduate Trainee', obj: 'Disciplined graduate with strong analytical aptitude, bilingual typing proficiency, and documentation skills preparing for state and banking services.', edu: 'B.A. / B.Sc. Graduate — First Class (2024)\nCCC Computer Certificate — NIELIT Grade A', skills: 'Gujarati/English Typing, MS Office, Data Entry, Reasoning, Quantitative Aptitude, Drafting', proj: '• District Digital Literacy Volunteer — Assisted 200+ citizens with online form verification.\n• NSS Campus Camp Leader — Organized community awareness drives.', certs: '• CCC Plus Computer Proficiency Certificate\n• State NSS Merit Award' },
+            med: { role: 'B.Sc Nursing / Pharmacy Fresher | Clinical Care', obj: 'Compassionate healthcare graduate trained in patient vitals monitoring, clinical documentation, and sterile hospital protocols.', edu: 'B.Sc Nursing / B.Pharm — 79.4% (2025)\nClass 12 (Biology) — 86% (2021)', skills: 'Patient Vitals, Clinical Charting, First Aid, Infection Control, Pharmacology, Empathy', proj: '• 6-Month Civil Hospital Clinical Rotation — Assisted ICU, Emergency & OPD wards.\n• Rural Health Checkup Camp Coordinator.', certs: '• Basic Life Support (BLS) Certified\n• Registered State Nursing Council Member' }
+        };
+
+        function applyCareerPreset(key) {
+            const p = CAREER_PRESETS[key];
+            if (!p) return;
+            document.getElementById('r-role').value = p.role;
+            document.getElementById('r-obj').value = p.obj;
+            document.getElementById('r-edu').value = p.edu;
+            document.getElementById('r-skills').value = p.skills;
+            document.getElementById('r-proj').value = p.proj;
+            if (document.getElementById('r-certs')) document.getElementById('r-certs').value = p.certs;
+            saveResumeDraft();
+            drawResume(canvas, 1240, 1754);
+        }
+        window.applyCareerPreset = applyCareerPreset;
+
         function drawResume(targetCanvas, W, H) {
             targetCanvas.width = W;
             targetCanvas.height = H;
             const ctx = targetCanvas.getContext('2d');
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, W, H);
+            syncSectionWraps();
+            updateAtsScore();
+            let textOverflowed = false;
 
             const name = document.getElementById('r-name').value || 'STUDENT NAME';
             const role = document.getElementById('r-role').value || '';
             const phone = document.getElementById('r-phone').value || '';
             const email = document.getElementById('r-email').value || '';
             const city = document.getElementById('r-city').value || '';
-            const obj = document.getElementById('r-obj').value || '';
-            const edu = document.getElementById('r-edu').value || '';
-            const skills = document.getElementById('r-skills').value || '';
-            const proj = document.getElementById('r-proj').value || '';
-            const langs = document.getElementById('r-langs').value || '';
+            const isOn = k => !document.getElementById('chk-sec-' + k) || document.getElementById('chk-sec-' + k).checked;
+            const obj = isOn('obj') ? (document.getElementById('r-obj').value || '') : '';
+            const edu = isOn('edu') ? (document.getElementById('r-edu').value || '') : '';
+            const skills = isOn('skills') ? (document.getElementById('r-skills').value || '') : '';
+            const proj = isOn('proj') ? (document.getElementById('r-proj').value || '') : '';
+            const langs = isOn('langs') ? (document.getElementById('r-langs').value || '') : '';
             const links = (document.getElementById('r-links') && document.getElementById('r-links').value) || '';
-            const certs = (document.getElementById('r-certs') && document.getElementById('r-certs').value) || '';
+            const certs = (isOn('certs') && document.getElementById('r-certs')) ? (document.getElementById('r-certs').value || '') : '';
+            const customTitle = isOn('custom') && document.getElementById('r-custom-title') ? (document.getElementById('r-custom-title').value || 'ADDITIONAL').toUpperCase() : '';
+            const customBody = isOn('custom') && document.getElementById('r-custom-body') ? (document.getElementById('r-custom-body').value || '') : '';
             const showSig = !(document.getElementById('r-sig-line')) || document.getElementById('r-sig-line').checked;
+            const photoShape = (document.getElementById('r-photo-shape') && document.getElementById('r-photo-shape').value) || 'rounded';
             const fontPref = (document.getElementById('r-font') && document.getElementById('r-font').value === 'serif') ? 'Georgia, "Noto Sans Gujarati", "Noto Sans Devanagari", serif' : '"Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif';
 
             function drawSkillPills(cx, cy, maxW, list, bgCol, textCol, brdCol) {
@@ -437,14 +562,7 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
                 }
                 if (photoImg) {
                     const pw = 140, ph = 170;
-                    const px = W - pad - pw, py = 46;
-                    ctx.strokeStyle = resAccent; ctx.lineWidth = 3;
-                    ctx.strokeRect(px - 3, py - 3, pw + 6, ph + 6);
-                    const aspect = pw / ph, srcAsp = photoImg.naturalWidth / photoImg.naturalHeight;
-                    let sx = 0, sy = 0, sw = photoImg.naturalWidth, sh = photoImg.naturalHeight;
-                    if (srcAsp > aspect) { sw = sh * aspect; sx = (photoImg.naturalWidth - sw) / 2; }
-                    else { sh = sw / aspect; sy = (photoImg.naturalHeight - sh) / 2; }
-                    ctx.drawImage(photoImg, sx, sy, sw, sh, px, py, pw, ph);
+                    drawPortraitPhoto(ctx, photoImg, W - pad - pw, 46, pw, ph, resAccent, photoShape);
                 }
                 y = Math.max(y + 42, 245);
                 ctx.strokeStyle = resAccent; ctx.lineWidth = 3;
@@ -483,15 +601,19 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
                 drawSwissRow('SKILLS', skills, true);
                 drawSwissRow('EXPERIENCE', proj, false);
                 if (resumeLevel === 'pro' && certs.trim()) drawSwissRow('AWARDS', certs, false);
+                if (customBody.trim()) drawSwissRow(customTitle, customBody, false);
                 drawSwissRow('LANGUAGES', langs, false);
 
                 if (showSig) {
+                    ctx.textAlign = 'left';
                     ctx.fillStyle = '#64748b'; ctx.font = `600 16px ${fontPref}`;
                     ctx.fillText('Declaration: I hereby affirm all details above are true.', pad, H - 55);
                     ctx.fillStyle = '#0f172a'; ctx.font = `700 18px ${fontPref}`;
                     ctx.textAlign = 'right';
                     ctx.fillText(`Signature: _________________ (${name})`, W - pad, H - 40);
                 }
+                const ovEl = document.getElementById('res-overflow-warn');
+                if (ovEl) ovEl.classList.toggle('hidden', y <= H - 85);
                 return;
             }
 
@@ -504,20 +626,14 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
                 if (photoImg) {
                     const pw = 175, ph = 210;
                     const px = Math.round((sideW - pw) / 2);
-                    ctx.fillStyle = '#ffffff';
-                    ctx.fillRect(px - 5, sy - 5, pw + 10, ph + 10);
-                    const aspect = pw / ph, srcAsp = photoImg.naturalWidth / photoImg.naturalHeight;
-                    let sx = 0, ssy = 0, sw = photoImg.naturalWidth, sh = photoImg.naturalHeight;
-                    if (srcAsp > aspect) { sw = sh * aspect; sx = (photoImg.naturalWidth - sw) / 2; }
-                    else { sh = sw / aspect; ssy = (photoImg.naturalHeight - sh) / 2; }
-                    ctx.drawImage(photoImg, sx, ssy, sw, sh, px, sy, pw, ph);
+                    drawPortraitPhoto(ctx, photoImg, px, sy, pw, ph, '#ffffff', photoShape);
                     sy += ph + 44;
                 } else {
                     ctx.fillStyle = 'rgba(255,255,255,0.14)';
                     ctx.beginPath(); ctx.arc(sideW / 2, sy + 64, 62, 0, Math.PI * 2); ctx.fill();
                     ctx.fillStyle = '#ffffff';
                     ctx.textAlign = 'center';
-                    ctx.font = '800 44px "Plus Jakarta Sans", sans-serif';
+                    ctx.font = `800 44px ${fontPref}`;
                     ctx.fillText((name.trim()[0] || 'A').toUpperCase(), sideW / 2, sy + 78);
                     sy += 164;
                 }
@@ -525,9 +641,9 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
                 const sp = 42, sMaxW = sideW - sp * 2;
                 ctx.textAlign = 'left';
                 function drawSideBlock(hdr, textLines) {
-                    if (sy > H - 90) return;
+                    if (!textLines.length || sy > H - 90) return;
                     ctx.fillStyle = '#93c5fd';
-                    ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+                    ctx.font = `800 18px ${fontPref}`;
                     ctx.fillText(hdr, sp, sy);
                     sy += 10;
                     ctx.strokeStyle = 'rgba(255,255,255,0.22)';
@@ -535,10 +651,10 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
                     ctx.beginPath(); ctx.moveTo(sp, sy); ctx.lineTo(sideW - sp, sy); ctx.stroke();
                     sy += 28;
                     ctx.fillStyle = '#f8fafc';
-                    ctx.font = '600 18px "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif';
+                    ctx.font = `600 18px ${fontPref}`;
                     for (const t of textLines) {
                         for (const wl of wrapLeftLines(ctx, t, sMaxW)) {
-                            if (sy > H - 55) break;
+                            if (sy > H - 55) { textOverflowed = true; break; }
                             ctx.fillText(wl, sp, sy);
                             sy += 27;
                         }
@@ -547,7 +663,7 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
                 }
 
                 drawSideBlock('CONTACT', [phone, email, city, ...(resumeLevel === 'pro' && links ? [links] : [])].filter(Boolean));
-                if (sy < H - 140) {
+                if (skills.trim() && sy < H - 140) {
                     ctx.fillStyle = '#93c5fd';
                     ctx.font = `800 18px ${fontPref}`;
                     ctx.fillText('KEY SKILLS', sp, sy);
@@ -557,18 +673,18 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
                     sy += 34;
                     sy = drawSkillPills(sp, sy, sMaxW, skills.split(','), 'rgba(255,255,255,0.16)', '#ffffff', 'rgba(255,255,255,0.3)') + 16;
                 }
-                drawSideBlock('LANGUAGES', langs.split(',').map(s => '• ' + s.trim()).filter(Boolean));
+                if (langs.trim()) drawSideBlock('LANGUAGES', langs.split(',').map(s => '• ' + s.trim()).filter(Boolean));
 
                 // Right Main Column
                 const mx = sideW + 58;
                 const mw = W - mx - 58;
                 let my = 86;
                 ctx.fillStyle = '#0f172a';
-                ctx.font = '800 46px "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif';
+                ctx.font = `800 46px ${fontPref}`;
                 ctx.fillText(name, mx, my, mw);
                 my += 44;
                 ctx.fillStyle = resAccent;
-                ctx.font = '700 24px "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif';
+                ctx.font = `700 24px ${fontPref}`;
                 ctx.fillText(role, mx, my, mw);
                 my += 26;
                 ctx.strokeStyle = resAccent;
@@ -577,9 +693,9 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
                 my += 52;
 
                 function drawMainSec(hdr, txt) {
-                    if (!txt || !txt.trim() || my > H - 100) return;
+                    if (!txt || !txt.trim() || my > H - 100) { if (txt && txt.trim()) textOverflowed = true; return; }
                     ctx.fillStyle = resAccent;
-                    ctx.font = '800 21px "Plus Jakarta Sans", sans-serif';
+                    ctx.font = `800 21px ${fontPref}`;
                     ctx.fillText(hdr, mx, my);
                     my += 10;
                     ctx.strokeStyle = '#e2e8f0';
@@ -587,9 +703,9 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
                     ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(mx + mw, my); ctx.stroke();
                     my += 32;
                     ctx.fillStyle = '#1e293b';
-                    ctx.font = '600 20px "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif';
+                    ctx.font = `600 20px ${fontPref}`;
                     for (const l of wrapLeftLines(ctx, txt, mw)) {
-                        if (my > H - 90) break;
+                        if (my > H - 90) { textOverflowed = true; break; }
                         ctx.fillText(l, mx, my);
                         my += 30;
                     }
@@ -602,16 +718,20 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
                 if (resumeLevel === 'pro' && certs.trim()) {
                     drawMainSec('CERTIFICATIONS & AWARDS', certs);
                 }
+                if (customBody.trim()) drawMainSec(customTitle, customBody);
 
                 if (showSig) {
+                    ctx.textAlign = 'left';
                     ctx.fillStyle = '#64748b';
-                    ctx.font = '600 16px "Plus Jakarta Sans", sans-serif';
+                    ctx.font = `600 16px ${fontPref}`;
                     ctx.fillText('Declaration: Information furnished above is true to the best of my knowledge.', mx, H - 72, mw);
                     ctx.fillStyle = '#0f172a';
-                    ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+                    ctx.font = `700 18px ${fontPref}`;
                     ctx.textAlign = 'right';
                     ctx.fillText(`Signature: _________________  (${name})`, W - 58, H - 38);
                 }
+                const ovEl = document.getElementById('res-overflow-warn');
+                if (ovEl) ovEl.classList.toggle('hidden', !textOverflowed);
                 return;
             }
 
@@ -627,28 +747,20 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
             const textRightLimit = photoImg ? W - pad - 180 : W - pad;
             ctx.textAlign = 'left';
             ctx.fillStyle = tpl === 'modern' ? '#ffffff' : '#0f172a';
-            ctx.font = '800 44px "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif';
+            ctx.font = `800 44px ${fontPref}`;
             ctx.fillText(name, pad, y + 36, textRightLimit - pad);
 
             ctx.fillStyle = tpl === 'modern' ? '#dbeafe' : resAccent;
-            ctx.font = '700 24px "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif';
+            ctx.font = `700 24px ${fontPref}`;
             ctx.fillText(role, pad, y + 78, textRightLimit - pad);
 
             ctx.fillStyle = tpl === 'modern' ? '#eff6ff' : '#475569';
-            ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
+            ctx.font = `600 20px ${fontPref}`;
             ctx.fillText(`${phone}  •  ${email}`, pad, y + 118, textRightLimit - pad);
             ctx.fillText(resumeLevel === 'pro' && links ? `${city}  •  ${links}` : city, pad, y + 148, textRightLimit - pad);
 
             if (photoImg) {
-                const pw = 135, ph = 165;
-                const px = W - pad - pw, py = 42;
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(px - 4, py - 4, pw + 8, ph + 8);
-                const aspect = pw / ph, srcAsp = photoImg.naturalWidth / photoImg.naturalHeight;
-                let sx = 0, sy = 0, sw = photoImg.naturalWidth, sh = photoImg.naturalHeight;
-                if (srcAsp > aspect) { sw = sh * aspect; sx = (photoImg.naturalWidth - sw) / 2; }
-                else { sh = sw / aspect; sy = (photoImg.naturalHeight - sh) / 2; }
-                ctx.drawImage(photoImg, sx, sy, sw, sh, px, py, pw, ph);
+                drawPortraitPhoto(ctx, photoImg, W - pad - 135, 42, 135, 165, tpl === 'modern' ? '#ffffff' : resAccent, photoShape);
             }
 
             y = tpl === 'modern' ? 285 : 265;
@@ -659,9 +771,9 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
             }
 
             function drawSection(title, bodyText) {
-                if (!bodyText.trim() || y > H - 90) return;
+                if (!bodyText.trim() || y > H - 90) { if (bodyText.trim()) textOverflowed = true; return; }
                 ctx.fillStyle = accent;
-                ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+                ctx.font = `800 22px ${fontPref}`;
                 ctx.fillText(title, pad, y);
                 y += 10;
                 ctx.strokeStyle = '#cbd5e1';
@@ -670,10 +782,10 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
                 y += 32;
 
                 ctx.fillStyle = '#1e293b';
-                ctx.font = '600 21px "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif';
+                ctx.font = `600 21px ${fontPref}`;
                 const lines = wrapLeftLines(ctx, bodyText, W - pad * 2);
                 for (const l of lines) {
-                    if (y > H - 55) break;
+                    if (y > H - 75) { textOverflowed = true; break; }
                     ctx.fillText(l, pad, y);
                     y += 31;
                 }
@@ -685,21 +797,33 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
             drawSection('TECHNICAL & SOFT SKILLS', skills);
             drawSection('PROJECTS & ACTIVITIES', proj);
             if (resumeLevel === 'pro' && certs.trim()) drawSection('CERTIFICATIONS & ACHIEVEMENTS', certs);
+            if (customBody.trim()) drawSection(customTitle, customBody);
             drawSection('LANGUAGES KNOWN', langs);
 
             if (showSig && y < H - 70) {
+                ctx.textAlign = 'left';
                 ctx.fillStyle = '#64748b';
-                ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
-                ctx.fillText('Declaration: I hereby declare that the above information is true to the best of my knowledge.', pad, H - 50, W - pad * 2);
+                ctx.font = `600 17px ${fontPref}`;
+                ctx.fillText('Declaration: I hereby declare that the above information is true to the best of my knowledge.', pad, H - 55, W - pad * 2 - 260);
+                ctx.fillStyle = '#0f172a';
+                ctx.font = `700 18px ${fontPref}`;
+                ctx.textAlign = 'right';
+                ctx.fillText(`Signature: _____________ (${name})`, W - pad, H - 55);
             }
+            const ovEl = document.getElementById('res-overflow-warn');
+            if (ovEl) ovEl.classList.toggle('hidden', !textOverflowed);
         }
 
-        const DRAFT_KEY = 'formphoto_resume_draft_v1';
-        const DRAFT_IDS = ['r-name', 'r-role', 'r-phone', 'r-email', 'r-city', 'r-obj', 'r-edu', 'r-skills', 'r-proj', 'r-langs', 'r-links', 'r-certs'];
+        const DRAFT_KEY = 'formphoto_resume_draft_v2';
+        const DRAFT_IDS = ['r-name', 'r-role', 'r-phone', 'r-email', 'r-city', 'r-obj', 'r-edu', 'r-skills', 'r-proj', 'r-langs', 'r-links', 'r-certs', 'r-custom-title', 'r-custom-body', 'r-font', 'r-photo-shape'];
 
         function saveResumeDraft() {
             const data = {};
             DRAFT_IDS.forEach(id => { const el = document.getElementById(id); if (el) data[id] = el.value; });
+            ['obj', 'edu', 'skills', 'proj', 'langs', 'certs', 'custom'].forEach(k => {
+                const c = document.getElementById('chk-sec-' + k);
+                if (c) data['chk_' + k] = c.checked;
+            });
             localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
         }
 
@@ -708,11 +832,11 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
             window.location.reload();
         }
 
-        document.querySelectorAll('.r-in, .r-in-chk').forEach(el => {
+        document.querySelectorAll('.r-in, .r-in-chk, .r-sec-chk').forEach(el => {
             el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => {
                 saveResumeDraft();
                 clearTimeout(debTimer);
-                debTimer = setTimeout(() => drawResume(canvas, 1240, 1754), 120);
+                debTimer = setTimeout(() => drawResume(canvas, 1240, 1754), 100);
             });
         });
 
@@ -746,7 +870,13 @@ Class 10 (GSHSEB) — 88.2% (2021)</textarea>
         window.addEventListener('DOMContentLoaded', () => {
             try {
                 const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
-                if (saved) DRAFT_IDS.forEach(id => { const el = document.getElementById(id); if (el && saved[id] !== undefined) el.value = saved[id]; });
+                if (saved) {
+                    DRAFT_IDS.forEach(id => { const el = document.getElementById(id); if (el && saved[id] !== undefined) el.value = saved[id]; });
+                    ['obj', 'edu', 'skills', 'proj', 'langs', 'certs', 'custom'].forEach(k => {
+                        const c = document.getElementById('chk-sec-' + k);
+                        if (c && typeof saved['chk_' + k] === 'boolean') c.checked = saved['chk_' + k];
+                    });
+                }
             } catch (e) {}
             changeLanguage(currentLang);
             setResumeLevel(resumeLevel);

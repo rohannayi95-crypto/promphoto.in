@@ -56,7 +56,10 @@
             body.pro-ui header > div:first-child .clay-pill {
                 background: #1e293b !important;
                 border-color: #334155 !important;
-                color: #cbd5e1 !important;
+                color: #e2e8f0 !important;
+            }
+            body.pro-ui header > div:first-child .clay-pill button:not(.clay-btn-active) {
+                color: #e2e8f0 !important;
             }
             body.pro-ui header > div:first-child .clay-btn-active {
                 background: #2563eb !important;
