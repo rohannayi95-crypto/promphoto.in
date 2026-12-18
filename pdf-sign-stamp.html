@@ -18,6 +18,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="pro-mode.js"></script>
     <style>
         body { font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; background-color: #edf2f9; color: #1e293b; }
         .clay-surface { background: #ffffff; border-radius: 28px; box-shadow: 12px 16px 32px rgba(165, 180, 205, 0.35), -8px -8px 24px rgba(255, 255, 255, 0.95); border: 1px solid rgba(255, 255, 255, 0.85); }
@@ -131,6 +132,10 @@
                             <input type="checkbox" id="stamp-toggle" checked class="w-4 h-4 accent-indigo-600 cursor-pointer">
                             <span data-i18n="lbl_stamp">સાથે "SELF ATTESTED + આજની તારીખ" સ્ટેમ્પ લગાવો</span>
                         </label>
+                        <div class="pro-only pt-1">
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Pro Custom Stamp Text (e.g. SELF ATTESTED / VERIFIED):</label>
+                            <input type="text" id="stamp-label" value="SELF ATTESTED" class="w-full p-1.5 border border-slate-300 rounded-lg bg-slate-50 text-xs font-bold text-slate-900">
+                        </div>
                         <div class="space-y-1">
                             <div class="flex justify-between text-[11px] font-bold text-slate-700">
                                 <span data-i18n="lbl_sig_size">સહીની સાઇઝ (Signature Scale):</span>
@@ -215,12 +220,20 @@
         let drawing = false;
         let hasDrawnSig = false;
         let uploadedSigImg = null;
+        let cachedStampCanvas = null;
+        let previewRaf = 0;
         window.lastSignedPdfBytes = 0;
 
         const sigPad = document.getElementById('sig-pad');
         const sigCtx = sigPad.getContext('2d');
         const placeCanvas = document.getElementById('pdf-place-canvas');
         const pctx = placeCanvas.getContext('2d');
+
+        function invalidateStampCache() { cachedStampCanvas = null; }
+        function scheduleRedraw() {
+            if (previewRaf) return;
+            previewRaf = requestAnimationFrame(() => { previewRaf = 0; redrawPlacePreview(); });
+        }
 
         function changeLanguage(lang) {
             currentLang = lang;
@@ -237,13 +250,16 @@
 
         function setInk(col) {
             inkColor = col;
+            invalidateStampCache();
+            scheduleRedraw();
         }
 
         function clearSigPad() {
             sigCtx.clearRect(0, 0, sigPad.width, sigPad.height);
             uploadedSigImg = null;
             hasDrawnSig = false;
-            redrawPlacePreview();
+            invalidateStampCache();
+            scheduleRedraw();
         }
 
         function getPadPt(e) {
@@ -274,7 +290,7 @@
             sigCtx.stroke();
         });
         window.addEventListener('pointerup', () => {
-            if (drawing) { drawing = false; redrawPlacePreview(); }
+            if (drawing) { drawing = false; invalidateStampCache(); scheduleRedraw(); }
         });
 
         document.getElementById('sig-img-input').addEventListener('change', e => {
@@ -290,12 +306,14 @@
                 sigCtx.drawImage(img, (sigPad.width - dw) / 2, (sigPad.height - dh) / 2, dw, dh);
                 uploadedSigImg = img;
                 hasDrawnSig = true;
-                redrawPlacePreview();
+                invalidateStampCache();
+                scheduleRedraw();
             };
             img.src = u;
         });
 
         function buildStampCanvas() {
+            if (cachedStampCanvas) return cachedStampCanvas;
             const c = document.createElement('canvas');
             c.width = 420;
             c.height = document.getElementById('stamp-toggle').checked ? 190 : 140;
@@ -311,11 +329,14 @@
             if (document.getElementById('stamp-toggle').checked) {
                 const d = new Date();
                 const dateStr = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+                const lblEl = document.getElementById('stamp-label');
+                const customLabel = (lblEl && lblEl.value.trim()) ? lblEl.value.trim() : 'SELF ATTESTED';
                 cctx.fillStyle = inkColor;
                 cctx.font = 'bold 20px "Plus Jakarta Sans", sans-serif';
                 cctx.textAlign = 'center';
-                cctx.fillText(`SELF ATTESTED • ${dateStr}`, 210, 172);
+                cctx.fillText(`${customLabel} • ${dateStr}`, 210, 172);
             }
+            cachedStampCanvas = c;
             return c;
         }
 
@@ -324,9 +345,11 @@
             curPage = num;
             document.getElementById('page-ind').textContent = `${curPage} / ${pdfProxy.numPages}`;
             const page = await pdfProxy.getPage(curPage);
-            const vp = page.getViewport({ scale: 1.4 });
-            pageRenderCanvas.width = vp.width;
-            pageRenderCanvas.height = vp.height;
+            const baseVp = page.getViewport({ scale: 1 });
+            const safeScale = Math.min(1.4, 1000 / Math.max(1, baseVp.width));
+            const vp = page.getViewport({ scale: safeScale });
+            pageRenderCanvas.width = Math.round(vp.width);
+            pageRenderCanvas.height = Math.round(vp.height);
             await page.render({ canvasContext: pageRenderCanvas.getContext('2d'), viewport: vp }).promise;
             redrawPlacePreview();
         }
@@ -355,7 +378,7 @@
             const r = placeCanvas.getBoundingClientRect();
             sigXNorm = Math.max(0.08, Math.min(0.92, (e.clientX - r.left) / Math.max(1, r.width)));
             sigYNorm = Math.max(0.08, Math.min(0.92, (e.clientY - r.top) / Math.max(1, r.height)));
-            redrawPlacePreview();
+            scheduleRedraw();
         });
 
         function prevPage() { if (pdfProxy && curPage > 1) renderPdfPage(curPage - 1); }
@@ -363,9 +386,11 @@
 
         document.getElementById('sig-size').addEventListener('input', () => {
             document.getElementById('sig-size-val').textContent = document.getElementById('sig-size').value + '%';
-            redrawPlacePreview();
+            scheduleRedraw();
         });
-        document.getElementById('stamp-toggle').addEventListener('change', redrawPlacePreview);
+        document.getElementById('stamp-toggle').addEventListener('change', () => { invalidateStampCache(); scheduleRedraw(); });
+        const stampLblEl = document.getElementById('stamp-label');
+        if (stampLblEl) stampLblEl.addEventListener('input', () => { invalidateStampCache(); scheduleRedraw(); });
 
         document.getElementById('spdf-input').addEventListener('change', async e => {
             const f = e.target.files[0];
@@ -413,7 +438,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             changeLanguage(currentLang);
-            lucide.createIcons();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
         });
     </script>
 </body>

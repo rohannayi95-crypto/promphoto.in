@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formphoto-v8';
+const CACHE_NAME = 'formphoto-v9';
 const STATIC_ASSETS = [
     '/',
     '/favicon.svg',
@@ -6,7 +6,8 @@ const STATIC_ASSETS = [
     '/pica.min.js',
     '/mozjpeg-encoder.js',
     '/image-adjust.js',
-    '/zip-pdf-utils.js'
+    '/zip-pdf-utils.js',
+    '/pro-mode.js'
 ];
 
 self.addEventListener('install', (event) => {

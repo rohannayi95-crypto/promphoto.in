@@ -17,6 +17,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="zip-pdf-utils.js"></script>
+    <script src="pro-mode.js"></script>
     <style>
         body { font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; background-color: #edf2f9; color: #1e293b; }
         .clay-surface { background: #ffffff; border-radius: 28px; box-shadow: 12px 16px 32px rgba(165, 180, 205, 0.35), -8px -8px 24px rgba(255, 255, 255, 0.95); border: 1px solid rgba(255, 255, 255, 0.85); }
@@ -105,9 +106,10 @@
                 <div class="lg:col-span-5 space-y-4">
                     <div class="clay-box p-4 space-y-3">
                         <span class="text-xs font-extrabold text-slate-800 block" data-i18n="lbl_paper">પેપર સાઇઝ (Paper Size):</span>
-                        <div class="grid grid-cols-2 gap-2">
-                            <button type="button" id="paper-4x6" onclick="setPaper('4x6')" class="clay-preset-btn active py-2 text-xs font-bold cursor-pointer">4 × 6 inch (Studio)</button>
-                            <button type="button" id="paper-a4" onclick="setPaper('a4')" class="clay-preset-btn py-2 text-xs font-bold text-slate-700 cursor-pointer">A4 Sheet (210×297mm)</button>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button type="button" id="paper-4x6" onclick="setPaper('4x6')" class="clay-preset-btn active py-2 text-xs font-bold cursor-pointer">4 × 6 inch</button>
+                            <button type="button" id="paper-5x7" onclick="setPaper('5x7')" class="pro-only clay-preset-btn py-2 text-xs font-bold text-slate-700 cursor-pointer">5 × 7 Studio</button>
+                            <button type="button" id="paper-a4" onclick="setPaper('a4')" class="clay-preset-btn py-2 text-xs font-bold text-slate-700 cursor-pointer">A4 Sheet</button>
                         </div>
 
                         <span class="text-xs font-extrabold text-slate-800 block pt-1" data-i18n="lbl_count">ફોટાની સંખ્યા (Photos on Sheet):</span>
@@ -116,12 +118,29 @@
                             <button type="button" onclick="setCount(8, this)" class="cnt-btn clay-preset-btn active py-1.5 text-xs font-bold cursor-pointer">8 Photos</button>
                             <button type="button" onclick="setCount(12, this)" class="cnt-btn clay-preset-btn py-1.5 text-xs font-bold text-slate-700 cursor-pointer">12 Photos</button>
                             <button type="button" onclick="setCount(16, this)" class="cnt-btn clay-preset-btn py-1.5 text-xs font-bold text-slate-700 cursor-pointer">16 Photos</button>
+                            <button type="button" onclick="setCount(24, this)" class="pro-only cnt-btn clay-preset-btn py-1.5 text-xs font-bold text-indigo-700 cursor-pointer">24 (A4 Pro)</button>
                         </div>
 
                         <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer pt-1">
                             <input type="checkbox" id="cut-lines" checked class="w-4 h-4 accent-sky-600 cursor-pointer">
                             <span data-i18n="lbl_cut">કાપવા માટે બોર્ડર/કટ લાઇન રાખો (Cut Guidelines)</span>
                         </label>
+
+                        <div class="pro-only bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2 text-xs">
+                            <div class="font-extrabold text-slate-800">✨ Pro Print Studio Options:</div>
+                            <input type="text" id="sheet-caption" placeholder="Optional Name + Date under each photo (e.g. AARAV | 18-12-2026)" oninput="drawSheet(sheetCanvas, 0.5)" class="w-full p-2 border border-slate-300 rounded-lg bg-white font-bold text-slate-900">
+                            <div class="grid grid-cols-2 gap-2">
+                                <select id="sheet-border" onchange="drawSheet(sheetCanvas, 0.5)" class="p-1.5 border border-slate-300 rounded-lg bg-white font-bold text-slate-800">
+                                    <option value="cut">Cut Guidelines (Light)</option>
+                                    <option value="solid">Solid Black Border</option>
+                                    <option value="none">Borderless Photo</option>
+                                </select>
+                                <select id="sheet-gap" onchange="drawSheet(sheetCanvas, 0.5)" class="p-1.5 border border-slate-300 rounded-lg bg-white font-bold text-slate-800">
+                                    <option value="std">Standard Spacing</option>
+                                    <option value="tight">Tight (Bigger Photos)</option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="space-y-2.5">
@@ -212,6 +231,8 @@
         function setPaper(p) {
             paper = p;
             document.getElementById('paper-4x6').className = p === '4x6' ? 'clay-preset-btn active py-2 text-xs font-bold cursor-pointer' : 'clay-preset-btn py-2 text-xs font-bold text-slate-700 cursor-pointer';
+            const p57 = document.getElementById('paper-5x7');
+            if (p57) p57.className = p === '5x7' ? 'pro-only clay-preset-btn active py-2 text-xs font-bold cursor-pointer' : 'pro-only clay-preset-btn py-2 text-xs font-bold text-slate-700 cursor-pointer';
             document.getElementById('paper-a4').className = p === 'a4' ? 'clay-preset-btn active py-2 text-xs font-bold cursor-pointer' : 'clay-preset-btn py-2 text-xs font-bold text-slate-700 cursor-pointer';
             drawSheet(sheetCanvas, 0.5);
         }
@@ -241,9 +262,9 @@
         });
 
         function drawSheet(targetCanvas, scaleFactor) {
-            // Base 300 DPI: A4 = 2480x3508, 4x6 = 1800x1200 (landscape 4 cols x 2 rows) or 1200x1800
-            const baseW = paper === 'a4' ? 2480 : 1800;
-            const baseH = paper === 'a4' ? 3508 : 1200;
+            // Base 300 DPI: A4 = 2480x3508, 5x7 = 2100x1500, 4x6 = 1800x1200
+            const baseW = paper === 'a4' ? 2480 : (paper === '5x7' ? 2100 : 1800);
+            const baseH = paper === 'a4' ? 3508 : (paper === '5x7' ? 1500 : 1200);
             const W = Math.round(baseW * scaleFactor);
             const H = Math.round(baseH * scaleFactor);
             targetCanvas.width = W;
@@ -253,10 +274,11 @@
             c.fillRect(0, 0, W, H);
 
             if (!srcImg) return;
-            const cols = paper === '4x6' ? (copyCount <= 8 ? 4 : 6) : (copyCount <= 12 ? 4 : 5);
+            const cols = paper === '4x6' ? (copyCount <= 8 ? 4 : 6) : (paper === '5x7' ? (copyCount <= 12 ? 4 : 6) : (copyCount <= 12 ? 4 : (copyCount <= 20 ? 4 : 5)));
             const rows = Math.ceil(copyCount / cols);
-            const margin = Math.round(W * 0.04);
-            const gap = Math.round(W * 0.02);
+            const gapOpt = document.getElementById('sheet-gap') ? document.getElementById('sheet-gap').value : 'std';
+            const margin = Math.round(W * (gapOpt === 'tight' ? 0.025 : 0.04));
+            const gap = Math.round(W * (gapOpt === 'tight' ? 0.01 : 0.02));
             const maxCellW = Math.floor((W - margin * 2 - gap * (cols - 1)) / cols);
             const maxCellH = Math.floor((H - margin * 2 - gap * (rows - 1)) / rows);
             const aspect = 3.5 / 4.5;
@@ -271,6 +293,8 @@
             const startX = Math.round((W - totalGridW) / 2);
             const startY = margin;
             const cutLines = document.getElementById('cut-lines').checked;
+            const borderStyle = document.getElementById('sheet-border') ? document.getElementById('sheet-border').value : 'cut';
+            const caption = document.getElementById('sheet-caption') ? document.getElementById('sheet-caption').value.trim() : '';
 
             let drawn = 0;
             for (let r = 0; r < rows && drawn < copyCount; r++) {
@@ -288,10 +312,19 @@
                         ch = sw / aspect;
                         sy = (sh - ch) / 2;
                     }
-                    c.drawImage(srcImg, sx, sy, cw, ch, x, y, pw, ph);
-                    if (cutLines) {
-                        c.strokeStyle = '#94a3b8';
-                        c.lineWidth = Math.max(1, Math.round(2 * scaleFactor));
+                    const capBand = caption ? Math.round(ph * 0.13) : 0;
+                    c.drawImage(srcImg, sx, sy, cw, ch, x, y, pw, ph - capBand);
+                    if (caption) {
+                        c.fillStyle = '#ffffff';
+                        c.fillRect(x, y + ph - capBand, pw, capBand);
+                        c.fillStyle = '#0f172a';
+                        c.font = `700 ${Math.max(9, Math.round(capBand * 0.56))}px "Plus Jakarta Sans", sans-serif`;
+                        c.textAlign = 'center';
+                        c.fillText(caption, x + pw / 2, y + ph - Math.round(capBand * 0.25), pw - 8);
+                    }
+                    if (cutLines && borderStyle !== 'none') {
+                        c.strokeStyle = borderStyle === 'solid' ? '#0f172a' : '#94a3b8';
+                        c.lineWidth = Math.max(1, Math.round((borderStyle === 'solid' ? 3 : 2) * scaleFactor));
                         c.strokeRect(x, y, pw, ph);
                     }
                     drawn++;
@@ -309,8 +342,8 @@
 
             let outBlob, filename;
             if (type === 'pdf') {
-                const ptW = paper === 'a4' ? 595.28 : 432;
-                const ptH = paper === 'a4' ? 841.89 : 288;
+                const ptW = paper === 'a4' ? 595.28 : (paper === '5x7' ? 504 : 432);
+                const ptH = paper === 'a4' ? 841.89 : (paper === '5x7' ? 360 : 288);
                 outBlob = FormPhotoUtils.assemblePdfFromJpegs([{ jpeg: dpiBytes, w: hi.width, h: hi.height }], { pageW: ptW, pageH: ptH });
                 filename = `passport-sheet-${paper}.pdf`;
             } else {
@@ -330,7 +363,7 @@
         window.addEventListener('DOMContentLoaded', () => {
             changeLanguage(currentLang);
             drawSheet(sheetCanvas, 0.5);
-            lucide.createIcons();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
         });
     </script>
 </body>

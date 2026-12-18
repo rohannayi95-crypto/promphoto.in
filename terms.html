@@ -49,6 +49,7 @@
             max-width: 100vw;
         }
     </style>
+    <script src="pro-mode.js"></script>
 </head>
 <body class="min-h-screen flex flex-col bg-[#edf2f9] text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
 
@@ -245,7 +246,7 @@
         window.addEventListener('DOMContentLoaded', () => {
             const savedLang = localStorage.getItem('formphoto_lang') || 'gu';
             applyLanguage(savedLang);
-            lucide.createIcons();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
         });
     </script>
 </body>

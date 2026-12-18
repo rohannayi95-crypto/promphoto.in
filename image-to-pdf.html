@@ -77,6 +77,7 @@
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
+    <script src="pro-mode.js"></script>
 </head>
 <body class="min-h-screen flex flex-col bg-[#edf2f9] text-slate-800 antialiased selection:bg-rose-600 selection:text-white">
 
@@ -823,7 +824,7 @@
             applyLanguage(savedLang);
             const activeNavPill = document.querySelector('header .overflow-x-auto a.text-white');
             if (activeNavPill) activeNavPill.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
-            lucide.createIcons();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
         });
     </script>
 </body>

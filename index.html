@@ -6,8 +6,8 @@
     <!-- Google AdSense -->
     <meta name="google-adsense-account" content="ca-pub-6281788125402302">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6281788125402302" crossorigin="anonymous"></script>
-    <title>FormPhoto.in | સરકારી ભરતી ફોટો & સહી રીસાઇઝર (OJAS, SSC, Bank)</title>
-    <meta name="description" content="OJAS Gujarat, SSC, UPSC અને IBPS બેંક પરીક્ષા ફોર્મ માટે સત્તાવાર માપ અને KB સાઇઝ બનાવવાના અલગ-અલગ ટૂલ્સ. ૧૦૦% મફત, પ્રાઇવેટ અને સુરક્ષિત.">
+    <title>FormPhoto.in | Online Photo Resizer, PDF Studio &amp; Document Toolkit</title>
+    <meta name="description" content="Resize photos to exact KB, unlock/compress/organize PDFs, scan documents, design resumes &amp; assignment cover pages in your browser. 100% free &amp; private.">
     <link rel="canonical" href="https://photoresizer-wine.vercel.app/">
 
     <!-- Open Graph -->
@@ -19,6 +19,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="pro-mode.js"></script>
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <style>
@@ -208,7 +209,7 @@
                         FormPhoto<span class="text-blue-600">.in</span>
                     </span>
                     <span class="hidden md:inline-block text-[10px] clay-badge bg-blue-50 text-blue-700 px-2 py-0.5 font-bold ml-1.5" data-i18n="badge_official">
-                        ઉમેદવાર સહાયક ટૂલ
+                        ફોટો &amp; PDF ટૂલકીટ
                     </span>
                 </div>
             </a>
@@ -242,7 +243,7 @@
         <div class="max-w-6xl mx-auto mt-2 px-1 sm:px-2 overflow-x-auto no-scrollbar">
             <div class="flex items-center sm:justify-center gap-2 py-1 min-w-max">
                 <a href="#tools-section" onclick="selectCategory('exams')" class="clay-pill px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
-                    🎯 <span data-i18n="nav_cat_exams">સરકારી ભરતી</span>
+                    🎯 <span data-i18n="nav_cat_exams">ફોર્મ &amp; પરીક્ષા પ્રીસેટ્સ</span>
                 </a>
                 <a href="#tools-section" onclick="selectCategory('student')" class="clay-pill px-3.5 py-1.5 text-xs font-bold text-blue-700 bg-blue-50/90 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5 whitespace-nowrap">
                     🎓 <span data-i18n="nav_cat_student">સ્કૂલ &amp; કૉલેજ</span>
@@ -287,11 +288,11 @@
             <div class="max-w-3xl mx-auto relative z-10">
                 <div class="inline-flex items-center gap-2 clay-pill bg-blue-50/90 text-blue-700 px-3.5 py-1.5 text-[11px] sm:text-xs font-bold mb-4">
                     <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
-                    <span data-i18n="hero_pill">૩૦ ફ્રી ટૂલ્સ • GPSC, OJAS, SSC, Bank &amp; સ્ટુડન્ટ્સ માટે ૧૦૦% પ્રાઇવેટ</span>
+                    <span data-i18n="hero_pill">૩૦ ફ્રી ટૂલ્સ • ફોટો, ડોક્યુમેન્ટ, કોલેજ &amp; પરીક્ષા પ્રીસેટ્સ — ૧૦૦% પ્રાઇવેટ</span>
                 </div>
 
                 <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug" data-i18n="hero_title">
-                    સરકારી ફોર્મ, PDF અને સ્ટુડન્ટ કામ માટે <span class="text-blue-600">બધું જ એક જગ્યાએ</span>
+                    ફોટો, PDF અને ડોક્યુમેન્ટ તૈયાર કરવા માટે <span class="text-blue-600">બધું જ એક જગ્યાએ</span>
                 </h1>
                 <p class="mt-2.5 text-xs sm:text-base text-slate-600 max-w-xl mx-auto font-medium" data-i18n="hero_sub">
                     ફોટો રીસાઇઝર, e-Aadhaar PDF અનલોક, ડોક્યુમેન્ટ સ્કેનર, અસાઇનમેન્ટ ફ્રન્ટ પેજ અને રિઝ્યુમ — ૧૦૦% મફત અને પ્રાઇવેટ.
@@ -316,6 +317,23 @@
                     </div>
 
                     <p id="search-empty" class="hidden text-xs font-bold text-amber-700 bg-amber-50 rounded-xl py-2.5 px-3 border border-amber-200" data-i18n="search_none">કોઈ મેચિંગ ટૂલ મળ્યું નથી — નીચેથી કેટેગરી પસંદ કરો અથવા અલગ શબ્દ લખો.</p>
+
+                    <!-- Pro Workspace Quick-Launch Strip (Shown in Pro Mode) -->
+                    <div class="pro-only bg-slate-900 text-white rounded-xl p-3 text-left space-y-2 shadow-sm">
+                        <div class="flex items-center justify-between text-[11px] font-extrabold text-blue-300">
+                            <span>✨ PRO STUDIO QUICK WORKSPACE</span>
+                            <span class="text-slate-400 font-semibold">Fast Direct Access</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+                            <a href="student-resume-maker.html" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-blue-600 transition">Executive Resume</a>
+                            <a href="assignment-front-page.html" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-blue-600 transition">University Cover</a>
+                            <a href="passport-sheet.html" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-blue-600 transition">Print Sheet Studio</a>
+                            <a href="notes-to-pdf.html" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-blue-600 transition">Notes 2-Up Saver</a>
+                            <a href="pdf-compressor.html" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-blue-600 transition">PDF KB Pro</a>
+                            <a href="pdf-password-unlock.html" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-blue-600 transition">e-Aadhaar Unlock</a>
+                            <a href="batch-compressor.html" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-blue-600 transition">Batch ZIP</a>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Compact Trust Stats Row -->
@@ -356,7 +374,7 @@
                 </button>
                 <button type="button" onclick="selectCategory('exams')" id="cat-exams" class="cat-tab flex-shrink-0 px-4 py-2.5 rounded-2xl text-xs font-extrabold cursor-pointer flex items-center gap-1.5">
                     <span>🎯</span>
-                    <span data-i18n="cat_exams">સરકારી ભરતી (10)</span>
+                    <span data-i18n="cat_exams">પરીક્ષા પ્રીસેટ્સ (10)</span>
                 </button>
                 <button type="button" onclick="selectCategory('student')" id="cat-student" class="cat-tab flex-shrink-0 px-4 py-2.5 rounded-2xl text-xs font-extrabold cursor-pointer flex items-center gap-1.5">
                     <span>🎓</span>
@@ -1109,9 +1127,9 @@
     <script>
         const I18N = {
             gu: {
-                badge_official: "ઉમેદવાર સહાયક ટૂલ",
-                nav_specs: "પરીક્ષા નિયમો & ગાઇડ્સ",
-                nav_cat_exams: "સરકારી ભરતી",
+                badge_official: "ફોટો & PDF ટૂલકીટ",
+                nav_specs: "સાઇઝ નિયમો & ગાઇડ્સ",
+                nav_cat_exams: "પરીક્ષા પ્રીસેટ્સ",
                 nav_cat_student: "સ્કૂલ & કૉલેજ",
                 nav_cat_pdf: "PDF & સ્કેનર",
                 nav_cat_photo: "ફોટો & OCR",
@@ -1123,19 +1141,19 @@
                 tab_unlock: "PDF Unlock",
                 personal_title: "તમારા પિન કરેલા & તાજેતરના ટૂલ્સ",
                 fav_clear: "Clear",
-                hero_pill: "૩૦ ફ્રી ટૂલ્સ • GPSC, OJAS, SSC, Bank & સ્ટુડન્ટ્સ માટે ૧૦૦% પ્રાઇવેટ",
-                hero_title: "સરકારી ફોર્મ, PDF અને સ્ટુડન્ટ કામ માટે બધું જ એક જગ્યાએ",
-                hero_sub: "ફોટો રીસાઇઝર, e-Aadhaar PDF અનલોક, ડોક્યુમેન્ટ સ્કેનર, અસાઇનમેન્ટ ફ્રન્ટ પેજ અને રિઝ્યુમ — ૧૦૦% મફત અને પ્રાઇવેટ.",
+                hero_pill: "૩૦ ફ્રી ટૂલ્સ • ફોટો, ડોક્યુમેન્ટ, કોલેજ & પરીક્ષા પ્રીસેટ્સ — ૧૦૦% પ્રાઇવેટ",
+                hero_title: "ફોટો, PDF અને ડોક્યુમેન્ટ તૈયાર કરવા માટે બધું જ એક જગ્યાએ",
+                hero_sub: "ફોટો રીસાઇઝર, e-Aadhaar PDF અનલોક, ડોક્યુમેન્ટ સ્કેનર, અસાઇનમેન્ટ ફ્રન્ટ પેજ અને રિઝ્યુમ — સાદું અને પ્રો બંને મોડમાં.",
                 stat_tools: "પ્રો ટૂલ્સ",
                 stat_private: "ઓફલાઇન પ્રાઇવેટ",
                 stat_free: "સંપૂર્ણ મફત",
                 cat_all: "બધા ટૂલ્સ (30)",
-                cat_exams: "સરકારી ભરતી (10)",
+                cat_exams: "પરીક્ષા પ્રીસેટ્સ (10)",
                 cat_student: "સ્કૂલ & કૉલેજ (4)",
                 cat_pdf: "PDF & સ્કેનર (9)",
                 cat_photo: "ફોટો, OCR & પ્રાઇવસી (7)",
-                sec_exams_t: "સરકારી પરીક્ષા ફોટો & સહી (OJAS, SSC, Bank, UPSC)",
-                sec_exams_s: "તમામ ભરતી બોર્ડના સત્તાવાર માપ અને KB લિમિટ પહેલેથી સેટ",
+                sec_exams_t: "પોર્ટલ & પરીક્ષા સાઇઝ પ્રીસેટ્સ (OJAS, SSC, Bank, UPSC)",
+                sec_exams_s: "અરજી પોર્ટલ મુજબના ચોક્કસ પિક્સેલ માપ અને KB લિમિટ પહેલેથી સેટ",
                 sec_student_t: "સ્કૂલ & કૉલેજ સ્ટુડન્ટ ટૂલ્સ",
                 sec_student_s: "અસાઇનમેન્ટ ફ્રન્ટ પેજ, નોટ્સ PDF, ફ્રેશર રિઝ્યુમ અને સ્કોલરશિપ કિટ",
                 sec_pdf_t: "PDF, સ્કેનર & ડોક્યુમેન્ટ ટૂલ્સ",
@@ -1193,7 +1211,7 @@
                 card9_btn: "પ્રિસેટ પસંદ કરો",
                 tb_rule4: "સ્પષ્ટ ચહેરો, સાદું બેકગ્રાઉન્ડ.",
                 tb_rule5: "દસ્તાવેજ PDF ≤ 300 KB.",
-                rules_heading: "સરકારી ભરતી બોર્ડના સત્તાવાર માપદંડો (Official Specs Quick Reference)",
+                rules_heading: "મુખ્ય પરીક્ષા & એડમિશન પોર્ટલ માપદંડો (Quick Size Reference)",
                 th_board: "પરીક્ષા બોર્ડ",
                 th_photo: "ફોટો માપ & સાઇઝ",
                 th_sign: "સહી માપ & સાઇઝ",
@@ -1258,9 +1276,9 @@
                 foot_contact: "સંપર્ક કરો"
             },
             hi: {
-                badge_official: "उम्मीदवार सहायक टूल",
-                nav_specs: "परीक्षा नियम & गाइड",
-                nav_cat_exams: "सरकारी भर्ती",
+                badge_official: "फोटो व PDF टूलकिट",
+                nav_specs: "साइज नियम & गाइड",
+                nav_cat_exams: "परीक्षा प्रीसेट",
                 nav_cat_student: "स्कूल व कॉलेज",
                 nav_cat_pdf: "PDF व स्कैनर",
                 nav_cat_photo: "फोटो व OCR",
@@ -1272,19 +1290,19 @@
                 tab_unlock: "PDF Unlock",
                 personal_title: "आपके पिन किए हुए व हाल के टूल्स",
                 fav_clear: "Clear",
-                hero_pill: "30 मुफ़्त टूल • GPSC, OJAS, SSC, Bank और छात्रों के लिए 100% प्राइवेट",
-                hero_title: "सरकारी फॉर्म, PDF और छात्र काम के लिए सब कुछ एक जगह",
-                hero_sub: "फोटो रिसाइज़र, e-Aadhaar PDF अनलॉक, स्कैनर, फ्रंट पेज और रिज्यूमे — बिना किसी ऐप के 100% मुफ़्त।",
+                hero_pill: "30 मुफ़्त टूल • फोटो, डॉक्यूमेंट, कॉलेज व परीक्षा प्रीसेट — 100% प्राइवेट",
+                hero_title: "फोटो, PDF और डॉक्यूमेंट तैयार करने के लिए सब कुछ एक जगह",
+                hero_sub: "फोटो रिसाइज़र, e-Aadhaar PDF अनलॉक, स्कैनर, फ्रंट पेज और रिज्यूमे — सादा और प्रो दोनों मोड में।",
                 stat_tools: "प्रो टूल्स",
                 stat_private: "ऑफ़लाइन प्राइवेट",
                 stat_free: "बिल्कुल मुफ़्त",
                 cat_all: "सभी टूल्स (30)",
-                cat_exams: "सरकारी भर्ती (10)",
+                cat_exams: "परीक्षा प्रीसेट (10)",
                 cat_student: "स्कूल व कॉलेज (4)",
                 cat_pdf: "PDF व स्कैनर (9)",
                 cat_photo: "फोटो, OCR व प्राइवेसी (7)",
-                sec_exams_t: "सरकारी परीक्षा फोटो व हस्ताक्षर (OJAS, SSC, Bank, UPSC)",
-                sec_exams_s: "सभी भर्ती बोर्ड के आधिकारिक माप और KB सीमा पहले से सेट",
+                sec_exams_t: "पोर्टल व परीक्षा साइज प्रीसेट (OJAS, SSC, Bank, UPSC)",
+                sec_exams_s: "प्रमुख आवेदन पोर्टल के सटीक पिक्सेल और KB माप पहले से सेट",
                 sec_student_t: "स्कूल व कॉलेज छात्र टूल्स",
                 sec_student_s: "असाइनमेंट फ्रंट पेज, नोट्स PDF, फ्रेशर रिज्यूमे और स्कॉलरशिप किट",
                 sec_pdf_t: "PDF, स्कैनर व डॉक्यूमेंट टूल्स",
@@ -1342,7 +1360,7 @@
                 card9_btn: "प्रीसेट चुनें",
                 tb_rule4: "स्पष्ट चेहरा, सादा बैकग्राउंड।",
                 tb_rule5: "दस्तावेज़ PDF ≤ 300 KB।",
-                rules_heading: "सरकारी भर्ती बोर्ड के आधिकारिक नियम (Guidelines Quick Reference)",
+                rules_heading: "प्रमुख परीक्षा व प्रवेश पोर्टल नियम (Quick Reference)",
                 th_board: "परीक्षा बोर्ड",
                 th_photo: "फोटो माप और साइज़",
                 th_sign: "हस्ताक्षर माप और साइज़",
@@ -1407,9 +1425,9 @@
                 foot_contact: "संपर्क करें"
             },
             en: {
-                badge_official: "Candidate & Student Suite",
-                nav_specs: "Exam Rules & Guides",
-                nav_cat_exams: "Govt Exams",
+                badge_official: "Photo & PDF Studio",
+                nav_specs: "Size Specs & Guides",
+                nav_cat_exams: "Exam Presets",
                 nav_cat_student: "School & College",
                 nav_cat_pdf: "PDF & Docs",
                 nav_cat_photo: "Photo & OCR",
@@ -1421,19 +1439,19 @@
                 tab_unlock: "PDF Unlock",
                 personal_title: "Your Pinned & Recent Tools",
                 fav_clear: "Clear",
-                hero_pill: "30 Free Tools • Official GPSC, OJAS, SSC, Bank & Student Utilities",
-                hero_title: "Everything You Need for Exam Forms, PDFs & College Docs",
-                hero_sub: "Photo resizers, e-Aadhaar PDF unlock, document scanner, assignment cover pages & resume maker — 100% free & private.",
+                hero_pill: "30 Free Tools • Photo, PDF, College & Exam Size Presets — 100% Private",
+                hero_title: "Your Complete Photo, PDF & Document Studio in One Place",
+                hero_sub: "Photo resizers, e-Aadhaar PDF unlock, document scanner, assignment covers & resume maker — built for both Simple and Pro workflows.",
                 stat_tools: "Pro Tools",
                 stat_private: "Client-Side Private",
                 stat_free: "Forever Free",
                 cat_all: "All Tools (30)",
-                cat_exams: "Govt Exams (10)",
+                cat_exams: "Exam Presets (10)",
                 cat_student: "School & College (4)",
                 cat_pdf: "PDF & Scanner (9)",
                 cat_photo: "Photo, OCR & Privacy (7)",
-                sec_exams_t: "Government Exam Photo & Signature Tools",
-                sec_exams_s: "Exact official dimensions and KB limits pre-configured for major recruitment boards",
+                sec_exams_t: "Exam & Application Portal Presets (OJAS, SSC, Bank, UPSC)",
+                sec_exams_s: "Exact pixel dimensions and KB limits pre-configured for major application portals",
                 sec_student_t: "School & College Document Suite",
                 sec_student_s: "Assignment front pages, study notes PDF, fresher resume & scholarship doc kit",
                 sec_pdf_t: "PDF, Scanner & e-Aadhaar Utilities",
@@ -1491,7 +1509,7 @@
                 card9_btn: "Select Exam Preset",
                 tb_rule4: "Clear face, plain background.",
                 tb_rule5: "Document PDF ≤ 300 KB.",
-                rules_heading: "Official Examination Specifications Quick Reference",
+                rules_heading: "Popular Portal & Exam Size Quick Reference",
                 th_board: "Exam Board",
                 th_photo: "Photo Specs",
                 th_sign: "Signature Specs",

@@ -9,6 +9,11 @@
             crop: '✂️ ક્રોપ',
             brightness: '☀️ અજવાળું (Brightness)',
             contrast: '🌗 કોન્ટ્રાસ્ટ (Contrast)',
+            saturation: '🎨 રંગ (Saturation)',
+            sharpness: '🔍 સ્પષ્ટતા (Sharpness)',
+            proBtn: '✨ Studio Pro',
+            autoPro: '✨ Auto Studio',
+            compare: '👁️ મૂળ જુઓ',
             reset: 'રીસેટ',
             change: 'બીજો ફોટો પસંદ કરો',
             cropTitle: 'ફોટો ક્રોપ કરો (ખૂણા ખેંચો)',
@@ -30,6 +35,11 @@
             crop: '✂️ क्रॉप',
             brightness: '☀️ चमक (Brightness)',
             contrast: '🌗 कंट्रास्ट (Contrast)',
+            saturation: '🎨 रंग (Saturation)',
+            sharpness: '🔍 स्पष्टता (Sharpness)',
+            proBtn: '✨ Studio Pro',
+            autoPro: '✨ Auto Studio',
+            compare: '👁️ मूल देखें',
             reset: 'रीसेट',
             change: 'दूसरी फोटो चुनें',
             cropTitle: 'फोटो क्रॉप करें (कोने खींचें)',
@@ -51,6 +61,11 @@
             crop: '✂️ Crop',
             brightness: '☀️ Brightness',
             contrast: '🌗 Contrast',
+            saturation: '🎨 Saturation',
+            sharpness: '🔍 Sharpness',
+            proBtn: '✨ Studio Pro',
+            autoPro: '✨ Auto Studio',
+            compare: '👁️ Original',
             reset: 'Reset',
             change: 'Change Photo',
             cropTitle: 'Crop Image (Drag Corners)',
@@ -74,6 +89,10 @@
     let flipH = false;
     let brightness = 100;
     let contrast = 100;
+    let saturation = 100;
+    let sharpnessAmt = 0;
+    let proPanelOpen = localStorage.getItem('formphoto_mode') === 'pro';
+    let comparingOrig = false;
     let onChangeCb = null;
     let barEl = null;
     let showTone = true;
@@ -105,9 +124,38 @@
         return c;
     }
 
+    function applyQuickSharpen(ctx, w, h, amountPct) {
+        if (!amountPct || amountPct <= 0 || w * h > 2500000) return;
+        try {
+            const k = (amountPct / 100) * 0.45;
+            const imgData = ctx.getImageData(0, 0, w, h);
+            const buf = new Uint8ClampedArray(imgData.data);
+            const d = imgData.data;
+            const c = 1 + 4 * k;
+            for (let y = 1; y < h - 1; y++) {
+                const row = y * w;
+                for (let x = 1; x < w - 1; x++) {
+                    const idx = (row + x) * 4;
+                    for (let ch = 0; ch < 3; ch++) {
+                        const top = buf[((y - 1) * w + x) * 4 + ch];
+                        const bot = buf[((y + 1) * w + x) * 4 + ch];
+                        const lft = buf[(row + x - 1) * 4 + ch];
+                        const rgt = buf[(row + x + 1) * 4 + ch];
+                        const val = buf[idx + ch] * c - (top + bot + lft + rgt) * k;
+                        d[idx + ch] = val < 0 ? 0 : (val > 255 ? 255 : val);
+                    }
+                }
+            }
+            ctx.putImageData(imgData, 0, 0);
+        } catch (e) {}
+    }
+
     function buildTransformed() {
         if (!rawImage) return null;
-        if (rotation === 0 && !flipH && brightness === 100 && contrast === 100) {
+        if (comparingOrig) {
+            if (rotation === 0 && !flipH) return rawImage;
+        }
+        if (rotation === 0 && !flipH && brightness === 100 && contrast === 100 && saturation === 100 && sharpnessAmt === 0) {
             return rawImage;
         }
         const srcW = rawImage.naturalWidth || rawImage.width;
@@ -123,8 +171,8 @@
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, outW, outH);
 
-        if ('filter' in ctx && (brightness !== 100 || contrast !== 100)) {
-            ctx.filter = `brightness(${brightness}%) contrast(${contrast}%)`;
+        if (!comparingOrig && 'filter' in ctx && (brightness !== 100 || contrast !== 100 || saturation !== 100)) {
+            ctx.filter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%)`;
         }
 
         ctx.save();
@@ -133,6 +181,10 @@
         if (flipH) ctx.scale(-1, 1);
         ctx.drawImage(rawImage, -srcW / 2, -srcH / 2, srcW, srcH);
         ctx.restore();
+        if (!comparingOrig && sharpnessAmt > 0) {
+            ctx.filter = 'none';
+            applyQuickSharpen(ctx, outW, outH, sharpnessAmt);
+        }
         return c;
     }
 
@@ -150,18 +202,48 @@
         const ctVal = barEl.querySelector('[data-fp="ct-val"]');
         const brSlider = barEl.querySelector('[data-fp="br-slider"]');
         const ctSlider = barEl.querySelector('[data-fp="ct-slider"]');
+        const satLbl = barEl.querySelector('[data-fp="sat-lbl"]');
+        const satVal = barEl.querySelector('[data-fp="sat-val"]');
+        const satSlider = barEl.querySelector('[data-fp="sat-slider"]');
+        const shLbl = barEl.querySelector('[data-fp="sh-lbl"]');
+        const shVal = barEl.querySelector('[data-fp="sh-val"]');
+        const shSlider = barEl.querySelector('[data-fp="sh-slider"]');
+        const proBtn = barEl.querySelector('[data-fp="pro-toggle"]');
+        const autoBtn = barEl.querySelector('[data-fp="auto-pro"]');
+        const cmpBtn = barEl.querySelector('[data-fp="compare"]');
+        const toneWrap = barEl.querySelector('[data-fp="tone-wrap"]');
 
         if (rotBtn) rotBtn.textContent = t.rotate + (rotation ? ` (${rotation}°)` : '');
         if (flipBtn) flipBtn.textContent = t.flip;
         if (cropBtn) cropBtn.textContent = t.crop;
         if (rstBtn) rstBtn.textContent = t.reset;
         if (chgBtn) chgBtn.textContent = t.change;
+        if (proBtn) {
+            proBtn.textContent = t.proBtn;
+            proBtn.className = proPanelOpen
+                ? 'px-2.5 py-1.5 rounded-xl bg-slate-900 text-white text-[11px] font-bold cursor-pointer transition'
+                : 'px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer transition';
+        }
+        if (autoBtn) autoBtn.textContent = t.autoPro;
+        if (cmpBtn) {
+            cmpBtn.textContent = t.compare;
+            cmpBtn.className = comparingOrig
+                ? 'px-2.5 py-1.5 rounded-xl bg-amber-600 text-white text-[11px] font-bold cursor-pointer transition'
+                : 'px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-[11px] font-bold cursor-pointer transition';
+        }
+        if (toneWrap) toneWrap.classList.toggle('hidden', !proPanelOpen);
         if (brLbl) brLbl.textContent = t.brightness;
         if (ctLbl) ctLbl.textContent = t.contrast;
+        if (satLbl) satLbl.textContent = t.saturation;
+        if (shLbl) shLbl.textContent = t.sharpness;
         if (brVal) brVal.textContent = `${brightness}%`;
         if (ctVal) ctVal.textContent = `${contrast}%`;
+        if (satVal) satVal.textContent = `${saturation}%`;
+        if (shVal) shVal.textContent = `${sharpnessAmt}%`;
         if (brSlider) brSlider.value = brightness;
         if (ctSlider) ctSlider.value = contrast;
+        if (satSlider) satSlider.value = saturation;
+        if (shSlider) shSlider.value = sharpnessAmt;
         if (rawImage) runPreCheck();
     }
 
@@ -192,20 +274,40 @@
         barEl.className = 'hidden bg-white rounded-2xl p-3.5 sm:p-4 space-y-3 border border-slate-200/80 shadow-sm';
 
         const toneHtml = showTone ? `
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
-                <div class="space-y-1">
-                    <div class="flex justify-between text-[11px] font-bold text-slate-700">
-                        <span data-fp="br-lbl"></span>
-                        <span data-fp="br-val" class="text-blue-700">100%</span>
-                    </div>
-                    <input type="range" data-fp="br-slider" min="75" max="125" step="2" value="100" class="w-full cursor-pointer accent-blue-600">
+            <div data-fp="tone-wrap" class="${proPanelOpen ? '' : 'hidden'} space-y-2.5 pt-2 border-t border-slate-100">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <button type="button" data-fp="auto-pro" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-extrabold cursor-pointer transition"></button>
+                    <button type="button" data-fp="compare" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-[11px] font-bold cursor-pointer transition"></button>
                 </div>
-                <div class="space-y-1">
-                    <div class="flex justify-between text-[11px] font-bold text-slate-700">
-                        <span data-fp="ct-lbl"></span>
-                        <span data-fp="ct-val" class="text-blue-700">100%</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-[11px] font-bold text-slate-700">
+                            <span data-fp="br-lbl"></span>
+                            <span data-fp="br-val" class="text-blue-700">100%</span>
+                        </div>
+                        <input type="range" data-fp="br-slider" min="75" max="125" step="2" value="100" class="w-full cursor-pointer accent-blue-600">
                     </div>
-                    <input type="range" data-fp="ct-slider" min="75" max="125" step="2" value="100" class="w-full cursor-pointer accent-blue-600">
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-[11px] font-bold text-slate-700">
+                            <span data-fp="ct-lbl"></span>
+                            <span data-fp="ct-val" class="text-blue-700">100%</span>
+                        </div>
+                        <input type="range" data-fp="ct-slider" min="75" max="125" step="2" value="100" class="w-full cursor-pointer accent-blue-600">
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-[11px] font-bold text-slate-700">
+                            <span data-fp="sat-lbl"></span>
+                            <span data-fp="sat-val" class="text-blue-700">100%</span>
+                        </div>
+                        <input type="range" data-fp="sat-slider" min="70" max="140" step="2" value="100" class="w-full cursor-pointer accent-blue-600">
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-[11px] font-bold text-slate-700">
+                            <span data-fp="sh-lbl"></span>
+                            <span data-fp="sh-val" class="text-blue-700">0%</span>
+                        </div>
+                        <input type="range" data-fp="sh-slider" min="0" max="100" step="5" value="0" class="w-full cursor-pointer accent-blue-600">
+                    </div>
                 </div>
             </div>` : '';
 
@@ -220,6 +322,7 @@
                     <button type="button" data-fp="flip" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-800 text-[11px] font-bold cursor-pointer transition"></button>
                     <button type="button" data-fp="crop" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold cursor-pointer transition"></button>
                     ${changeHtml}
+                    ${showTone ? '<button type="button" data-fp="pro-toggle" class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold cursor-pointer transition"></button>' : ''}
                 </div>
                 <button type="button" data-fp="reset" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-600 text-[11px] font-bold cursor-pointer transition"></button>
             </div>
@@ -247,7 +350,23 @@
             flipH = false;
             brightness = 100;
             contrast = 100;
+            saturation = 100;
+            sharpnessAmt = 0;
+            comparingOrig = false;
             emitChange(true);
+        });
+        const proBtn = barEl.querySelector('[data-fp="pro-toggle"]');
+        if (proBtn) {
+            proBtn.addEventListener('click', () => {
+                proPanelOpen = !proPanelOpen;
+                syncUI();
+            });
+        }
+        window.addEventListener('formphoto:mode', e => {
+            if (e && e.detail) {
+                proPanelOpen = e.detail.mode === 'pro';
+                syncUI();
+            }
         });
         if (pickBtnSelector) {
             const cb = barEl.querySelector('[data-fp="change"]');
@@ -259,11 +378,35 @@
         if (showTone) {
             barEl.querySelector('[data-fp="br-slider"]').addEventListener('input', e => {
                 brightness = parseInt(e.target.value, 10) || 100;
+                comparingOrig = false;
                 emitChange(false);
             });
             barEl.querySelector('[data-fp="ct-slider"]').addEventListener('input', e => {
                 contrast = parseInt(e.target.value, 10) || 100;
+                comparingOrig = false;
                 emitChange(false);
+            });
+            barEl.querySelector('[data-fp="sat-slider"]').addEventListener('input', e => {
+                saturation = parseInt(e.target.value, 10) || 100;
+                comparingOrig = false;
+                emitChange(false);
+            });
+            barEl.querySelector('[data-fp="sh-slider"]').addEventListener('input', e => {
+                sharpnessAmt = parseInt(e.target.value, 10) || 0;
+                comparingOrig = false;
+                emitChange(false);
+            });
+            barEl.querySelector('[data-fp="auto-pro"]').addEventListener('click', () => {
+                brightness = 104;
+                contrast = 108;
+                saturation = 108;
+                sharpnessAmt = 35;
+                comparingOrig = false;
+                emitChange(true);
+            });
+            barEl.querySelector('[data-fp="compare"]').addEventListener('click', () => {
+                comparingOrig = !comparingOrig;
+                emitChange(true);
             });
         }
         syncUI();
@@ -668,6 +811,9 @@
             flipH = false;
             brightness = 100;
             contrast = 100;
+            saturation = 100;
+            sharpnessAmt = 0;
+            comparingOrig = false;
             if (cb) onChangeCb = cb;
             if (barEl) barEl.classList.remove('hidden');
             syncUI();

@@ -72,6 +72,7 @@
             scrollbar-width: none;
         }
     </style>
+    <script src="pro-mode.js"></script>
 </head>
 <body class="min-h-screen flex flex-col bg-[#edf2f9] text-slate-800 antialiased selection:bg-slate-700 selection:text-white">
 
@@ -1007,7 +1008,7 @@
             }
             const activeNavPill = document.querySelector('header .overflow-x-auto a.text-white');
             if (activeNavPill) activeNavPill.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
-            lucide.createIcons();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
         });
     </script>
 </body>
