@@ -259,6 +259,8 @@
             }
         };
 
+        const WEB3FORMS_KEY = '';
+
         async function handleContactSubmit(event) {
             event.preventDefault();
             const lang = localStorage.getItem('formphoto_lang') || 'gu';
@@ -277,25 +279,44 @@
             if (submitTxt) submitTxt.textContent = lang === 'en' ? 'Sending...' : (lang === 'hi' ? 'भेजा जा रहा है...' : 'મોકલી રહ્યા છીએ...');
             if (statusEl) statusEl.classList.add('hidden');
 
+            const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timer = ctrl ? setTimeout(() => ctrl.abort(), 7000) : null;
+
             try {
-                const formBody = new URLSearchParams({
-                    name,
-                    email,
-                    message: msg,
-                    _subject: `FormPhoto.in Contact from ${name}`,
-                    _replyto: email,
-                    _template: 'table',
-                    _captcha: 'false'
-                });
-                const res = await fetch('https://formsubmit.co/ajax/darjikhush77@gmail.com', {
-                    method: 'POST',
-                    headers: {
-                        'Accept': 'application/json'
-                    },
-                    body: formBody
-                });
-                const data = await res.json().catch(() => ({}));
-                const ok = res.ok && (data.success === true || data.success === 'true');
+                let res, data;
+                if (WEB3FORMS_KEY) {
+                    res = await fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        signal: ctrl ? ctrl.signal : undefined,
+                        body: JSON.stringify({
+                            access_key: WEB3FORMS_KEY,
+                            name,
+                            email,
+                            subject: `FormPhoto.in Contact from ${name}`,
+                            message: msg
+                        })
+                    });
+                    data = await res.json().catch(() => ({}));
+                } else {
+                    const formBody = new URLSearchParams({
+                        name,
+                        email,
+                        message: msg,
+                        _subject: `FormPhoto.in Contact from ${name}`,
+                        _replyto: email,
+                        _template: 'table',
+                        _captcha: 'false'
+                    });
+                    res = await fetch('https://formsubmit.co/ajax/darjikhush77@gmail.com', {
+                        method: 'POST',
+                        headers: { 'Accept': 'application/json' },
+                        signal: ctrl ? ctrl.signal : undefined,
+                        body: formBody
+                    });
+                    data = await res.json().catch(() => ({}));
+                }
+                const ok = res && res.ok && (data.success === true || data.success === 'true');
 
                 if (ok) {
                     event.target.reset();
@@ -312,20 +333,21 @@
                     }
                     return;
                 }
-                throw new Error(data.message || 'Submission requires activation or retry');
+                throw new Error((data && data.message) || 'Submission unavailable');
             } catch (err) {
                 if (statusEl) {
                     statusEl.className = 'p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold leading-relaxed';
                     if (lang === 'en') {
-                        statusEl.innerHTML = `⚠️ Could not deliver automatically right now. Click here to send directly via email: <a href="${mailtoUrl}" class="underline font-extrabold text-blue-700">darjikhush77@gmail.com</a>.`;
+                        statusEl.innerHTML = `⚠️ Direct mail server is unreachable right now. Click here to send via your email app: <a href="${mailtoUrl}" class="underline font-extrabold text-blue-700">darjikhush77@gmail.com</a>.`;
                     } else if (lang === 'hi') {
-                        statusEl.innerHTML = `⚠️ अभी स्वतः संदेश नहीं भेजा जा सका। कृपया सीधे ईमेल ऐप से भेजें: <a href="${mailtoUrl}" class="underline font-extrabold text-blue-700">darjikhush77@gmail.com</a>`;
+                        statusEl.innerHTML = `⚠️ ऑटोमैटिक मेल सर्वर अभी उपलब्ध नहीं है। ईमेल ऐप से भेजने के लिए यहाँ क्लिक करें: <a href="${mailtoUrl}" class="underline font-extrabold text-blue-700">darjikhush77@gmail.com</a>`;
                     } else {
-                        statusEl.innerHTML = `⚠️ અત્યારે ઓટોમેટિક સંદેશ મોકલાઈ શક્યો નથી. સીધો ઈમેલ મોકલવા અહીં ક્લિક કરો: <a href="${mailtoUrl}" class="underline font-extrabold text-blue-700">darjikhush77@gmail.com</a>`;
+                        statusEl.innerHTML = `⚠️ ઓટોમેટિક મેઈલ સર્વર અત્યારે ઉપલબ્ધ નથી. તમારી ઈમેલ એપથી મોકલવા અહીં ક્લિક કરો: <a href="${mailtoUrl}" class="underline font-extrabold text-blue-700">darjikhush77@gmail.com</a>`;
                     }
                     statusEl.classList.remove('hidden');
                 }
             } finally {
+                if (timer) clearTimeout(timer);
                 if (submitBtn) submitBtn.disabled = false;
                 if (submitTxt) submitTxt.textContent = origLabel;
             }
