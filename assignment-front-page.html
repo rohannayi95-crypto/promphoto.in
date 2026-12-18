@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="gu" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-adsense-account" content="ca-pub-6281788125402302">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6281788125402302" crossorigin="anonymous"></script>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Assignment &amp; Practical Front Page Maker (1-Click A4 PDF) | FormPhoto.in</title>
+    <meta name="description" content="Create professional college and school Assignment Front Pages, Practical File Covers, and Project Title Pages with custom college logo as 1-click A4 PDF.">
+    <link rel="canonical" href="https://photoresizer-wine.vercel.app/assignment-front-page">
+    <meta property="og:title" content="Assignment &amp; Practical Front Page Maker | FormPhoto.in">
+    <meta property="og:description" content="Design clean college assignment or school project cover pages in Gujarati, Hindi, or English and download A4 PDF.">
+    <meta property="og:url" content="https://photoresizer-wine.vercel.app/assignment-front-page">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="zip-pdf-utils.js"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; background-color: #edf2f9; color: #1e293b; }
+        .clay-surface { background: #ffffff; border-radius: 28px; box-shadow: 12px 16px 32px rgba(165, 180, 205, 0.35), -8px -8px 24px rgba(255, 255, 255, 0.95); border: 1px solid rgba(255, 255, 255, 0.85); }
+        .clay-pill { background: #f1f5fb; border-radius: 9999px; box-shadow: 4px 6px 12px rgba(165, 180, 205, 0.25), -3px -3px 8px rgba(255, 255, 255, 0.9); }
+        .clay-box { background: #ffffff; border-radius: 22px; box-shadow: 6px 8px 18px rgba(165, 180, 205, 0.24), -4px -4px 12px rgba(255, 255, 255, 0.95); border: 1px solid rgba(226, 232, 240, 0.85); }
+        .clay-btn-active { background: #ffffff; border-radius: 12px; color: #2563eb; font-weight: 800; box-shadow: 4px 5px 10px rgba(165, 180, 205, 0.35); }
+        .clay-icon-bubble { border-radius: 20px; box-shadow: 6px 8px 16px rgba(165, 180, 205, 0.28); }
+        .clay-action-btn { background: linear-gradient(135deg, #2563eb, #1d4ed8); border-radius: 18px; color: #ffffff; box-shadow: 6px 8px 20px rgba(37, 99, 235, 0.32); transition: all 0.2s ease; }
+        .clay-preset-btn { background: #f1f5fb; border-radius: 12px; box-shadow: 3px 4px 8px rgba(165, 180, 205, 0.25); }
+        .clay-preset-btn:hover, .clay-preset-btn.active { background: #2563eb; color: #ffffff; }
+        html, body { overflow-x: hidden; max-width: 100vw; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#edf2f9] text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+
+    <header class="sticky top-0 z-40 px-2 sm:px-4 py-2 sm:py-3">
+        <div class="max-w-6xl mx-auto clay-surface px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+            <a href="index.html" class="flex items-center space-x-2 sm:space-x-3 group min-w-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 clay-icon-bubble bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="book-open" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                </div>
+                <div class="truncate">
+                    <span class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900">FormPhoto<span class="text-blue-600">.in</span></span>
+                    <span class="hidden md:inline-block text-[10px] clay-pill px-2.5 py-0.5 font-bold ml-1.5 text-blue-700">Front Page Maker</span>
+                </div>
+            </a>
+            <div class="flex items-center space-x-1.5 sm:space-x-3 flex-shrink-0">
+                <div class="clay-pill p-1 sm:p-1.5 flex items-center text-[11px] sm:text-xs font-semibold">
+                    <button onclick="changeLanguage('gu')" id="lang-gu" class="px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active">ગુજરાતી</button>
+                    <button onclick="changeLanguage('hi')" id="lang-hi" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">हिन्दी</button>
+                    <button onclick="changeLanguage('en')" id="lang-en" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">English</button>
+                </div>
+                <a href="index.html" class="hidden sm:flex text-xs font-bold text-slate-700 hover:text-blue-600 clay-pill px-3.5 py-1.5 transition items-center gap-1.5">
+                    <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="nav_home">હોમ પેજ</span>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-2 px-1 sm:px-2 overflow-x-auto no-scrollbar">
+            <div class="flex space-x-2 py-1 text-xs min-w-max">
+                <a href="assignment-front-page.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold bg-blue-600 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap">📝 <span data-i18n="tab_afp">Front Page Maker</span></a>
+                <a href="notes-to-pdf.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">📓 <span>Notes to PDF</span></a>
+                <a href="student-resume-maker.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">💼 <span>Resume Maker</span></a>
+                <a href="student-calculators.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🧮 <span>CGPA &amp; Attendance</span></a>
+                <a href="scholarship-doc-kit.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🎒 <span>Scholarship Kit</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-3 sm:px-4 py-6 sm:py-8 flex-grow w-full space-y-8">
+        <div class="text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-1.5 clay-pill bg-white px-3.5 py-1 text-xs font-bold text-blue-700 mb-2">
+                <span>🎓</span> <span data-i18n="hero_pill">સ્કૂલ અને કોલેજ અસાઇનમેન્ટ / પ્રેક્ટિકલ ફ્રન્ટ પેજ</span>
+            </div>
+            <h1 class="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-i18n="hero_title">Assignment &amp; Practical Front Page Maker</h1>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 font-medium" data-i18n="hero_sub">કોલેજ/સ્કૂલનો લોગો, વિષય, રોલ નંબર અને ગાઇડનું નામ ઉમેરી ૧ ક્લિકમાં પ્રિન્ટ-રેડી A4 PDF ફ્રન્ટ પેજ બનાવો.</p>
+        </div>
+
+        <div class="clay-surface p-4 sm:p-7">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left: Form Controls -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="clay-box p-4 space-y-3 text-xs">
+                        <span class="font-extrabold text-slate-800 block" data-i18n="lbl_theme">બોર્ડર ડિઝાઇન (Page Style):</span>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button type="button" onclick="setTheme('classic', this)" class="th-btn clay-preset-btn active py-2 font-bold cursor-pointer">Classic Double</button>
+                            <button type="button" onclick="setTheme('ribbon', this)" class="th-btn clay-preset-btn py-2 font-bold text-slate-700 cursor-pointer">Modern Blue</button>
+                            <button type="button" onclick="setTheme('minimal', this)" class="th-btn clay-preset-btn py-2 font-bold text-slate-700 cursor-pointer">Minimal Box</button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                            <div class="sm:col-span-2">
+                                <label class="block font-bold text-slate-600 mb-1" data-i18n="lbl_inst">કોલેજ / સ્કૂલનું નામ (Institution Name):</label>
+                                <input type="text" id="fp-inst" value="Government Engineering College / School" class="fp-field w-full p-2 border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-900">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-600 mb-1" data-i18n="lbl_dept">વિભાગ / ધોરણ (Department / Std):</label>
+                                <input type="text" id="fp-dept" value="Department of Computer Engineering" class="fp-field w-full p-2 border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-900">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-600 mb-1" data-i18n="lbl_type">ફાઇલનો પ્રકાર (Document Type):</label>
+                                <select id="fp-type" class="fp-field w-full p-2 border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-900">
+                                    <option value="ASSIGNMENT">ASSIGNMENT</option>
+                                    <option value="PRACTICAL FILE">PRACTICAL FILE</option>
+                                    <option value="PROJECT REPORT">PROJECT REPORT</option>
+                                    <option value="LAB JOURNAL">LAB JOURNAL</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-600 mb-1" data-i18n="lbl_sub">વિષય (Subject Name &amp; Code):</label>
+                                <input type="text" id="fp-sub" value="Data Structures (3130702)" class="fp-field w-full p-2 border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-900">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-600 mb-1" data-i18n="lbl_sem">સેમેસ્ટર / વર્ષ (Semester / Year):</label>
+                                <input type="text" id="fp-sem" value="Semester - 3 (2026-27)" class="fp-field w-full p-2 border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-900">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block font-bold text-slate-600 mb-1" data-i18n="lbl_topic">વિષય/ટૉપિક (Topic / Assignment Title):</label>
+                                <input type="text" id="fp-topic" value="Assignment 1: Stacks, Queues & Linked Lists" class="fp-field w-full p-2 border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-900">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-600 mb-1" data-i18n="lbl_stu">વિદ્યાર્થીનું નામ (Submitted By):</label>
+                                <input type="text" id="fp-stu" value="Patel Aarav Kumar" class="fp-field w-full p-2 border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-900">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-600 mb-1" data-i18n="lbl_roll">રોલ / એનરોલમેન્ટ નં. (Roll / Enr No.):</label>
+                                <input type="text" id="fp-roll" value="250170107042" class="fp-field w-full p-2 border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-900">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-600 mb-1" data-i18n="lbl_guide">પ્રોફેસર / શિક્ષક (Submitted To):</label>
+                                <input type="text" id="fp-guide" value="Prof. R. K. Shah" class="fp-field w-full p-2 border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-900">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-600 mb-1" data-i18n="lbl_date">તારીખ (Submission Date):</label>
+                                <input type="text" id="fp-date" value="" class="fp-field w-full p-2 border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-900">
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                            <input type="file" id="logo-input" accept="image/*" class="hidden">
+                            <button type="button" onclick="document.getElementById('logo-input').click()" class="px-3.5 py-2 rounded-xl bg-blue-50 text-blue-700 font-bold hover:bg-blue-100 cursor-pointer" data-i18n="btn_logo">🏫 કોલેજ/સ્કૂલ Logo ઉમેરો (Optional)</button>
+                            <button type="button" id="clear-logo-btn" onclick="clearLogo()" class="hidden px-3 py-2 rounded-xl bg-rose-50 text-rose-700 font-bold cursor-pointer">✕ Remove Logo</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button type="button" onclick="downloadFrontPage('pdf')" class="clay-action-btn py-3.5 px-5 text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                            <span data-i18n="btn_pdf">A4 PDF ડાઉનલોડ કરો (.pdf)</span>
+                        </button>
+                        <button type="button" onclick="downloadFrontPage('jpg')" class="py-3.5 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer shadow">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span data-i18n="btn_jpg">HD JPG ડાઉનલોડ કરો</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Live A4 Preview -->
+                <div class="lg:col-span-6 space-y-2">
+                    <div class="clay-box p-3 bg-slate-100 space-y-2">
+                        <div class="flex justify-between items-center text-xs font-bold text-slate-700">
+                            <span data-i18n="lbl_prev">લાઇવ A4 પ્રિવ્યૂ (Live Preview):</span>
+                            <span class="text-blue-700">210 × 297 mm (A4)</span>
+                        </div>
+                        <div class="bg-slate-200/80 rounded-xl p-2 flex justify-center">
+                            <canvas id="afp-canvas" class="w-full max-w-[430px] h-auto bg-white shadow-lg rounded"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-14 pb-8 text-slate-500 text-xs px-2 sm:px-4">
+        <div class="max-w-6xl mx-auto clay-surface px-4 sm:px-6 py-5 sm:py-6 flex flex-col gap-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                <span class="font-extrabold text-slate-900 text-sm">FormPhoto.in • Front Page Maker</span>
+                <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 font-semibold text-slate-600 text-xs">
+                    <a href="about.html" class="hover:text-blue-600 transition" data-i18n="foot_about">About Us</a><span>•</span>
+                    <a href="exam-photo-guides.html" class="hover:text-blue-600 transition" data-i18n="foot_guides">Exam Guides</a><span>•</span>
+                    <a href="privacy.html" class="hover:text-blue-600 transition" data-i18n="foot_privacy">Privacy Policy</a><span>•</span>
+                    <a href="terms.html" class="hover:text-blue-600 transition" data-i18n="foot_terms">Terms of Service</a><span>•</span>
+                    <a href="contact.html" class="hover:text-blue-600 transition" data-i18n="foot_contact">Contact Us</a>
+                </div>
+                <span class="text-emerald-600 font-bold text-xs" data-i18n="foot_safe">🔒 ૧૦૦% સેફ & પ્રાઇવેટ</span>
+            </div>
+            <div class="pt-3 border-t border-slate-200/60 text-center">
+                <p class="text-[11px] text-slate-500" data-i18n="footer_sub">ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const I18N = {
+            gu: {
+                nav_home: "હોમ પેજ", tab_afp: "Front Page Maker", hero_pill: "સ્કૂલ અને કોલેજ અસાઇનમેન્ટ / પ્રેક્ટિકલ ફ્રન્ટ પેજ",
+                hero_title: "Assignment & Practical Front Page Maker", hero_sub: "કોલેજ/સ્કૂલનો લોગો, વિષય, રોલ નંબર અને ગાઇડનું નામ ઉમેરી ૧ ક્લિકમાં પ્રિન્ટ-રેડી A4 PDF ફ્રન્ટ પેજ બનાવો.",
+                lbl_theme: "બોર્ડર ડિઝાઇન:", lbl_inst: "કોલેજ / સ્કૂલનું નામ:", lbl_dept: "વિભાગ / ધોરણ:", lbl_type: "ફાઇલનો પ્રકાર:",
+                lbl_sub: "વિષય (Subject):", lbl_sem: "સેમેસ્ટર / વર્ષ:", lbl_topic: "વિષય/ટૉપિક:", lbl_stu: "વિદ્યાર્થીનું નામ:",
+                lbl_roll: "રોલ / એનરોલમેન્ટ નં.:", lbl_guide: "પ્રોફેસર / શિક્ષક:", lbl_date: "તારીખ:", btn_logo: "🏫 કોલેજ/સ્કૂલ Logo ઉમેરો",
+                btn_pdf: "A4 PDF ડાઉનલોડ કરો (.pdf)", btn_jpg: "HD JPG ડાઉનલોડ કરો", lbl_prev: "લાઇવ A4 પ્રિવ્યૂ:",
+                foot_about: "અમારા વિશે", foot_guides: "પરીક્ષા ગાઇડ્સ", foot_privacy: "પ્રાઇવસી પોલિસી", foot_terms: "નિયમો અને શરતો", foot_contact: "સંપર્ક કરો", foot_safe: "🔒 ૧૦૦% સેફ & પ્રાઇવેટ",
+                footer_sub: "ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી."
+            },
+            hi: {
+                nav_home: "होम पेज", tab_afp: "Front Page Maker", hero_pill: "स्कूल व कॉलेज असाइनमेंट / प्रैक्टिकल फ्रंट पेज",
+                hero_title: "Assignment & Practical Front Page Maker", hero_sub: "कॉलेज/स्कूल का लोगो, विषय, रोल नंबर और गाइड का नाम डालकर 1 क्लिक में A4 PDF फ्रंट पेज डाउनलोड करें।",
+                lbl_theme: "बॉर्डर डिज़ाइन:", lbl_inst: "कॉलेज / स्कूल का नाम:", lbl_dept: "विभाग / कक्षा:", lbl_type: "फ़ाइल का प्रकार:",
+                lbl_sub: "विषय (Subject):", lbl_sem: "सेमेस्टर / वर्ष:", lbl_topic: "टॉपिक / शीर्षक:", lbl_stu: "छात्र का नाम:",
+                lbl_roll: "रोल / एनरोलमेंट नंबर:", lbl_guide: "प्रोफेसर / शिक्षक:", lbl_date: "दिनांक:", btn_logo: "🏫 कॉलेज/स्कूल Logo चुनें",
+                btn_pdf: "A4 PDF डाउनलोड करें (.pdf)", btn_jpg: "HD JPG डाउनलोड करें", lbl_prev: "लाइव A4 प्रीव्यू:",
+                foot_about: "हमारे बारे में", foot_guides: "परीक्षा गाइड", foot_privacy: "प्राइवेसी पॉलिसी", foot_terms: "नियम और शर्तें", foot_contact: "संपर्क करें", foot_safe: "🔒 100% सुरक्षित और प्राइवेट",
+                footer_sub: "अस्वीकरण: FormPhoto.in एक स्वतंत्र छात्र सहायता उपकरण है और किसी भी सरकारी भर्ती बोर्ड से संबद्ध नहीं है।"
+            },
+            en: {
+                nav_home: "Home", tab_afp: "Front Page Maker", hero_pill: "College & School Assignment / Practical Cover Page",
+                hero_title: "Assignment & Practical Front Page Maker", hero_sub: "Add your college/school name, optional logo, subject, roll number, and guide to download a print-ready A4 PDF in 1 click.",
+                lbl_theme: "Border Style:", lbl_inst: "College / School Name:", lbl_dept: "Department / Standard:", lbl_type: "Document Type:",
+                lbl_sub: "Subject & Code:", lbl_sem: "Semester / Academic Year:", lbl_topic: "Topic / Assignment Title:", lbl_stu: "Student Name:",
+                lbl_roll: "Roll / Enrollment No.:", lbl_guide: "Submitted To (Guide):", lbl_date: "Date:", btn_logo: "🏫 Add College/School Logo",
+                btn_pdf: "Download A4 PDF (.pdf)", btn_jpg: "Download HD JPG", lbl_prev: "Live A4 Preview:",
+                foot_about: "About Us", foot_guides: "Exam Guides", foot_privacy: "Privacy Policy", foot_terms: "Terms of Service", foot_contact: "Contact Us", foot_safe: "🔒 100% Secure & Private",
+                footer_sub: "Disclaimer: FormPhoto.in is an independent student assistance tool and is not affiliated with any government board."
+            }
+        };
+
+        let currentLang = localStorage.getItem('formphoto_lang') || 'gu';
+        let theme = 'classic';
+        let logoImg = null;
+        let renderTimer = null;
+        const canvas = document.getElementById('afp-canvas');
+        window.lastFrontPdfBytes = 0;
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('formphoto_lang', lang);
+            ['gu', 'hi', 'en'].forEach(l => {
+                const b = document.getElementById('lang-' + l);
+                if (b) b.className = (l === lang) ? 'px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active' : 'px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900';
+            });
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (I18N[lang] && I18N[lang][k]) el.textContent = I18N[lang][k];
+            });
+        }
+
+        function setTheme(t, btn) {
+            theme = t;
+            document.querySelectorAll('.th-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            drawCover(canvas, 1240, 1754);
+        }
+
+        function clearLogo() {
+            logoImg = null;
+            document.getElementById('logo-input').value = '';
+            document.getElementById('clear-logo-btn').classList.add('hidden');
+            drawCover(canvas, 1240, 1754);
+        }
+
+        document.getElementById('logo-input').addEventListener('change', e => {
+            const f = e.target.files[0];
+            if (!f) return;
+            const u = URL.createObjectURL(f);
+            const img = new Image();
+            img.onload = () => {
+                URL.revokeObjectURL(u);
+                logoImg = img;
+                document.getElementById('clear-logo-btn').classList.remove('hidden');
+                drawCover(canvas, 1240, 1754);
+            };
+            img.src = u;
+        });
+
+        function wrapCenteredLines(ctx, text, maxW) {
+            const words = (text || '').trim().split(/\s+/).filter(Boolean);
+            if (!words.length) return [''];
+            const lines = [];
+            let cur = words[0];
+            for (let i = 1; i < words.length; i++) {
+                const test = cur + ' ' + words[i];
+                if (ctx.measureText(test).width <= maxW) cur = test;
+                else { lines.push(cur); cur = words[i]; }
+            }
+            lines.push(cur);
+            return lines;
+        }
+
+        function drawCover(targetCanvas, W, H) {
+            targetCanvas.width = W;
+            targetCanvas.height = H;
+            const ctx = targetCanvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, W, H);
+
+            // Border Themes
+            const m = Math.round(W * 0.055);
+            if (theme === 'classic') {
+                ctx.strokeStyle = '#1e3a8a';
+                ctx.lineWidth = Math.max(4, Math.round(W * 0.006));
+                ctx.strokeRect(m, m, W - m * 2, H - m * 2);
+                ctx.lineWidth = Math.max(2, Math.round(W * 0.002));
+                ctx.strokeRect(m + 14, m + 14, W - (m + 14) * 2, H - (m + 14) * 2);
+            } else if (theme === 'ribbon') {
+                ctx.fillStyle = '#1d4ed8';
+                ctx.fillRect(0, 0, W, Math.round(H * 0.025));
+                ctx.fillRect(0, H - Math.round(H * 0.02), W, Math.round(H * 0.02));
+                ctx.strokeStyle = '#93c5fd';
+                ctx.lineWidth = 4;
+                ctx.strokeRect(m, m, W - m * 2, H - m * 2);
+            } else {
+                ctx.strokeStyle = '#0f172a';
+                ctx.lineWidth = 4;
+                ctx.strokeRect(m, m, W - m * 2, H - m * 2);
+            }
+
+            const inst = document.getElementById('fp-inst').value || 'Institution Name';
+            const dept = document.getElementById('fp-dept').value || '';
+            const docType = document.getElementById('fp-type').value || 'ASSIGNMENT';
+            const sub = document.getElementById('fp-sub').value || '';
+            const sem = document.getElementById('fp-sem').value || '';
+            const topic = document.getElementById('fp-topic').value || '';
+            const stu = document.getElementById('fp-stu').value || '';
+            const roll = document.getElementById('fp-roll').value || '';
+            const guide = document.getElementById('fp-guide').value || '';
+            const dateVal = document.getElementById('fp-date').value || '';
+
+            const maxTextW = W - m * 2 - 100;
+            let y = m + 115;
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#0f172a';
+            ctx.font = `800 ${Math.round(W * 0.036)}px "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif`;
+            const instLines = wrapCenteredLines(ctx, inst.toUpperCase(), maxTextW);
+            instLines.slice(0, 2).forEach(line => {
+                ctx.fillText(line, W / 2, y);
+                y += Math.round(W * 0.048);
+            });
+
+            if (dept.trim()) {
+                ctx.fillStyle = '#1e40af';
+                ctx.font = `700 ${Math.round(W * 0.024)}px "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif`;
+                wrapCenteredLines(ctx, dept, maxTextW).slice(0, 2).forEach(l => {
+                    ctx.fillText(l, W / 2, y + 6);
+                    y += Math.round(W * 0.034);
+                });
+            }
+
+            // Optional Logo or Crest Emblem
+            y += 28;
+            const logoBox = Math.round(W * 0.16);
+            if (logoImg) {
+                const sc = Math.min(logoBox / logoImg.naturalWidth, logoBox / logoImg.naturalHeight);
+                const lw = logoImg.naturalWidth * sc, lh = logoImg.naturalHeight * sc;
+                ctx.drawImage(logoImg, (W - lw) / 2, y, lw, lh);
+                y += logoBox + 45;
+            } else {
+                y += 30;
+            }
+
+            // Document Type Banner Pill
+            const pillW = Math.round(W * 0.56);
+            const pillH = Math.round(W * 0.075);
+            ctx.fillStyle = theme === 'minimal' ? '#0f172a' : '#1d4ed8';
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect((W - pillW) / 2, y, pillW, pillH, 16);
+            else ctx.rect((W - pillW) / 2, y, pillW, pillH);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `800 ${Math.round(W * 0.034)}px "Plus Jakarta Sans", sans-serif`;
+            ctx.fillText(docType, W / 2, y + pillH * 0.65);
+            y += pillH + 75;
+
+            // Subject + Topic Box
+            const boxX = m + 65;
+            const boxW = W - (m + 65) * 2;
+            ctx.fillStyle = '#f8fafc';
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 2;
+            ctx.fillRect(boxX, y, boxW, Math.round(H * 0.21));
+            ctx.strokeRect(boxX, y, boxW, Math.round(H * 0.21));
+
+            let ty = y + 60;
+            ctx.fillStyle = '#475569';
+            ctx.font = `700 ${Math.round(W * 0.020)}px "Plus Jakarta Sans", sans-serif`;
+            ctx.fillText('SUBJECT & TOPIC', W / 2, ty);
+            ty += 48;
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = `800 ${Math.round(W * 0.029)}px "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif`;
+            wrapCenteredLines(ctx, sub, boxW - 50).slice(0, 2).forEach(l => {
+                ctx.fillText(l, W / 2, ty);
+                ty += 42;
+            });
+
+            ctx.fillStyle = '#1e40af';
+            ctx.font = `700 ${Math.round(W * 0.023)}px "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif`;
+            wrapCenteredLines(ctx, topic, boxW - 50).slice(0, 3).forEach(l => {
+                ctx.fillText(l, W / 2, ty + 8);
+                ty += 36;
+            });
+
+            // Bottom Submitted By / Submitted To Section
+            const botY = H - m - 320;
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(m + 50, botY - 40); ctx.lineTo(W - m - 50, botY - 40); ctx.stroke();
+
+            ctx.textAlign = 'left';
+            const leftX = m + 65;
+            const rightX = Math.round(W * 0.54);
+
+            ctx.fillStyle = '#64748b';
+            ctx.font = `800 ${Math.round(W * 0.018)}px "Plus Jakarta Sans", sans-serif`;
+            ctx.fillText('SUBMITTED BY:', leftX, botY);
+            ctx.fillText('SUBMITTED TO:', rightX, botY);
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = `800 ${Math.round(W * 0.024)}px "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif`;
+            ctx.fillText(stu, leftX, botY + 46);
+            ctx.fillText(guide, rightX, botY + 46);
+
+            ctx.fillStyle = '#334155';
+            ctx.font = `600 ${Math.round(W * 0.020)}px "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif`;
+            ctx.fillText(`Roll / Enr No.: ${roll}`, leftX, botY + 86);
+            ctx.fillText(sem, leftX, botY + 124);
+            ctx.fillText(`Date: ${dateVal}`, rightX, botY + 86);
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#64748b';
+            ctx.font = `600 ${Math.round(W * 0.017)}px "Plus Jakarta Sans", sans-serif`;
+            ctx.fillText('Academic Year 2026-27', W / 2, H - m - 48);
+        }
+
+        document.querySelectorAll('.fp-field').forEach(el => {
+            el.addEventListener('input', () => {
+                clearTimeout(renderTimer);
+                renderTimer = setTimeout(() => drawCover(canvas, 1240, 1754), 110);
+            });
+        });
+
+        async function downloadFrontPage(type) {
+            const hi = document.createElement('canvas');
+            drawCover(hi, 1240, 1754);
+            const blob = await new Promise(r => hi.toBlob(r, 'image/jpeg', 0.93));
+            let outBlob = blob, filename = 'assignment-front-page.jpg';
+            if (type === 'pdf' && window.FormPhotoUtils) {
+                const raw = new Uint8Array(await blob.arrayBuffer());
+                outBlob = FormPhotoUtils.assemblePdfFromJpegs([{ jpeg: raw, w: hi.width, h: hi.height }], { pageW: 595.28, pageH: 841.89 });
+                filename = 'assignment-front-page.pdf';
+                window.lastFrontPdfBytes = outBlob.size;
+            }
+            const u = URL.createObjectURL(outBlob);
+            const a = document.createElement('a');
+            a.href = u;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(u), 2000);
+            return outBlob;
+        }
+        window.downloadFrontPage = downloadFrontPage;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const d = new Date();
+            document.getElementById('fp-date').value = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+            changeLanguage(currentLang);
+            drawCover(canvas, 1240, 1754);
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

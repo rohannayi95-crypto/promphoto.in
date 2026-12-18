@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="gu" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-adsense-account" content="ca-pub-6281788125402302">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6281788125402302" crossorigin="anonymous"></script>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Digital Gujarat, MYSY, NSP &amp; Admission Document Kit | FormPhoto.in</title>
+    <meta name="description" content="Complete document checklist and 1-click PDF/JPG KB compressor for Digital Gujarat Scholarship, MYSY, NSP, and GCAS/ACPC College Admissions.">
+    <link rel="canonical" href="https://photoresizer-wine.vercel.app/scholarship-doc-kit">
+    <meta property="og:title" content="Scholarship &amp; College Admission Document Kit | FormPhoto.in">
+    <meta property="og:description" content="Prepare Income, Caste, LC, Marksheet &amp; Passbook PDFs under exact Digital Gujarat / MYSY / NSP KB limits.">
+    <meta property="og:url" content="https://photoresizer-wine.vercel.app/scholarship-doc-kit">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="zip-pdf-utils.js"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; background-color: #edf2f9; color: #1e293b; }
+        .clay-surface { background: #ffffff; border-radius: 28px; box-shadow: 12px 16px 32px rgba(165, 180, 205, 0.35), -8px -8px 24px rgba(255, 255, 255, 0.95); border: 1px solid rgba(255, 255, 255, 0.85); }
+        .clay-pill { background: #f1f5fb; border-radius: 9999px; box-shadow: 4px 6px 12px rgba(165, 180, 205, 0.25), -3px -3px 8px rgba(255, 255, 255, 0.9); }
+        .clay-box { background: #ffffff; border-radius: 22px; box-shadow: 6px 8px 18px rgba(165, 180, 205, 0.24), -4px -4px 12px rgba(255, 255, 255, 0.95); border: 1px solid rgba(226, 232, 240, 0.85); }
+        .clay-btn-active { background: #ffffff; border-radius: 12px; color: #2563eb; font-weight: 800; box-shadow: 4px 5px 10px rgba(165, 180, 205, 0.35); }
+        .clay-icon-bubble { border-radius: 20px; box-shadow: 6px 8px 16px rgba(165, 180, 205, 0.28); }
+        .clay-dropzone { background: #f8fafc; border-radius: 20px; border: 2px dashed #cbd5e1; transition: all 0.2s ease; }
+        .clay-action-btn { background: linear-gradient(135deg, #0d9488, #0f766e); border-radius: 18px; color: #ffffff; box-shadow: 6px 8px 20px rgba(13, 148, 136, 0.32); transition: all 0.2s ease; }
+        .clay-preset-btn { background: #f1f5fb; border-radius: 12px; box-shadow: 3px 4px 8px rgba(165, 180, 205, 0.25); }
+        .clay-preset-btn:hover, .clay-preset-btn.active { background: #0d9488; color: #ffffff; }
+        html, body { overflow-x: hidden; max-width: 100vw; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#edf2f9] text-slate-800 antialiased selection:bg-teal-600 selection:text-white">
+
+    <header class="sticky top-0 z-40 px-2 sm:px-4 py-2 sm:py-3">
+        <div class="max-w-6xl mx-auto clay-surface px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+            <a href="index.html" class="flex items-center space-x-2 sm:space-x-3 group min-w-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 clay-icon-bubble bg-gradient-to-tr from-teal-600 to-emerald-600 text-white flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="graduation-cap" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                </div>
+                <div class="truncate">
+                    <span class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900">FormPhoto<span class="text-blue-600">.in</span></span>
+                    <span class="hidden md:inline-block text-[10px] clay-pill px-2.5 py-0.5 font-bold ml-1.5 text-teal-700">Scholarship &amp; Admission Kit</span>
+                </div>
+            </a>
+            <div class="flex items-center space-x-1.5 sm:space-x-3 flex-shrink-0">
+                <div class="clay-pill p-1 sm:p-1.5 flex items-center text-[11px] sm:text-xs font-semibold">
+                    <button onclick="changeLanguage('gu')" id="lang-gu" class="px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active">ગુજરાતી</button>
+                    <button onclick="changeLanguage('hi')" id="lang-hi" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">हिन्दी</button>
+                    <button onclick="changeLanguage('en')" id="lang-en" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">English</button>
+                </div>
+                <a href="index.html" class="hidden sm:flex text-xs font-bold text-slate-700 hover:text-teal-600 clay-pill px-3.5 py-1.5 transition items-center gap-1.5">
+                    <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="nav_home">હોમ પેજ</span>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-2 px-1 sm:px-2 overflow-x-auto no-scrollbar">
+            <div class="flex space-x-2 py-1 text-xs min-w-max">
+                <a href="scholarship-doc-kit.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold bg-teal-600 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap">🎒 <span data-i18n="tab_sch">Scholarship Kit</span></a>
+                <a href="assignment-front-page.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">📝 <span>Front Page</span></a>
+                <a href="notes-to-pdf.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">📓 <span>Notes to PDF</span></a>
+                <a href="student-resume-maker.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">💼 <span>Resume Maker</span></a>
+                <a href="student-calculators.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🧮 <span>CGPA &amp; Attendance</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-3 sm:px-4 py-6 sm:py-8 flex-grow w-full space-y-8">
+        <div class="text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-1.5 clay-pill bg-white px-3.5 py-1 text-xs font-bold text-teal-700 mb-2">
+                <span>🎒</span> <span data-i18n="hero_pill">Digital Gujarat, MYSY, NSP &amp; એડમિશન ડોક્યુમેન્ટ કિટ</span>
+            </div>
+            <h1 class="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-i18n="hero_title">Scholarship &amp; College Admission Document Kit</h1>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 font-medium" data-i18n="hero_sub">સ્કોલરશિપ કે કોલેજ એડમિશનમાં કયા ડોક્યુમેન્ટ કેટલી સાઇઝમાં જોઈએ તેનું Checklist જુઓ અને અહીંથી જ Exact PDF/JPG બનાવો.</p>
+        </div>
+
+        <div class="clay-surface p-4 sm:p-7 space-y-6">
+            <!-- Portal Selector -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-extrabold">
+                <button type="button" onclick="selectPortal('digiguj', this)" class="ptl-btn clay-preset-btn active py-2.5 px-2 cursor-pointer">Digital Gujarat</button>
+                <button type="button" onclick="selectPortal('mysy', this)" class="ptl-btn clay-preset-btn py-2.5 px-2 text-slate-700 cursor-pointer">MYSY Gujarat</button>
+                <button type="button" onclick="selectPortal('nsp', this)" class="ptl-btn clay-preset-btn py-2.5 px-2 text-slate-700 cursor-pointer">NSP Scholarship</button>
+                <button type="button" onclick="selectPortal('gcas', this)" class="ptl-btn clay-preset-btn py-2.5 px-2 text-slate-700 cursor-pointer">GCAS / ACPC Admission</button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left: Document Checklist -->
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="flex justify-between items-center text-xs font-extrabold text-slate-800">
+                        <span data-i18n="lbl_chk">જરૂરી ડોક્યુમેન્ટ્સ Checklist (ક્લિક કરીને તૈયાર કરો):</span>
+                        <span id="chk-count-badge" class="px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700">0 / 0 Ready</span>
+                    </div>
+                    <div id="doc-checklist" class="space-y-2.5"></div>
+                </div>
+
+                <!-- Right: Instant Portal Document Maker -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="clay-box p-4 space-y-3 text-xs">
+                        <div class="flex justify-between items-center">
+                            <span class="font-extrabold text-slate-900" data-i18n="lbl_maker">૧-ક્લિક ડોક્યુમેન્ટ ફાઇલ બનાવો:</span>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-600 mb-1" data-i18n="lbl_sel_doc">પસંદ કરેલ દસ્તાવેજ (Document):</label>
+                            <select id="maker-doc-select" onchange="updateTargetDisplay()" class="w-full p-2 border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-900"></select>
+                        </div>
+                        <div id="maker-spec-pill" class="p-2.5 rounded-xl bg-teal-50 border border-teal-200 font-bold text-teal-900 text-[11px]"></div>
+
+                        <input type="file" id="kit-file-in" accept="image/*" multiple class="hidden">
+                        <div onclick="document.getElementById('kit-file-in').click()" class="clay-dropzone p-5 text-center cursor-pointer space-y-1.5">
+                            <div class="w-10 h-10 clay-icon-bubble bg-teal-50 text-teal-600 flex items-center justify-center mx-auto">
+                                <i data-lucide="file-plus" class="w-5 h-5"></i>
+                            </div>
+                            <p class="font-extrabold text-slate-800" data-i18n="drop_t">ફોટો અથવા ડોક્યુમેન્ટ સ્કેન પસંદ કરો (૧ કે વધુ)</p>
+                            <p id="kit-out-status" class="text-[11px] font-bold text-teal-700"></p>
+                        </div>
+                    </div>
+
+                    <button id="kit-dl-btn" disabled onclick="downloadKitFile()" class="w-full clay-action-btn py-3.5 px-6 text-sm font-extrabold flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer">
+                        <i data-lucide="download" class="w-5 h-5"></i>
+                        <span data-i18n="btn_dl">તૈયાર ફાઇલ ડાઉનલોડ કરો</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-14 pb-8 text-slate-500 text-xs px-2 sm:px-4">
+        <div class="max-w-6xl mx-auto clay-surface px-4 sm:px-6 py-5 sm:py-6 flex flex-col gap-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                <span class="font-extrabold text-slate-900 text-sm">FormPhoto.in • Scholarship &amp; Admission Kit</span>
+                <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 font-semibold text-slate-600 text-xs">
+                    <a href="about.html" class="hover:text-blue-600 transition" data-i18n="foot_about">About Us</a><span>•</span>
+                    <a href="exam-photo-guides.html" class="hover:text-blue-600 transition" data-i18n="foot_guides">Exam Guides</a><span>•</span>
+                    <a href="privacy.html" class="hover:text-blue-600 transition" data-i18n="foot_privacy">Privacy Policy</a><span>•</span>
+                    <a href="terms.html" class="hover:text-blue-600 transition" data-i18n="foot_terms">Terms of Service</a><span>•</span>
+                    <a href="contact.html" class="hover:text-blue-600 transition" data-i18n="foot_contact">Contact Us</a>
+                </div>
+                <span class="text-emerald-600 font-bold text-xs" data-i18n="foot_safe">🔒 ૧૦૦% સેફ & પ્રાઇવેટ</span>
+            </div>
+            <div class="pt-3 border-t border-slate-200/60 text-center">
+                <p class="text-[11px] text-slate-500" data-i18n="footer_sub">ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const PORTAL_DOCS = {
+            digiguj: [
+                { id: 'dg_photo', label: 'Passport Photo', fmt: 'jpg', maxKb: 100, note: 'JPG ≤ 100 KB (Clean White/Light BG)' },
+                { id: 'dg_income', label: 'Income Certificate (આવકનો દાખલો)', fmt: 'pdf', maxKb: 200, note: 'PDF ≤ 200 KB (Mamlatdar/TDO)' },
+                { id: 'dg_caste', label: 'Caste / EWS Certificate (જાતિનો દાખલો)', fmt: 'pdf', maxKb: 200, note: 'PDF ≤ 200 KB' },
+                { id: 'dg_mark', label: 'Previous Year Marksheet', fmt: 'pdf', maxKb: 200, note: 'PDF ≤ 200 KB' },
+                { id: 'dg_bank', label: 'Bank Passbook First Page + Aadhaar', fmt: 'pdf', maxKb: 200, note: 'PDF ≤ 200 KB' },
+                { id: 'dg_fee', label: 'College Fee Receipt / Bonafide', fmt: 'pdf', maxKb: 200, note: 'PDF ≤ 200 KB' }
+            ],
+            mysy: [
+                { id: 'my_photo', label: 'Passport Photo', fmt: 'jpg', maxKb: 50, note: 'JPG ≤ 50 KB' },
+                { id: 'my_aadhar', label: 'Aadhaar Card (Front + Back)', fmt: 'pdf', maxKb: 200, note: 'PDF ≤ 200 KB' },
+                { id: 'my_mark10', label: '10th & 12th Marksheets', fmt: 'pdf', maxKb: 300, note: 'PDF ≤ 300 KB' },
+                { id: 'my_income', label: 'Self-Declaration / Income Certificate', fmt: 'pdf', maxKb: 200, note: 'PDF ≤ 200 KB' },
+                { id: 'my_fee', label: 'Tuition Fee Receipt & Admission Letter', fmt: 'pdf', maxKb: 300, note: 'PDF ≤ 300 KB' },
+                { id: 'my_hostel', label: 'Hostel / Food Bill Receipt (if applicable)', fmt: 'pdf', maxKb: 200, note: 'PDF ≤ 200 KB' }
+            ],
+            nsp: [
+                { id: 'nsp_photo', label: 'Student Photo', fmt: 'jpg', maxKb: 100, note: 'JPG ≤ 100 KB' },
+                { id: 'nsp_bonafide', label: 'Institute Bonafide Certificate', fmt: 'pdf', maxKb: 200, note: 'PDF ≤ 200 KB' },
+                { id: 'nsp_income', label: 'Family Income Certificate', fmt: 'pdf', maxKb: 200, note: 'PDF ≤ 200 KB' },
+                { id: 'nsp_mark', label: 'Last Exam Marksheet', fmt: 'pdf', maxKb: 200, note: 'PDF ≤ 200 KB' },
+                { id: 'nsp_bank', label: 'Bank Passbook Copy', fmt: 'pdf', maxKb: 200, note: 'PDF ≤ 200 KB' }
+            ],
+            gcas: [
+                { id: 'gc_photo', label: 'Candidate Photo', fmt: 'jpg', maxKb: 50, note: 'JPG ≤ 50 KB' },
+                { id: 'gc_sign', label: 'Candidate Signature', fmt: 'jpg', maxKb: 20, note: 'JPG ≤ 20 KB' },
+                { id: 'gc_lc', label: 'School Leaving Certificate (LC)', fmt: 'pdf', maxKb: 200, note: 'PDF ≤ 200 KB' },
+                { id: 'gc_mark', label: '12th / Qualifying Marksheet', fmt: 'pdf', maxKb: 200, note: 'PDF ≤ 200 KB' },
+                { id: 'gc_caste', label: 'Caste / NCL / EWS Certificate', fmt: 'pdf', maxKb: 200, note: 'PDF ≤ 200 KB' }
+            ]
+        };
+
+        const I18N = {
+            gu: {
+                nav_home: "હોમ પેજ", tab_sch: "Scholarship Kit", hero_pill: "Digital Gujarat, MYSY, NSP & એડમિશન ડોક્યુમેન્ટ કિટ",
+                hero_title: "Scholarship & College Admission Document Kit", hero_sub: "સ્કોલરશિપ કે એડમિશનમાં કયા ડોક્યુમેન્ટ કેટલી સાઇઝમાં જોઈએ તેનું Checklist જુઓ અને અહીંથી જ Exact PDF/JPG બનાવો.",
+                lbl_chk: "જરૂરી ડોક્યુમેન્ટ્સ Checklist:", lbl_maker: "૧-ક્લિક ડોક્યુમેન્ટ ફાઇલ બનાવો:", lbl_sel_doc: "પસંદ કરેલ દસ્તાવેજ:",
+                drop_t: "ફોટો કે ડોક્યુમેન્ટ સ્કેન પસંદ કરો (૧ કે વધુ)", btn_dl: "તૈયાર ફાઇલ ડાઉનલોડ કરો",
+                foot_about: "અમારા વિશે", foot_guides: "પરીક્ષા ગાઇડ્સ", foot_privacy: "પ્રાઇવસી પોલિસી", foot_terms: "નિયમો અને શરતો", foot_contact: "સંપર્ક કરો", foot_safe: "🔒 ૧૦૦% સેફ & પ્રાઇવેટ",
+                footer_sub: "ડિસ્ક્લેમર: FormPhoto.in એક સ્વતંત્ર વિદ્યાર્થી સહાયક સાધન છે અને તે કોઈપણ સરકારી ભરતી બોર્ડ સાથે જોડાયેલ નથી."
+            },
+            hi: {
+                nav_home: "होम पेज", tab_sch: "Scholarship Kit", hero_pill: "Digital Gujarat, MYSY, NSP और एडमिशन डॉक्यूमेंट किट",
+                hero_title: "Scholarship & College Admission Document Kit", hero_sub: "छात्रवृत्ति व एडमिशन के दस्तावेज़ों की Checklist देखें और यहीं से Exact PDF/JPG तैयार करें।",
+                lbl_chk: "आवश्यक दस्तावेज़ Checklist:", lbl_maker: "1-क्लिक में दस्तावेज़ तैयार करें:", lbl_sel_doc: "चुना गया दस्तावेज़:",
+                drop_t: "फोटो या स्कैन पेज चुनें (1 या अधिक)", btn_dl: "तैयार फ़ाइल डाउनलोड करें",
+                foot_about: "हमारे बारे में", foot_guides: "परीक्षा गाइड", foot_privacy: "प्राइवेसी पॉलिसी", foot_terms: "नियम और शर्तें", foot_contact: "संपर्क करें", foot_safe: "🔒 100% सुरक्षित और प्राइवेट",
+                footer_sub: "अस्वीकरण: FormPhoto.in एक स्वतंत्र छात्र सहायता उपकरण है और किसी भी सरकारी भर्ती बोर्ड से संबद्ध नहीं है।"
+            },
+            en: {
+                nav_home: "Home", tab_sch: "Scholarship Kit", hero_pill: "Digital Gujarat, MYSY, NSP & College Admission Kit",
+                hero_title: "Scholarship & College Admission Document Kit", hero_sub: "Follow the portal-specific document checklist and convert photos or marksheet scans to exact KB PDF/JPG right here.",
+                lbl_chk: "Required Documents Checklist:", lbl_maker: "1-Click Document File Builder:", lbl_sel_doc: "Target Document:",
+                drop_t: "Select Photo or Scan Pages (1 or more)", btn_dl: "Download Ready Document",
+                foot_about: "About Us", foot_guides: "Exam Guides", foot_privacy: "Privacy Policy", foot_terms: "Terms of Service", foot_contact: "Contact Us", foot_safe: "🔒 100% Secure & Private",
+                footer_sub: "Disclaimer: FormPhoto.in is an independent student assistance tool and is not affiliated with any government board."
+            }
+        };
+
+        let currentLang = localStorage.getItem('formphoto_lang') || 'gu';
+        let portal = 'digiguj';
+        let checkedState = JSON.parse(localStorage.getItem('fp_sch_checked') || '{}');
+        let outBlob = null, outFilename = 'document.pdf';
+        window.lastKitBytes = 0;
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('formphoto_lang', lang);
+            ['gu', 'hi', 'en'].forEach(l => {
+                const b = document.getElementById('lang-' + l);
+                if (b) b.className = (l === lang) ? 'px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active' : 'px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900';
+            });
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (I18N[lang] && I18N[lang][k]) el.textContent = I18N[lang][k];
+            });
+        }
+
+        function selectPortal(p, btn) {
+            portal = p;
+            document.querySelectorAll('.ptl-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderPortalDocs();
+        }
+
+        function toggleDocCheck(id) {
+            checkedState[id] = !checkedState[id];
+            localStorage.setItem('fp_sch_checked', JSON.stringify(checkedState));
+            updateReadyBadge();
+        }
+
+        function updateReadyBadge() {
+            const docs = PORTAL_DOCS[portal] || [];
+            const done = docs.filter(d => checkedState[d.id]).length;
+            document.getElementById('chk-count-badge').textContent = `${done} / ${docs.length} Ready`;
+        }
+
+        function chooseForMaker(id) {
+            document.getElementById('maker-doc-select').value = id;
+            updateTargetDisplay();
+        }
+
+        function renderPortalDocs() {
+            const docs = PORTAL_DOCS[portal] || [];
+            const list = document.getElementById('doc-checklist');
+            list.innerHTML = docs.map(d => `
+                <div class="clay-box p-3 flex items-center justify-between gap-2 text-xs">
+                    <label class="flex items-center gap-2.5 cursor-pointer min-w-0">
+                        <input type="checkbox" ${checkedState[d.id] ? 'checked' : ''} onchange="toggleDocCheck('${d.id}')" class="w-4 h-4 accent-teal-600 flex-shrink-0 cursor-pointer">
+                        <div class="min-w-0">
+                            <div class="font-extrabold text-slate-900 truncate">${d.label}</div>
+                            <div class="text-[11px] text-slate-500 font-semibold">${d.note}</div>
+                        </div>
+                    </label>
+                    <button type="button" onclick="chooseForMaker('${d.id}')" class="px-2.5 py-1 rounded-xl bg-teal-50 text-teal-700 font-bold text-[11px] flex-shrink-0 hover:bg-teal-600 hover:text-white transition cursor-pointer">Make ${d.fmt.toUpperCase()} →</button>
+                </div>
+            `).join('');
+
+            const sel = document.getElementById('maker-doc-select');
+            sel.innerHTML = docs.map(d => `<option value="${d.id}">${d.label} (${d.fmt.toUpperCase()} ≤ ${d.maxKb} KB)</option>`).join('');
+            updateTargetDisplay();
+            updateReadyBadge();
+        }
+
+        function updateTargetDisplay() {
+            const docs = PORTAL_DOCS[portal] || [];
+            const cur = docs.find(d => d.id === document.getElementById('maker-doc-select').value) || docs[0];
+            if (cur) {
+                document.getElementById('maker-spec-pill').textContent = `Target Spec: ${cur.fmt.toUpperCase()} • Max ${cur.maxKb} KB`;
+            }
+        }
+
+        function loadImgFromFile(file) {
+            return new Promise((res, rej) => {
+                const u = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => { URL.revokeObjectURL(u); res(img); };
+                img.onerror = rej;
+                img.src = u;
+            });
+        }
+
+        document.getElementById('kit-file-in').addEventListener('change', async e => {
+            const files = Array.from(e.target.files || []).slice(0, 12);
+            if (!files.length || !window.FormPhotoUtils) return;
+            const docs = PORTAL_DOCS[portal] || [];
+            const cur = docs.find(d => d.id === document.getElementById('maker-doc-select').value) || docs[0];
+            const maxBytes = cur.maxKb * 1024;
+            const statusEl = document.getElementById('kit-out-status');
+            statusEl.textContent = 'Processing...';
+
+            const imgs = [];
+            for (const f of files) imgs.push(await loadImgFromFile(f));
+
+            if (cur.fmt === 'jpg') {
+                const img = imgs[0];
+                const maxD = 800;
+                const sc = Math.min(1, maxD / Math.max(img.naturalWidth, img.naturalHeight));
+                const w = Math.max(60, Math.round(img.naturalWidth * sc));
+                const h = Math.max(60, Math.round(img.naturalHeight * sc));
+                const c = document.createElement('canvas');
+                c.width = w; c.height = h;
+                const cctx = c.getContext('2d');
+                cctx.fillStyle = '#ffffff'; cctx.fillRect(0, 0, w, h);
+                cctx.drawImage(img, 0, 0, w, h);
+
+                let best = null, low = 0.06, high = 0.95;
+                for (let s = 0; s < 6; s++) {
+                    const mid = (low + high) / 2;
+                    const blb = await new Promise(r => c.toBlob(r, 'image/jpeg', mid));
+                    if (blb && blb.size <= maxBytes) { best = blb; low = mid; }
+                    else { high = mid; }
+                }
+                if (!best) best = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.06));
+                outBlob = best;
+                outFilename = `${cur.id}.jpg`;
+            } else {
+                const buildPdf = async (q, maxD) => {
+                    const pages = [];
+                    for (const img of imgs) {
+                        const sc = Math.min(1, maxD / Math.max(img.naturalWidth, img.naturalHeight));
+                        const w = Math.max(100, Math.round(img.naturalWidth * sc));
+                        const h = Math.max(100, Math.round(img.naturalHeight * sc));
+                        const c = document.createElement('canvas');
+                        c.width = w; c.height = h;
+                        const cctx = c.getContext('2d');
+                        cctx.fillStyle = '#ffffff'; cctx.fillRect(0, 0, w, h);
+                        cctx.drawImage(img, 0, 0, w, h);
+                        const b = await new Promise(r => c.toBlob(r, 'image/jpeg', q));
+                        pages.push({ jpeg: new Uint8Array(await b.arrayBuffer()), w, h });
+                    }
+                    return FormPhotoUtils.assemblePdfFromJpegs(pages);
+                };
+
+                let bestPdf = await buildPdf(0.18, 1200);
+                if (bestPdf.size <= maxBytes) {
+                    let low = 0.18, high = 0.90;
+                    for (let s = 0; s < 4; s++) {
+                        const mid = (low + high) / 2;
+                        const cand = await buildPdf(mid, 1200);
+                        if (cand.size <= maxBytes) { bestPdf = cand; low = mid; }
+                        else { high = mid; }
+                    }
+                } else {
+                    for (const d of [950, 750, 580]) {
+                        bestPdf = await buildPdf(0.22, d);
+                        if (bestPdf.size <= maxBytes) break;
+                    }
+                }
+                outBlob = bestPdf;
+                outFilename = `${cur.id}.pdf`;
+            }
+
+            if (outBlob) {
+                window.lastKitBytes = outBlob.size;
+                statusEl.textContent = `Ready: ${outFilename} (${(outBlob.size / 1024).toFixed(1)} KB)`;
+                document.getElementById('kit-dl-btn').disabled = false;
+                checkedState[cur.id] = true;
+                localStorage.setItem('fp_sch_checked', JSON.stringify(checkedState));
+                updateReadyBadge();
+                renderPortalDocs();
+                document.getElementById('maker-doc-select').value = cur.id;
+                updateTargetDisplay();
+            }
+        });
+
+        function downloadKitFile() {
+            if (!outBlob) return;
+            const u = URL.createObjectURL(outBlob);
+            const a = document.createElement('a');
+            a.href = u;
+            a.download = outFilename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(u), 2000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            changeLanguage(currentLang);
+            renderPortalDocs();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
