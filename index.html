@@ -143,6 +143,55 @@
             border-color: transparent;
             box-shadow: 0 8px 18px rgba(37, 99, 235, 0.3);
         }
+
+        /* Eye-Care Dark Mode */
+        body.dark-mode {
+            background-color: #0b1120 !important;
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .clay-surface,
+        body.dark-mode .clay-card {
+            background: #162032 !important;
+            border-color: rgba(148, 163, 184, 0.2) !important;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45) !important;
+        }
+        body.dark-mode .clay-pill {
+            background: #1e293b !important;
+            color: #cbd5e1 !important;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3) !important;
+        }
+        body.dark-mode .clay-btn-active {
+            background: #2563eb !important;
+            color: #ffffff !important;
+        }
+        body.dark-mode .cat-tab {
+            background: #162032;
+            color: #cbd5e1;
+            border-color: rgba(148, 163, 184, 0.22);
+        }
+        body.dark-mode .text-slate-900,
+        body.dark-mode .text-slate-800 { color: #f8fafc !important; }
+        body.dark-mode .text-slate-700 { color: #e2e8f0 !important; }
+        body.dark-mode .text-slate-600 { color: #cbd5e1 !important; }
+        body.dark-mode .text-slate-500 { color: #94a3b8 !important; }
+        body.dark-mode .bg-slate-50,
+        body.dark-mode .bg-slate-50\/80 {
+            background-color: #1e293b !important;
+            border-color: rgba(148, 163, 184, 0.22) !important;
+        }
+        body.dark-mode #exam-search {
+            background-color: #0f172a !important;
+            color: #f8fafc !important;
+            border-color: #334155 !important;
+        }
+        .pin-btn {
+            font-size: 13px;
+            line-height: 1;
+            padding: 3px 6px;
+            border-radius: 9999px;
+            transition: transform 0.15s ease;
+        }
+        .pin-btn:hover { transform: scale(1.15); }
     </style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#edf2f9] text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
@@ -178,6 +227,10 @@
                     </button>
                 </div>
 
+                <button type="button" id="dark-toggle" onclick="toggleDarkMode()" title="Dark / Light Mode" class="clay-pill px-2.5 py-1.5 text-xs font-extrabold cursor-pointer flex items-center gap-1">
+                    <span id="dark-icon">🌙</span>
+                </button>
+
                 <a href="exam-photo-guides.html" class="hidden lg:flex text-xs font-bold text-slate-700 hover:text-blue-600 clay-pill px-3.5 py-1.5 transition items-center gap-1.5">
                     <i data-lucide="book-open" class="w-4 h-4 text-blue-600"></i>
                     <span data-i18n="nav_specs">પરીક્ષા નિયમો &amp; ગાઇડ્સ</span>
@@ -200,6 +253,12 @@
                 </a>
                 <a href="#tools-section" onclick="selectCategory('photo')" class="clay-pill px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:text-violet-600 transition flex items-center gap-1.5 whitespace-nowrap">
                     ✨ <span data-i18n="nav_cat_photo">ફોટો &amp; OCR</span>
+                </a>
+                <a href="exam-pack-bundle.html" class="clay-pill px-3.5 py-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 transition flex items-center gap-1.5 whitespace-nowrap">
+                    📦 <span data-i18n="tab_pack">1-Click Pack</span>
+                </a>
+                <a href="govt-forms-hub.html" class="clay-pill px-3.5 py-1.5 text-xs font-bold text-amber-700 hover:text-amber-800 transition flex items-center gap-1.5 whitespace-nowrap">
+                    📅 <span data-i18n="tab_hub">Forms Hub</span>
                 </a>
                 <a href="image-compressor.html" class="clay-pill px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:text-rose-600 transition flex items-center gap-1.5 whitespace-nowrap">
                     🗜️ <span data-i18n="tab_compressor">MB to KB</span>
@@ -225,7 +284,7 @@
             <div class="max-w-3xl mx-auto relative z-10">
                 <div class="inline-flex items-center gap-2 clay-pill bg-blue-50/90 text-blue-700 px-3.5 py-1.5 text-[11px] sm:text-xs font-bold mb-4">
                     <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
-                    <span data-i18n="hero_pill">૩૧ ફ્રી ટૂલ્સ • GPSC, OJAS, SSC, Bank &amp; સ્ટુડન્ટ્સ માટે ૧૦૦% પ્રાઇવેટ</span>
+                    <span data-i18n="hero_pill">૩૫ ફ્રી ટૂલ્સ • GPSC, OJAS, SSC, Bank &amp; સ્ટુડન્ટ્સ માટે ૧૦૦% પ્રાઇવેટ</span>
                 </div>
 
                 <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug" data-i18n="hero_title">
@@ -259,7 +318,7 @@
                 <!-- Compact Trust Stats Row -->
                 <div class="mt-6 pt-5 border-t border-slate-100 grid grid-cols-3 gap-2 max-w-lg mx-auto text-[11px] sm:text-xs font-bold text-slate-600">
                     <div class="flex flex-col sm:flex-row items-center justify-center gap-1">
-                        <span class="text-blue-600 text-sm sm:text-base font-black">31</span>
+                        <span class="text-blue-600 text-sm sm:text-base font-black">35</span>
                         <span data-i18n="stat_tools">પ્રો ટૂલ્સ</span>
                     </div>
                     <div class="flex flex-col sm:flex-row items-center justify-center gap-1 border-x border-slate-200/80 px-2">
@@ -274,20 +333,31 @@
             </div>
         </section>
 
-        <!-- Category Filter Tabs + Sectioned Tools Container -->
+        <!-- Category Filter Tabs + Personal Quick Bar + Sectioned Tools Container -->
         <section id="tools-section" class="space-y-5">
+            <!-- Pinned Favorites & Recent Tools Strip (Auto-shown when user pins/uses tools) -->
+            <div id="personal-strip" class="hidden clay-surface p-3.5 sm:p-4 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+                        ⭐ <span data-i18n="personal_title">તમારા પિન કરેલા &amp; તાજેતરના ટૂલ્સ</span>
+                    </span>
+                    <button type="button" onclick="clearPersonalHistory()" class="text-[11px] font-bold text-slate-500 hover:text-rose-600 cursor-pointer" data-i18n="fav_clear">Clear</button>
+                </div>
+                <div id="personal-items" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5 text-xs font-bold"></div>
+            </div>
+
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:justify-center">
                 <button type="button" onclick="selectCategory('all')" id="cat-all" class="cat-tab cat-tab-active flex-shrink-0 px-4 py-2.5 rounded-2xl text-xs font-extrabold cursor-pointer flex items-center gap-1.5">
                     <span>🌟</span>
-                    <span data-i18n="cat_all">બધા ટૂલ્સ (31)</span>
+                    <span data-i18n="cat_all">બધા ટૂલ્સ (35)</span>
                 </button>
                 <button type="button" onclick="selectCategory('exams')" id="cat-exams" class="cat-tab flex-shrink-0 px-4 py-2.5 rounded-2xl text-xs font-extrabold cursor-pointer flex items-center gap-1.5">
                     <span>🎯</span>
-                    <span data-i18n="cat_exams">સરકારી ભરતી (8)</span>
+                    <span data-i18n="cat_exams">સરકારી ભરતી (10)</span>
                 </button>
                 <button type="button" onclick="selectCategory('student')" id="cat-student" class="cat-tab flex-shrink-0 px-4 py-2.5 rounded-2xl text-xs font-extrabold cursor-pointer flex items-center gap-1.5">
                     <span>🎓</span>
-                    <span data-i18n="cat_student">સ્કૂલ &amp; કૉલેજ (5)</span>
+                    <span data-i18n="cat_student">સ્કૂલ &amp; કૉલેજ (7)</span>
                 </button>
                 <button type="button" onclick="selectCategory('pdf')" id="cat-pdf" class="cat-tab flex-shrink-0 px-4 py-2.5 rounded-2xl text-xs font-extrabold cursor-pointer flex items-center gap-1.5">
                     <span>📄</span>
@@ -311,8 +381,24 @@
                             <p class="text-[11px] sm:text-xs text-slate-500 font-medium" data-i18n="sec_exams_s">તમામ ભરતી બોર્ડના સત્તાવાર માપ અને KB લિમિટ પહેલેથી સેટ</p>
                         </div>
                     </div>
-                    <span class="clay-pill px-3 py-1 text-[11px] font-extrabold text-blue-700">8 Tools</span>
+                    <span class="clay-pill px-3 py-1 text-[11px] font-extrabold text-blue-700">10 Tools</span>
                 </div>
+
+                <!-- CARD 32: 1-Click Complete Exam Pack ZIP -->
+                <a href="exam-pack-bundle.html" data-cat="exams" data-keywords="1 click exam pack zip bundle ojas ssc ibps upsc photo sign thumb together" class="group clay-card p-5 flex flex-col justify-between h-full border border-blue-300/70">
+                    <div>
+                        <div class="flex items-center justify-between mb-3.5">
+                            <div class="w-11 h-11 clay-icon-bubble bg-gradient-to-tr from-blue-600 to-emerald-500 text-white flex items-center justify-center text-xl group-hover:scale-110 transition duration-300">📦</div>
+                            <span class="clay-badge bg-emerald-50 text-emerald-700 font-extrabold text-[11px] px-2.5 py-1">1-Click ZIP</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-600 transition" data-i18n="card32_title">1-Click Complete Exam Pack</h3>
+                        <p class="text-xs text-slate-500 mt-1.5 font-medium leading-relaxed" data-i18n="card32_desc">OJAS, SSC કે IBPS માટે ફોટો, સહી અને થમ્બ એક જ વખતે બનાવી Ready ZIP ડાઉનલોડ કરો.</p>
+                    </div>
+                    <div class="mt-4 pt-1 flex items-center justify-between text-blue-600 font-bold text-xs group-hover:translate-x-1 transition">
+                        <span data-i18n="card32_btn">Exam Pack બનાવો</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </a>
 
                 <!-- CARD 1: OJAS Photo -->
                 <a href="ojas-photo.html" data-cat="exams" data-keywords="ojas gpsc talati clerk police forest photo 15kb" class="group clay-card p-5 flex flex-col justify-between h-full">
@@ -466,6 +552,22 @@
                     </div>
                 </a>
 
+                <!-- CARD 35: Gujarat & India Govt Forms Hub -->
+                <a href="govt-forms-hub.html" data-cat="exams" data-keywords="ojas gpsc gsssb police ssc ibps digital gujarat mysy gcas checklist portal hub latest recruitment" class="group clay-card p-5 flex flex-col justify-between h-full border border-amber-200/80">
+                    <div>
+                        <div class="flex items-center justify-between mb-3.5">
+                            <div class="w-11 h-11 clay-icon-bubble bg-gradient-to-tr from-amber-500 to-orange-600 text-white flex items-center justify-center text-xl group-hover:scale-110 transition duration-300">📅</div>
+                            <span class="clay-badge bg-amber-50 text-amber-800 font-extrabold text-[11px] px-2.5 py-1">11 Portals</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 group-hover:text-amber-600 transition" data-i18n="card35_title">Govt Forms &amp; Scholarship Hub</h3>
+                        <p class="text-xs text-slate-500 mt-1.5 font-medium leading-relaxed" data-i18n="card35_desc">OJAS, Police, SSC, Bank, MYSY અને GCAS ના બધા માપ + ૧-ક્લિક ટૂલ લિંક્સ એક જ જગ્યાએ.</p>
+                    </div>
+                    <div class="mt-4 pt-1 flex items-center justify-between text-amber-600 font-bold text-xs group-hover:translate-x-1 transition">
+                        <span data-i18n="card35_btn">હબ ખોલો</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </a>
+
                 <!-- SECTION 2 HEADER: School & College Students -->
                 <div data-section="student" class="col-span-full flex flex-wrap items-center justify-between gap-2 px-1 pt-5 mt-2 border-t border-slate-200/70">
                     <div class="flex items-center gap-2.5">
@@ -478,7 +580,7 @@
                             <p class="text-[11px] sm:text-xs text-slate-500 font-medium" data-i18n="sec_student_s">અસાઇનમેન્ટ, નોટ્સ PDF, ફ્રેશર રિઝ્યુમ, CGPA/75% હાજરી અને સ્કોલરશિપ કિટ</p>
                         </div>
                     </div>
-                    <span class="clay-pill px-3 py-1 text-[11px] font-extrabold text-indigo-700">5 Tools</span>
+                    <span class="clay-pill px-3 py-1 text-[11px] font-extrabold text-indigo-700">7 Tools</span>
                 </div>
 
                 <!-- CARD 27: Assignment & Practical Front Page Maker -->
@@ -557,6 +659,38 @@
                     </div>
                     <div class="mt-4 pt-1 flex items-center justify-between text-teal-600 font-bold text-xs group-hover:translate-x-1 transition">
                         <span data-i18n="card31_btn">કિટ ખોલો</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </a>
+
+                <!-- CARD 33: Exam Timetable & Lecture Lockscreen Wallpaper Maker -->
+                <a href="timetable-wallpaper.html" data-cat="student" data-keywords="exam timetable lecture schedule lockscreen wallpaper png pdf college gtu school" class="group clay-card p-5 flex flex-col justify-between h-full border border-violet-200/80">
+                    <div>
+                        <div class="flex items-center justify-between mb-3.5">
+                            <div class="w-11 h-11 clay-icon-bubble bg-gradient-to-tr from-violet-600 to-indigo-600 text-white flex items-center justify-center text-xl group-hover:scale-110 transition duration-300">📱</div>
+                            <span class="clay-badge bg-violet-50 text-violet-700 font-extrabold text-[11px] px-2.5 py-1">Lockscreen HD</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 group-hover:text-violet-600 transition" data-i18n="card33_title">Exam Timetable Wallpaper</h3>
+                        <p class="text-xs text-slate-500 mt-1.5 font-medium leading-relaxed" data-i18n="card33_desc">પરીક્ષાની તારીખ કે કૉલેજ શેડ્યૂલનું HD મોબાઇલ લૉક-સ્ક્રીન વૉલપેપર PNG અથવા A4 PDF બનાવો.</p>
+                    </div>
+                    <div class="mt-4 pt-1 flex items-center justify-between text-violet-600 font-bold text-xs group-hover:translate-x-1 transition">
+                        <span data-i18n="card33_btn">વૉલપેપર બનાવો</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </a>
+
+                <!-- CARD 34: School / College Application & Letter PDF Maker -->
+                <a href="student-letter-maker.html" data-cat="student" data-keywords="leave application letter bonafide lc tc transfer fee concession scholarship gujarati english pdf" class="group clay-card p-5 flex flex-col justify-between h-full border border-emerald-200/80">
+                    <div>
+                        <div class="flex items-center justify-between mb-3.5">
+                            <div class="w-11 h-11 clay-icon-bubble bg-gradient-to-tr from-emerald-600 to-teal-600 text-white flex items-center justify-center text-xl group-hover:scale-110 transition duration-300">✍️</div>
+                            <span class="clay-badge bg-emerald-50 text-emerald-700 font-extrabold text-[11px] px-2.5 py-1">Guj / Eng Letter</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-600 transition" data-i18n="card34_title">Leave, Bonafide &amp; LC Letter PDF</h3>
+                        <p class="text-xs text-slate-500 mt-1.5 font-medium leading-relaxed" data-i18n="card34_desc">ગુજરાતી કે અંગ્રેજીમાં રજા ચિઠ્ઠી, બોનાફાઇડ, LC/TC અને ફી માફીની પ્રિન્ટ-રેડી A4 અરજી બનાવો.</p>
+                    </div>
+                    <div class="mt-4 pt-1 flex items-center justify-between text-emerald-600 font-bold text-xs group-hover:translate-x-1 transition">
+                        <span data-i18n="card34_btn">અરજી PDF બનાવો</span>
                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </div>
                 </a>
@@ -1061,15 +1195,19 @@
                 tab_ojas_photo: "OJAS Photo",
                 tab_compressor: "MB to KB",
                 tab_notes: "Notes PDF",
-                hero_pill: "૩૧ ફ્રી ટૂલ્સ • GPSC, OJAS, SSC, Bank & સ્ટુડન્ટ્સ માટે ૧૦૦% પ્રાઇવેટ",
+                tab_pack: "1-Click Pack",
+                tab_hub: "Forms Hub",
+                personal_title: "તમારા પિન કરેલા & તાજેતરના ટૂલ્સ",
+                fav_clear: "Clear",
+                hero_pill: "૩૫ ફ્રી ટૂલ્સ • GPSC, OJAS, SSC, Bank & સ્ટુડન્ટ્સ માટે ૧૦૦% પ્રાઇવેટ",
                 hero_title: "સરકારી ફોર્મ, PDF અને સ્ટુડન્ટ કામ માટે બધું જ એક જગ્યાએ",
                 hero_sub: "ફોટો રીસાઇઝર, PDF મેકર, અસાઇનમેન્ટ ફ્રન્ટ પેજ, નોટ્સ અને રિઝ્યુમ — કોઈ એપ કે લોગિન વગર ૧૦૦% મફત.",
                 stat_tools: "પ્રો ટૂલ્સ",
                 stat_private: "ઓફલાઇન પ્રાઇવેટ",
                 stat_free: "સંપૂર્ણ મફત",
-                cat_all: "બધા ટૂલ્સ (31)",
-                cat_exams: "સરકારી ભરતી (8)",
-                cat_student: "સ્કૂલ & કૉલેજ (5)",
+                cat_all: "બધા ટૂલ્સ (35)",
+                cat_exams: "સરકારી ભરતી (10)",
+                cat_student: "સ્કૂલ & કૉલેજ (7)",
                 cat_pdf: "PDF & સ્કેનર (8)",
                 cat_photo: "ફોટો, OCR & પ્રાઇવસી (10)",
                 sec_exams_t: "સરકારી પરીક્ષા ફોટો & સહી (OJAS, SSC, Bank, UPSC)",
@@ -1172,6 +1310,10 @@
                 card29_title: "Student Resume & Bio-Data PDF", card29_desc: "ઇન્ટર્નશિપ અને કેમ્પસ પ્લેસમેન્ટ માટે પાસપોર્ટ ફોટા સાથે 1-Page A4 Resume / Bio-Data PDF.", card29_btn: "Resume બનાવો",
                 card30_title: "CGPA, 75% Attendance & Marks", card30_desc: "GTU/યુનિવર્સિટી CGPA ટકાવારી, 75% હાજરી લેક્ચર પ્લાનર અને બોર્ડ માર્ક્સ ગ્રેડ કેલ્ક્યુલેટર.", card30_btn: "ગણતરી કરો",
                 card31_title: "Scholarship & Admission Kit", card31_desc: "Digital Gujarat, MYSY, NSP અને GCAS એડમિશન માટે દસ્તાવેજ Checklist + 1-ક્લિક Exact KB PDF.", card31_btn: "કિટ ખોલો",
+                card32_title: "1-Click Complete Exam Pack", card32_desc: "OJAS, SSC કે IBPS માટે ફોટો, સહી અને થમ્બ એક જ વખતે બનાવી Ready ZIP ડાઉનલોડ કરો.", card32_btn: "Exam Pack બનાવો",
+                card33_title: "Exam Timetable Wallpaper", card33_desc: "પરીક્ષાની તારીખ કે કૉલેજ શેડ્યૂલનું HD મોબાઇલ લૉક-સ્ક્રીન વૉલપેપર PNG અથવા A4 PDF બનાવો.", card33_btn: "વૉલપેપર બનાવો",
+                card34_title: "Leave, Bonafide & LC Letter PDF", card34_desc: "ગુજરાતી કે અંગ્રેજીમાં રજા ચિઠ્ઠી, બોનાફાઇડ, LC/TC અને ફી માફીની પ્રિન્ટ-રેડી A4 અરજી બનાવો.", card34_btn: "અરજી PDF બનાવો",
+                card35_title: "Govt Forms & Scholarship Hub", card35_desc: "OJAS, Police, SSC, Bank, MYSY અને GCAS ના બધા માપ + ૧-ક્લિક ટૂલ લિંક્સ એક જ જગ્યાએ.", card35_btn: "હબ ખોલો",
                 home_guide_title: "સરકારી ફોર્મમાં ફોટો અને સહી કેમ રિજેક્ટ થાય છે? (અને તેનું સમાધાન)",
                 home_guide_sub: "દર વર્ષે હજારો વિદ્યાર્થીઓની અરજી નાની ટેકનિકલ ભૂલોને કારણે અટકી જાય છે. આ ૪ બાબતોનું ખાસ ધ્યાન રાખો:",
                 home_guide_btn: "સંપૂર્ણ પરીક્ષા ગાઇડ વાંચો →",
@@ -1206,15 +1348,19 @@
                 tab_compressor: "MB से KB",
                 tab_ojas_photo: "OJAS फोटो",
                 tab_notes: "Notes PDF",
-                hero_pill: "31 मुफ़्त टूल • GPSC, OJAS, SSC, Bank और छात्रों के लिए 100% प्राइवेट",
+                tab_pack: "1-Click Pack",
+                tab_hub: "Forms Hub",
+                personal_title: "आपके पिन किए हुए व हाल के टूल्स",
+                fav_clear: "Clear",
+                hero_pill: "35 मुफ़्त टूल • GPSC, OJAS, SSC, Bank और छात्रों के लिए 100% प्राइवेट",
                 hero_title: "सरकारी फॉर्म, PDF और छात्र काम के लिए सब कुछ एक जगह",
                 hero_sub: "फोटो रिसाइज़र, PDF मेकर, फ्रंट पेज, नोट्स और रिज्यूमे — बिना किसी ऐप या लॉगिन के 100% मुफ़्त।",
                 stat_tools: "प्रो टूल्स",
                 stat_private: "ऑफ़लाइन प्राइवेट",
                 stat_free: "बिल्कुल मुफ़्त",
-                cat_all: "सभी टूल्स (31)",
-                cat_exams: "सरकारी भर्ती (8)",
-                cat_student: "स्कूल व कॉलेज (5)",
+                cat_all: "सभी टूल्स (35)",
+                cat_exams: "सरकारी भर्ती (10)",
+                cat_student: "स्कूल व कॉलेज (7)",
                 cat_pdf: "PDF व स्कैनर (8)",
                 cat_photo: "फोटो, OCR व प्राइवेसी (10)",
                 sec_exams_t: "सरकारी परीक्षा फोटो व हस्ताक्षर (OJAS, SSC, Bank, UPSC)",
@@ -1317,6 +1463,10 @@
                 card29_title: "Student Resume & Bio-Data PDF", card29_desc: "इंटर्नशिप व प्लेसमेंट के लिए पासपोर्ट फोटो सहित 1-Page A4 Resume PDF बनाएं।", card29_btn: "Resume बनाएं",
                 card30_title: "CGPA, 75% Attendance & Marks", card30_desc: "GTU/यूनिवर्सिटी CGPA प्रतिशत, 75% अटेंडेंस प्लानर व बोर्ड मार्क्स कैलकुलेटर।", card30_btn: "गणना करें",
                 card31_title: "Scholarship & Admission Kit", card31_desc: "Digital Gujarat, MYSY, NSP व एडमिशन के दस्तावेज़ Checklist + Exact KB PDF।", card31_btn: "किट खोलें",
+                card32_title: "1-Click Complete Exam Pack", card32_desc: "OJAS, SSC या IBPS के लिए फोटो, हस्ताक्षर व थम्ब एक साथ बनाकर Ready ZIP डाउनलोड करें।", card32_btn: "Exam Pack बनाएँ",
+                card33_title: "Exam Timetable Wallpaper", card33_desc: "परीक्षा की तारीख या कॉलेज शेड्यूल का HD लॉकस्क्रीन वॉलपेपर PNG या A4 PDF बनाएँ।", card33_btn: "वॉलपेपर बनाएँ",
+                card34_title: "Leave, Bonafide & LC Letter PDF", card34_desc: "गुजराती या अंग्रेजी में अवकाश पत्र, बोनाफाइड, LC/TC व फीस माफी आवेदन PDF बनाएँ।", card34_btn: "आवेदन PDF बनाएँ",
+                card35_title: "Govt Forms & Scholarship Hub", card35_desc: "OJAS, पुलिस, SSC, बैंक, MYSY व GCAS के नियम + 1-क्लिक टूल लिंक एक ही जगह।", card35_btn: "हब खोलें",
                 home_guide_title: "सरकारी फॉर्म में फोटो और हस्ताक्षर रिजेक्ट क्यों होते हैं? (और समाधान)",
                 home_guide_sub: "हर साल हजारों उम्मीदवारों के आवेदन छोटी तकनीकी गलतियों के कारण अटक जाते हैं। इन 4 बातों का ध्यान रखें:",
                 home_guide_btn: "पूरी परीक्षा गाइड पढ़ें →",
@@ -1351,15 +1501,19 @@
                 tab_compressor: "MB to KB",
                 tab_ojas_photo: "OJAS Photo",
                 tab_notes: "Notes PDF",
-                hero_pill: "31 Free Tools • Official GPSC, OJAS, SSC, Bank & Student Utilities",
+                tab_pack: "1-Click Pack",
+                tab_hub: "Forms Hub",
+                personal_title: "Your Pinned & Recent Tools",
+                fav_clear: "Clear",
+                hero_pill: "35 Free Tools • Official GPSC, OJAS, SSC, Bank & Student Utilities",
                 hero_title: "Everything You Need for Exam Forms, PDFs & College Work",
                 hero_sub: "Photo resizers, PDF compressors, assignment cover pages, study notes & student calculators — 100% free & private in your browser.",
                 stat_tools: "Pro Tools",
                 stat_private: "Client-Side Private",
                 stat_free: "Forever Free",
-                cat_all: "All Tools (31)",
-                cat_exams: "Govt Exams (8)",
-                cat_student: "School & College (5)",
+                cat_all: "All Tools (35)",
+                cat_exams: "Govt Exams (10)",
+                cat_student: "School & College (7)",
                 cat_pdf: "PDF & Scanner (8)",
                 cat_photo: "Photo, OCR & Privacy (10)",
                 sec_exams_t: "Government Exam Photo & Signature Tools",
@@ -1462,6 +1616,10 @@
                 card29_title: "Student Resume & Bio-Data PDF", card29_desc: "Build a crisp 1-page internship CV or student bio-data with passport photo as A4 PDF.", card29_btn: "Create Resume",
                 card30_title: "CGPA, 75% Attendance & Marks", card30_desc: "Convert GTU/UGC CGPA to %, plan 75% lecture attendance, and calculate marks/grades.", card30_btn: "Open Calculators",
                 card31_title: "Scholarship & Admission Kit", card31_desc: "Portal checklists & 1-click KB PDF/JPG builder for Digital Gujarat, MYSY, NSP & GCAS.", card31_btn: "Open Doc Kit",
+                card32_title: "1-Click Complete Exam Pack", card32_desc: "Build Photo, Signature & Thumb for OJAS, SSC or IBPS together in 1 click as a ready ZIP.", card32_btn: "Build Exam Pack",
+                card33_title: "Exam Timetable Wallpaper", card33_desc: "Create custom 1080×1920 phone lockscreen wallpapers or A4 desk PDFs for your exams.", card33_btn: "Make Wallpaper",
+                card34_title: "Leave, Bonafide & LC Letter PDF", card34_desc: "Write Leave, Bonafide, LC/TC, or Fee Concession letters in Gujarati/English as A4 PDF.", card34_btn: "Create Letter PDF",
+                card35_title: "Govt Forms & Scholarship Hub", card35_desc: "One-stop directory of OJAS, Police, SSC, Bank, MYSY & GCAS rules with 1-click tools.", card35_btn: "Open Forms Hub",
                 home_guide_title: "Why Exam Photos & Signatures Get Rejected (And How to Fix Them)",
                 home_guide_sub: "Thousands of candidate forms fail validation every year due to minor file errors. Avoid these 4 mistakes:",
                 home_guide_btn: "Read Full Exam Guides →",
@@ -1618,9 +1776,124 @@
             if (btn) btn.classList.add('hidden');
         }
 
+        function toggleDarkMode() {
+            const isDark = document.body.classList.toggle('dark-mode');
+            localStorage.setItem('formphoto_theme', isDark ? 'dark' : 'light');
+            const icon = document.getElementById('dark-icon');
+            if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+        }
+
+        function getJsonStorage(key) {
+            try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; }
+        }
+
+        function toggleFav(href, title, emoji) {
+            let favs = getJsonStorage('formphoto_favs');
+            const exists = favs.some(f => f.href === href);
+            favs = exists ? favs.filter(f => f.href !== href) : [{ href, title, emoji }, ...favs].slice(0, 8);
+            localStorage.setItem('formphoto_favs', JSON.stringify(favs));
+            syncCardPinIcons();
+            renderPersonalBar();
+        }
+
+        function recordRecentTool(href, title, emoji) {
+            let rec = getJsonStorage('formphoto_recent').filter(r => r.href !== href);
+            rec.unshift({ href, title, emoji });
+            localStorage.setItem('formphoto_recent', JSON.stringify(rec.slice(0, 6)));
+        }
+
+        function clearPersonalHistory() {
+            localStorage.removeItem('formphoto_favs');
+            localStorage.removeItem('formphoto_recent');
+            syncCardPinIcons();
+            renderPersonalBar();
+        }
+
+        function syncCardPinIcons() {
+            const favHrefs = new Set(getJsonStorage('formphoto_favs').map(f => f.href));
+            document.querySelectorAll('#tools-grid > a.clay-card .pin-btn').forEach(btn => {
+                const href = btn.getAttribute('data-href');
+                const pinned = favHrefs.has(href);
+                btn.textContent = pinned ? '⭐' : '☆';
+                btn.title = pinned ? 'Unpin' : 'Pin to Quick Access';
+                btn.classList.toggle('bg-amber-100', pinned);
+            });
+        }
+
+        function renderPersonalBar() {
+            const strip = document.getElementById('personal-strip');
+            const itemsEl = document.getElementById('personal-items');
+            if (!strip || !itemsEl) return;
+            const favs = getJsonStorage('formphoto_favs');
+            const favSet = new Set(favs.map(f => f.href));
+            const rec = getJsonStorage('formphoto_recent').filter(r => !favSet.has(r.href));
+            const combined = [...favs.map(f => ({ ...f, pinned: true })), ...rec.map(r => ({ ...r, pinned: false }))].slice(0, 8);
+
+            if (!combined.length) {
+                strip.classList.add('hidden');
+                return;
+            }
+            strip.classList.remove('hidden');
+            itemsEl.innerHTML = combined.map(item => `
+                <a href="${item.href}" class="flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400 text-slate-800 transition">
+                    <span>${item.pinned ? '⭐' : '🕒'}</span>
+                    <span>${item.emoji} ${item.title}</span>
+                </a>
+            `).join('');
+        }
+
+        function initPersonalization() {
+            document.querySelectorAll('#tools-grid > a.clay-card').forEach(card => {
+                const href = card.getAttribute('href');
+                const emojiEl = card.querySelector('.clay-icon-bubble');
+                const titleEl = card.querySelector('h3');
+                const topRow = card.querySelector('.flex.items-center.justify-between');
+                const emoji = emojiEl ? emojiEl.textContent.trim() : '🛠️';
+                const title = titleEl ? titleEl.textContent.trim() : href;
+
+                card.addEventListener('click', () => {
+                    const liveTitle = (card.querySelector('h3')?.textContent || title).trim();
+                    recordRecentTool(href, liveTitle, emoji);
+                });
+
+                if (topRow && !topRow.querySelector('.pin-btn')) {
+                    const rightWrap = document.createElement('div');
+                    rightWrap.className = 'flex items-center gap-1';
+                    const badge = topRow.querySelector('.clay-badge');
+                    const pinBtn = document.createElement('button');
+                    pinBtn.type = 'button';
+                    pinBtn.className = 'pin-btn cursor-pointer text-slate-400 hover:text-amber-500';
+                    pinBtn.setAttribute('data-href', href);
+                    pinBtn.textContent = '☆';
+                    pinBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const liveTitle = (card.querySelector('h3')?.textContent || title).trim();
+                        toggleFav(href, liveTitle, emoji);
+                    });
+                    if (badge) {
+                        badge.replaceWith(rightWrap);
+                        rightWrap.appendChild(badge);
+                        rightWrap.appendChild(pinBtn);
+                    } else {
+                        rightWrap.appendChild(pinBtn);
+                        topRow.appendChild(rightWrap);
+                    }
+                }
+            });
+            syncCardPinIcons();
+            renderPersonalBar();
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('formphoto_theme') === 'dark') {
+                document.body.classList.add('dark-mode');
+                const icon = document.getElementById('dark-icon');
+                if (icon) icon.textContent = '☀️';
+            }
             const savedLang = localStorage.getItem('formphoto_lang') || 'gu';
             applyLanguage(savedLang);
+            initPersonalization();
             if (typeof lucide !== 'undefined') lucide.createIcons();
             if ('serviceWorker' in navigator && location.protocol !== 'file:') {
                 const hadController = !!navigator.serviceWorker.controller;

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="gu" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-adsense-account" content="ca-pub-6281788125402302">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6281788125402302" crossorigin="anonymous"></script>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Exam Timetable &amp; Lecture Lockscreen Wallpaper Maker | FormPhoto.in</title>
+    <meta name="description" content="Create custom Exam Date Sheet or College Weekly Timetable mobile lockscreen wallpaper PNG (1080x1920) and A4 study desk PDF in seconds.">
+    <link rel="canonical" href="https://photoresizer-wine.vercel.app/timetable-wallpaper">
+    <meta property="og:title" content="Exam Timetable &amp; Lecture Wallpaper Maker | FormPhoto.in">
+    <meta property="og:description" content="Turn your exam dates or college timetable into a crisp phone lockscreen wallpaper PNG or A4 study PDF.">
+    <meta property="og:url" content="https://photoresizer-wine.vercel.app/timetable-wallpaper">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="zip-pdf-utils.js"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; background-color: #edf2f9; color: #1e293b; }
+        .clay-surface { background: #ffffff; border-radius: 28px; box-shadow: 12px 16px 32px rgba(165, 180, 205, 0.35), -8px -8px 24px rgba(255, 255, 255, 0.95); border: 1px solid rgba(255, 255, 255, 0.85); }
+        .clay-pill { background: #f1f5fb; border-radius: 9999px; box-shadow: 4px 6px 12px rgba(165, 180, 205, 0.25), -3px -3px 8px rgba(255, 255, 255, 0.9); }
+        .clay-box { background: #ffffff; border-radius: 22px; box-shadow: 6px 8px 18px rgba(165, 180, 205, 0.24), -4px -4px 12px rgba(255, 255, 255, 0.95); border: 1px solid rgba(226, 232, 240, 0.85); }
+        .clay-btn-active { background: #ffffff; border-radius: 12px; color: #2563eb; font-weight: 800; box-shadow: 4px 5px 10px rgba(165, 180, 205, 0.35); }
+        .clay-icon-bubble { border-radius: 20px; box-shadow: 6px 8px 16px rgba(165, 180, 205, 0.28); }
+        .clay-action-btn { background: linear-gradient(135deg, #2563eb, #1d4ed8); border-radius: 18px; color: #ffffff; box-shadow: 6px 8px 20px rgba(37, 99, 235, 0.32); transition: all 0.2s ease; }
+        .clay-preset-btn { background: #f1f5fb; border-radius: 12px; border: 1px solid #e2e8f0; transition: all 0.2s ease; }
+        .clay-preset-btn.active { background: #2563eb; color: #ffffff; border-color: transparent; }
+        html, body { overflow-x: hidden; max-width: 100vw; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#edf2f9] text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+
+    <header class="sticky top-0 z-40 px-2 sm:px-4 py-2 sm:py-3">
+        <div class="max-w-6xl mx-auto clay-surface px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+            <a href="index.html" class="flex items-center space-x-2 sm:space-x-3 group min-w-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 clay-icon-bubble bg-gradient-to-tr from-violet-600 to-indigo-600 text-white flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="smartphone" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                </div>
+                <div class="truncate">
+                    <span class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900">FormPhoto<span class="text-blue-600">.in</span></span>
+                    <span class="hidden md:inline-block text-[10px] clay-pill px-2.5 py-0.5 font-bold ml-1.5 text-violet-700">Timetable Wallpaper</span>
+                </div>
+            </a>
+            <div class="flex items-center space-x-1.5 sm:space-x-3 flex-shrink-0">
+                <div class="clay-pill p-1 sm:p-1.5 flex items-center text-[11px] sm:text-xs font-semibold">
+                    <button onclick="changeLanguage('gu')" id="lang-gu" class="px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active">ગુજરાતી</button>
+                    <button onclick="changeLanguage('hi')" id="lang-hi" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">हिन्दी</button>
+                    <button onclick="changeLanguage('en')" id="lang-en" class="px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900">English</button>
+                </div>
+                <a href="index.html" class="hidden sm:flex text-xs font-bold text-slate-700 hover:text-blue-600 clay-pill px-3.5 py-1.5 transition items-center gap-1.5">
+                    <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="nav_home">હોમ પેજ</span>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-2 px-1 sm:px-2 overflow-x-auto no-scrollbar">
+            <div class="flex space-x-2 py-1 text-xs min-w-max">
+                <a href="timetable-wallpaper.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold bg-violet-600 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap">📱 <span>Timetable Wallpaper</span></a>
+                <a href="assignment-front-page.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">📝 <span>Front Page Maker</span></a>
+                <a href="student-letter-maker.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">✍️ <span>Letter PDF Maker</span></a>
+                <a href="notes-to-pdf.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">📓 <span>Notes to PDF</span></a>
+                <a href="student-calculators.html" class="clay-pill px-3.5 py-1.5 sm:px-4 sm:py-2 font-bold text-slate-700 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">🧮 <span>CGPA &amp; 75%</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-3 sm:px-4 py-6 sm:py-8 flex-grow w-full space-y-6">
+        <div class="clay-surface p-5 sm:p-8 space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-50 text-violet-700 text-[11px] font-extrabold mb-2">
+                    📱 1080×1920 Lockscreen Wallpaper + A4 Desk PDF
+                </span>
+                <h1 class="text-xl sm:text-3xl font-extrabold text-slate-900" data-i18n="page_title">
+                    Exam Timetable &amp; Lecture Lockscreen Wallpaper Maker
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1" data-i18n="page_sub">
+                    પરીક્ષાની તારીખો કે કૉલેજનો સાપ્તાહિક લેક્ચર ટાઇમટેબલ નાખો — ઘડિયાળ નીચે ફિટ બેસે તેવું HD ફોન લૉક-સ્ક્રીન વૉલપેપર બનાવો.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Controls -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="clay-box p-4 space-y-3">
+                        <div class="flex flex-wrap gap-2 text-xs font-extrabold">
+                            <button type="button" onclick="loadSample('exam', this)" class="mode-btn clay-preset-btn active px-3.5 py-2 cursor-pointer">📅 Exam Date Sheet</button>
+                            <button type="button" onclick="loadSample('college', this)" class="mode-btn clay-preset-btn px-3.5 py-2 cursor-pointer">🏫 College Week Timetable</button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1" data-i18n="lbl_title">શીર્ષક (Title)</label>
+                                <input type="text" id="tt-title" value="GTU Semester Exam" oninput="renderPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-bold">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1" data-i18n="lbl_sub">વિદ્યાર્થી / સેમેસ્ટર (Subtitle)</label>
+                                <input type="text" id="tt-sub" value="B.E. Sem 4 • Block B" oninput="renderPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="text-xs font-bold text-slate-700 block mb-1.5" data-i18n="lbl_theme">થીમ પસંદ કરો (Theme)</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-extrabold">
+                                <button type="button" onclick="setTheme('midnight', this)" class="thm-btn clay-preset-btn active py-2 px-2 cursor-pointer">🌙 Midnight</button>
+                                <button type="button" onclick="setTheme('cream', this)" class="thm-btn clay-preset-btn py-2 px-2 cursor-pointer">📜 Soft Cream</button>
+                                <button type="button" onclick="setTheme('royal', this)" class="thm-btn clay-preset-btn py-2 px-2 cursor-pointer">💙 Royal Blue</button>
+                                <button type="button" onclick="setTheme('sage', this)" class="thm-btn clay-preset-btn py-2 px-2 cursor-pointer">🌿 Forest Sage</button>
+                            </div>
+                        </div>
+
+                        <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer pt-1">
+                            <input type="checkbox" id="tt-locksafe" checked onchange="renderPreview()" class="accent-violet-600">
+                            <span data-i18n="lbl_safezone">ફોન Lockscreen ઘડિયાળ માટે ઉપર ખાલી જગ્યા રાખો (Top Clock Safe-Zone)</span>
+                        </label>
+                    </div>
+
+                    <!-- Rows Editor -->
+                    <div class="clay-box p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-xs sm:text-sm font-extrabold text-slate-900" data-i18n="lbl_rows">વિષય અને સમય ઉમેરો (Schedule Rows)</h2>
+                            <button type="button" onclick="addRow()" class="px-3 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold cursor-pointer">+ Add Row</button>
+                        </div>
+                        <div id="rows-container" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+                    </div>
+
+                    <!-- Export Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button type="button" id="dl-png-btn" onclick="downloadWallpaperPng()" class="clay-action-btn flex-1 py-3.5 px-5 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer">
+                            📲 <span data-i18n="btn_png">Download Lockscreen PNG (1080×1920)</span>
+                        </button>
+                        <button type="button" id="dl-pdf-btn" onclick="downloadDeskPdf()" class="flex-1 py-3.5 px-5 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white shadow-md text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer transition">
+                            🖨️ <span data-i18n="btn_pdf">Download A4 Print PDF</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Phone Preview -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div class="clay-box p-3 sm:p-4 w-full max-w-xs flex flex-col items-center gap-2 bg-slate-100">
+                        <span class="text-[11px] font-extrabold text-slate-500">Live Lockscreen Preview (9:16)</span>
+                        <canvas id="tt-canvas" width="1080" height="1920" class="w-full h-auto rounded-3xl shadow-xl border-4 border-slate-900 bg-slate-900"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-10 pb-8 text-slate-500 text-xs px-4 text-center">
+        <div class="max-w-6xl mx-auto clay-surface px-4 py-4 flex flex-wrap justify-between items-center gap-2">
+            <span class="font-bold text-slate-700">FormPhoto.in • 100% Client-Side</span>
+            <div class="flex gap-3 font-semibold">
+                <a href="index.html" class="hover:text-blue-600">Home</a>
+                <a href="about.html" class="hover:text-blue-600">About</a>
+                <a href="privacy.html" class="hover:text-blue-600">Privacy</a>
+                <a href="contact.html" class="hover:text-blue-600">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const THEMES = {
+            midnight: { bg1: '#0f172a', bg2: '#1e1b4b', card: 'rgba(255,255,255,0.08)', border: 'rgba(148,163,184,0.22)', text: '#f8fafc', sub: '#94a3b8', accent: '#38bdf8' },
+            cream: { bg1: '#fbf7ee', bg2: '#f3ead8', card: '#ffffff', border: '#e2d5be', text: '#1e293b', sub: '#64748b', accent: '#b45309' },
+            royal: { bg1: '#1d4ed8', bg2: '#312e81', card: 'rgba(255,255,255,0.13)', border: 'rgba(255,255,255,0.25)', text: '#ffffff', sub: '#dbeafe', accent: '#fde047' },
+            sage: { bg1: '#064e3b', bg2: '#0f766e', card: 'rgba(255,255,255,0.12)', border: 'rgba(255,255,255,0.22)', text: '#f0fdf4', sub: '#a7f3d0', accent: '#6ee7b7' }
+        };
+
+        let curTheme = 'midnight';
+        let rows = [
+            { col1: '20 Dec (Sat)', col2: '10:30 AM', col3: 'Data Structures (DS)', col4: 'Room 204' },
+            { col1: '22 Dec (Mon)', col2: '10:30 AM', col3: 'DBMS', col4: 'Room 204' },
+            { col1: '24 Dec (Wed)', col2: '10:30 AM', col3: 'Operating Systems', col4: 'Hall B' },
+            { col1: '26 Dec (Fri)', col2: '10:30 AM', col3: 'Computer Networks', col4: 'Hall B' },
+            { col1: '29 Dec (Mon)', col2: '10:30 AM', col3: 'Web Programming', col4: 'Lab 1' }
+        ];
+
+        function loadSample(mode, btn) {
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            if (mode === 'exam') {
+                document.getElementById('tt-title').value = 'GTU Semester Exam';
+                document.getElementById('tt-sub').value = 'B.E. Sem 4 • Block B';
+                rows = [
+                    { col1: '20 Dec (Sat)', col2: '10:30 AM', col3: 'Data Structures (DS)', col4: 'Room 204' },
+                    { col1: '22 Dec (Mon)', col2: '10:30 AM', col3: 'DBMS', col4: 'Room 204' },
+                    { col1: '24 Dec (Wed)', col2: '10:30 AM', col3: 'Operating Systems', col4: 'Hall B' },
+                    { col1: '26 Dec (Fri)', col2: '10:30 AM', col3: 'Computer Networks', col4: 'Hall B' },
+                    { col1: '29 Dec (Mon)', col2: '10:30 AM', col3: 'Web Programming', col4: 'Lab 1' }
+                ];
+            } else {
+                document.getElementById('tt-title').value = 'College Weekly Schedule';
+                document.getElementById('tt-sub').value = 'Mon – Sat • Div A';
+                rows = [
+                    { col1: 'Monday', col2: '09:00 – 12:00', col3: 'Maths, Physics, C Lab', col4: 'C-102' },
+                    { col1: 'Tuesday', col2: '09:00 – 12:00', col3: 'English, DBMS, Workshop', col4: 'B-201' },
+                    { col1: 'Wednesday', col2: '10:00 – 01:00', col3: 'DSA, OS, Seminar', col4: 'A-105' },
+                    { col1: 'Thursday', col2: '09:00 – 12:00', col3: 'DBMS Lab, Python', col4: 'Lab 3' },
+                    { col1: 'Friday', col2: '09:00 – 01:00', col3: 'Networks, Project Work', col4: 'B-104' },
+                    { col1: 'Saturday', col2: '09:00 – 11:30', col3: 'Aptitude & Sports', col4: 'Main Hall' }
+                ];
+            }
+            renderRowsEditor();
+            renderPreview();
+        }
+
+        function setTheme(t, btn) {
+            curTheme = t;
+            document.querySelectorAll('.thm-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderPreview();
+        }
+
+        function addRow() {
+            if (rows.length >= 10) return;
+            rows.push({ col1: 'Day / Date', col2: 'Time', col3: 'Subject Name', col4: 'Room' });
+            renderRowsEditor();
+            renderPreview();
+        }
+
+        function removeRow(i) {
+            if (rows.length <= 1) return;
+            rows.splice(i, 1);
+            renderRowsEditor();
+            renderPreview();
+        }
+
+        function updateRow(i, key, val) {
+            rows[i][key] = val;
+            renderPreview();
+        }
+
+        function renderRowsEditor() {
+            const box = document.getElementById('rows-container');
+            box.innerHTML = rows.map((r, i) => `
+                <div class="grid grid-cols-12 gap-1.5 items-center bg-slate-50 p-2 rounded-xl border border-slate-200/80 text-[11px]">
+                    <input type="text" value="${r.col1.replace(/"/g, '&quot;')}" oninput="updateRow(${i},'col1',this.value)" placeholder="Date/Day" class="col-span-3 px-2 py-1.5 rounded-lg border border-slate-200 font-bold bg-white">
+                    <input type="text" value="${r.col2.replace(/"/g, '&quot;')}" oninput="updateRow(${i},'col2',this.value)" placeholder="Time" class="col-span-3 px-2 py-1.5 rounded-lg border border-slate-200 font-semibold bg-white">
+                    <input type="text" value="${r.col3.replace(/"/g, '&quot;')}" oninput="updateRow(${i},'col3',this.value)" placeholder="Subject" class="col-span-4 px-2 py-1.5 rounded-lg border border-slate-200 font-bold bg-white">
+                    <input type="text" value="${r.col4.replace(/"/g, '&quot;')}" oninput="updateRow(${i},'col4',this.value)" placeholder="Room" class="col-span-1 px-1.5 py-1.5 rounded-lg border border-slate-200 font-semibold bg-white text-center">
+                    <button type="button" onclick="removeRow(${i})" class="col-span-1 py-1.5 rounded-lg bg-rose-100 text-rose-700 font-extrabold hover:bg-rose-600 hover:text-white cursor-pointer">×</button>
+                </div>
+            `).join('');
+        }
+
+        function roundRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.roundRect(x, y, w, h, r);
+        }
+
+        function renderPreview() {
+            const canvas = document.getElementById('tt-canvas');
+            const ctx = canvas.getContext('2d');
+            const W = 1080, H = 1920;
+            const th = THEMES[curTheme];
+            const safeTop = document.getElementById('tt-locksafe').checked ? 420 : 120;
+
+            const grad = ctx.createLinearGradient(0, 0, W, H);
+            grad.addColorStop(0, th.bg1);
+            grad.addColorStop(1, th.bg2);
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Decorative subtle glow circles
+            ctx.save();
+            ctx.globalAlpha = 0.08;
+            ctx.fillStyle = th.accent;
+            ctx.beginPath(); ctx.arc(920, 260, 280, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(140, 1740, 320, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+
+            if (document.getElementById('tt-locksafe').checked) {
+                ctx.save();
+                ctx.globalAlpha = 0.35;
+                ctx.fillStyle = th.sub;
+                ctx.textAlign = 'center';
+                ctx.font = '600 24px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText('LOCKSCREEN CLOCK SAFE ZONE', W / 2, 230);
+                ctx.restore();
+            }
+
+            const title = document.getElementById('tt-title').value.trim() || 'EXAM TIMETABLE';
+            const sub = document.getElementById('tt-sub').value.trim() || '';
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = th.accent;
+            ctx.font = '800 54px "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif';
+            ctx.fillText(title, W / 2, safeTop);
+
+            if (sub) {
+                ctx.fillStyle = th.sub;
+                ctx.font = '600 30px "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif';
+                ctx.fillText(sub, W / 2, safeTop + 52);
+            }
+
+            const startY = safeTop + 105;
+            const availH = H - startY - 110;
+            const gap = 22;
+            const cardH = Math.min(180, Math.floor((availH - gap * (rows.length - 1)) / Math.max(rows.length, 1)));
+
+            rows.forEach((r, idx) => {
+                const y = startY + idx * (cardH + gap);
+                ctx.fillStyle = th.card;
+                ctx.strokeStyle = th.border;
+                ctx.lineWidth = 2.5;
+                roundRect(ctx, 72, y, W - 144, cardH, 28);
+                ctx.fill();
+                ctx.stroke();
+
+                // Left accent bar
+                ctx.fillStyle = th.accent;
+                roundRect(ctx, 96, y + 24, 10, cardH - 48, 5);
+                ctx.fill();
+
+                ctx.textAlign = 'left';
+                ctx.fillStyle = th.text;
+                ctx.font = '800 36px "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif';
+                ctx.fillText(r.col3 || '-', 132, y + Math.round(cardH * 0.43), 640);
+
+                ctx.fillStyle = th.sub;
+                ctx.font = '600 28px "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif';
+                ctx.fillText(`${r.col1 || ''}  •  ${r.col2 || ''}`, 132, y + Math.round(cardH * 0.77), 640);
+
+                if (r.col4) {
+                    ctx.textAlign = 'right';
+                    ctx.fillStyle = th.accent;
+                    ctx.font = '800 28px "Plus Jakarta Sans", "Noto Sans Gujarati", sans-serif';
+                    ctx.fillText(r.col4, W - 108, y + Math.round(cardH * 0.56), 210);
+                }
+            });
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = th.sub;
+            ctx.font = '600 24px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('FormPhoto.in • Best of Luck!', W / 2, H - 46);
+        }
+
+        function downloadWallpaperPng() {
+            renderPreview();
+            const canvas = document.getElementById('tt-canvas');
+            const a = document.createElement('a');
+            a.href = canvas.toDataURL('image/png');
+            a.download = 'timetable_lockscreen_1080x1920.png';
+            a.click();
+        }
+
+        function downloadDeskPdf() {
+            renderPreview();
+            const canvas = document.getElementById('tt-canvas');
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+            const jpeg = window.FormPhotoUtils.base64ToUint8(dataUrl.slice(23));
+            const blob = window.FormPhotoUtils.assemblePdfFromJpegs([{ jpeg, w: 1080, h: 1920 }], { pageW: 595.28, pageH: 841.89 });
+            const u = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = u;
+            a.download = 'timetable_study_desk_A4.pdf';
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(u), 2000);
+        }
+
+        const DICT = {
+            gu: { nav_home: 'હોમ પેજ', page_title: 'Exam Timetable & Lecture Lockscreen Wallpaper Maker', page_sub: 'પરીક્ષાની તારીખો કે કૉલેજનો સાપ્તાહિક લેક્ચર ટાઇમટેબલ નાખો — ઘડિયાળ નીચે ફિટ બેસે તેવું HD ફોન લૉક-સ્ક્રીન વૉલપેપર બનાવો.', lbl_title: 'શીર્ષક (Title)', lbl_sub: 'વિદ્યાર્થી / સેમેસ્ટર (Subtitle)', lbl_theme: 'થીમ પસંદ કરો (Theme)', lbl_safezone: 'ફોન Lockscreen ઘડિયાળ માટે ઉપર ખાલી જગ્યા રાખો (Top Clock Safe-Zone)', lbl_rows: 'વિષય અને સમય ઉમેરો (Schedule Rows)', btn_png: 'Download Lockscreen PNG (1080×1920)', btn_pdf: 'Download A4 Print PDF' },
+            hi: { nav_home: 'होम पेज', page_title: 'Exam Timetable & Lecture Lockscreen Wallpaper Maker', page_sub: 'परीक्षा की तारीखें या कॉलेज शेड्यूल डालें — घड़ी के नीचे फिट होने वाला HD लॉकस्क्रीन वॉलपेपर पाएँ।', lbl_title: 'शीर्षक (Title)', lbl_sub: 'छात्र / सेमेस्टर (Subtitle)', lbl_theme: 'थीम चुनें (Theme)', lbl_safezone: 'लॉकस्क्रीन घड़ी के लिए ऊपर खाली जगह रखें (Safe-Zone)', lbl_rows: 'विषय व समय जोड़ें (Rows)', btn_png: 'Download Lockscreen PNG (1080×1920)', btn_pdf: 'Download A4 Print PDF' },
+            en: { nav_home: 'Home', page_title: 'Exam Timetable & Lecture Lockscreen Wallpaper Maker', page_sub: 'Create an aesthetic 1080×1920 phone lockscreen wallpaper or A4 desk printout for your exam schedule.', lbl_title: 'Title', lbl_sub: 'Student / Semester Subtitle', lbl_theme: 'Choose Theme', lbl_safezone: 'Keep Top Clock Safe-Zone for Phone Lockscreen', lbl_rows: 'Schedule Rows', btn_png: 'Download Lockscreen PNG (1080×1920)', btn_pdf: 'Download A4 Print PDF' }
+        };
+
+        function changeLanguage(lang) {
+            localStorage.setItem('formphoto_lang', lang);
+            ['gu', 'hi', 'en'].forEach(l => {
+                const b = document.getElementById('lang-' + l);
+                if (b) b.className = l === lang ? 'px-2 sm:px-3 py-1 rounded-xl transition clay-btn-active' : 'px-2 sm:px-3 py-1 rounded-xl transition text-slate-600 hover:text-slate-900';
+            });
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (DICT[lang] && DICT[lang][k]) el.textContent = DICT[lang][k];
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            changeLanguage(localStorage.getItem('formphoto_lang') || 'gu');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+            renderRowsEditor();
+            renderPreview();
+        });
+    </script>
+</body>
+</html>
